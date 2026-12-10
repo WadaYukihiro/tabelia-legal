@@ -297,6 +297,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/carolo/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/041c3119-0fb3-4a3d-b052-363f59675713_1796864828460.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>カロロ（Carolo）</image:title>
+      <image:caption>アーモンドのメレンゲ生地で、プラリネ入りのバタークリームを挟む小さな菓子です。側面にはビスケットの細かなくずをまぶし、上には粉糖を振ります。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/polenta-con-ragu-di-cinghiale/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/polenta-con-ragu-di-cinghiale/"/>
