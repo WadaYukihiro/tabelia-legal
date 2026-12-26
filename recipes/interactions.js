@@ -796,3 +796,108 @@ window.TabeliaShopping={"products":{"caputo-semola":{"merchant":"rakuten","url":
   });
   bindSubstitutionTriggers(); render();
 })();
+
+(function showGuideSamples(config) {
+  var page = window.TABELIA_PAGE || {};
+  var slug = page.recipe_slug;
+  var starter = page.recipe_cuisine === 'Italian' && page.recipe_course === 'antipasto';
+  var menu = Object.prototype.hasOwnProperty.call(config.menus, slug) && config.menus[slug];
+  var hodie = document.querySelector('[data-hodie-today="recipe"]');
+  if ((!starter && !menu) || !hodie || !slug || document.documentElement.lang !== 'ja' ||
+      page.page_type !== 'recipe' || location.pathname !== '/recipes/' + slug + '/' ||
+      document.getElementById('guide-sample')) return;
+  var anchor = hodie.nextElementSibling;
+  if (!anchor || !anchor.matches('.hodie-today-more')) anchor = hodie;
+
+  // All markup and copy come from the checked-in catalogue, never page or query values.
+  var section = document.createElement('aside');
+  section.id = 'guide-sample';
+  section.setAttribute('aria-label', '教材の見本');
+  function offer(key, sample, summary) {
+    var guide = config.guides[key];
+    var price = guide.price.toLocaleString('ja-JP') + '円';
+    return '<div data-guide="' + key + '">' + sample +
+      '<details><summary>' + summary + '　予定価格 ' + price + '</summary>' +
+      '<p>' + guide.description + '</p><p>発売を検討中です。下のボタンでアンケートに回答できます。予約や支払いは発生しません。</p>' +
+      '<button type="button">この価格で購入を検討する</button><p role="status"></p></details></div>';
+  }
+
+  var sample;
+  if (starter) {
+    sample = '<div class="gs-sample"><small>盛り付けの見本　4人分</small><strong>前菜3品を一皿に</strong>' +
+      '<div class="gs-board">' + config.diagram +
+      '<p>大皿の奥に小鉢を2つ置き、<a href="/recipes/insalata-di-ceci/">ひよこ豆のサラダ</a>と<a href="/recipes/peperoni-arrostiti/">焼きパプリカ</a>をそれぞれに入れます。食卓に出す直前に、手前に<a href="/recipes/bruschetta-al-pomodoro/">トマトのブルスケッタ</a>を1人1枚ずつ並べます。小鉢に分けておくと、漬け汁がパンにしみません。</p></div></div>';
+    section.innerHTML = offer('platter', sample, '盛り合わせ教材の内容') +
+      '<details class="gs-teacher"><summary>料理教室の講師の方へ</summary>' +
+      offer('lesson', '<div class="gs-sample"><strong>盛り付け実習の進め方</strong><p>4人で30分。最初の5分で小鉢とパンの位置を紙に描き、次の10分で大皿に並べます。残りの15分で、どの席からもパンを取りやすいか、豆をすくう手が隣の小鉢に当たらないかを確かめ、配置を見直します。</p></div>', '講師用教材の内容') + '</details>';
+  } else {
+    sample = '<div class="gs-sample"><small>段取りの見本　' + menu.serves + '人分・19時に食卓へ</small><strong>' +
+      menu.title + '</strong><dl>' + menu.timeline.map(function (row) {
+        return '<div><dt>' + row[0] + '</dt><dd>' + row[1] + '</dd></div>';
+      }).join('') + '</dl><a href="/recipes/' + menu.side + '/">付け合わせのレシピを見る</a></div>';
+    section.innerHTML = offer('menu', sample, '主菜5品の献立集の内容');
+  }
+  var style = document.createElement('style');
+  style.textContent = config.css;
+  section.prepend(style);
+  anchor.after(section);
+  var isEligible = function () {
+    try {
+      return location.origin === 'https://tabelia.app' && typeof window.tabeliaTrack === 'function' &&
+        !navigator.globalPrivacyControl && localStorage.getItem('tabelia-internal') !== '1' &&
+        localStorage.getItem('tabelia-consent') !== 'denied' && !document.querySelector('.consent-banner');
+    } catch (_) { return false; }
+  };
+
+  section.querySelectorAll('[data-guide]').forEach(function (block) {
+    var key = block.dataset.guide;
+    var details = block.querySelector('details');
+    var button = block.querySelector('button');
+    var feedback = block.querySelector('[role="status"]');
+    var viewed = false, opened = false;
+    var vote = 'tabelia-guide-v1-' + key + '-' + config.guides[key].price;
+    function track(action) {
+      if (!isEligible()) return false;
+      try {
+        window.tabeliaTrack('guide_' + key + '_' + action, { recipe_slug: slug, price_jpy: config.guides[key].price });
+        return true;
+      } catch (_) { return false; }
+    }
+    function view() {
+      if (!viewed) viewed = track('view');
+      return viewed;
+    }
+    function open() {
+      if (!opened && details.open && view()) opened = track('open');
+      return opened;
+    }
+    if (typeof IntersectionObserver === 'function') {
+      var observer = new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.isIntersecting && entry.intersectionRatio >= 0.5; }) && view()) {
+          observer.disconnect();
+        }
+      }, { threshold: 0.5 });
+      observer.observe(block.querySelector('.gs-sample'));
+    }
+    details.addEventListener('toggle', open);
+    function answered() {
+      try { return localStorage.getItem(vote) === '1'; } catch (_) { return false; }
+    }
+    function done() {
+      button.disabled = true;
+      button.textContent = '回答済み';
+      feedback.textContent = 'ご回答ありがとうございます。';
+    }
+    if (answered()) done();
+    button.addEventListener('click', function () {
+      if (!details.open || button.disabled) return;
+      if (answered()) { done(); return; }
+      if (!open() || !track('interest')) {
+        feedback.textContent = 'この環境では回答を記録できません。';
+        return;
+      }
+      try { localStorage.setItem(vote, '1'); } catch (_) { /* per-page only */ }
+      done();
+    });
+  });
+})({"guides":{"platter":{"label":"イタリア前菜の盛り合わせ","price":1500,"description":"前菜3品の組み合わせを3通り。盛り付け図、人数別の分量表、仕込みの順番を1冊のPDFにまとめる予定です。"},"lesson":{"label":"料理教室の盛り付け実習","price":3000,"description":"講師用の進行表と発注表、生徒に配れる記入シートをセットにする予定です。"},"menu":{"label":"週末の献立集","price":1000,"description":"牛テール、ポルケッタ、サーモンのパイ包み、牛肉の赤ワイン煮、豚肉のミルク煮に合わせた献立と段取りを1冊のPDFにまとめる予定です。"}},"menus":{"rabo-de-toro":{"serves":4,"side":"patatas-a-lo-pobre","title":"牛テールの赤ワイン煮に、じゃがいものオイル煮を添えて","timeline":[["14:30","牛テールの下ごしらえを始める。煮込みには3時間を見ておく。"],["18:00","肉の柔らかさを確かめ、あと1時間ほどで仕上がるようなら別鍋でオイル煮を作り始める。"],["仕上げ","煮汁をソースに仕立てる。じゃがいもは油を切って温かいうちに添える。"]]},"porchetta-al-forno-versione-casalinga":{"serves":6,"side":"insalata-mista","title":"ポルケッタと季節の野菜サラダ","timeline":[["前夜","ハーブを巻き込んだ肉を糸で縛り、冷蔵庫で一晩乾かす。"],["16:45","予熱したオーブンで肉を焼き始める。焼いている間に野菜を洗い、水気を切る。"],["仕上げ","肉を10分休ませる間にサラダを和える。休ませた肉を切り分ける。"]]},"saumon-en-croute":{"serves":6,"side":"insalata-di-rucola-con-grana","title":"サーモンのパイ包みとルッコラのサラダ","timeline":[["15:00","パイシートの解凍を始める。鮭とムースをラップで包み、火を通してから包みごと冷やす。"],["焼く前","魚を冷やす間にルッコラの水気を切り、チーズを削る。冷えた魚をラップから出してパイで包み、焼く間にソースを作る。"],["仕上げ","焼き上がったパイを5分休ませる間にサラダを和える。"]]},"boeuf-bourguignon":{"serves":4,"side":"puree-de-pommes-de-terre","title":"牛肉の赤ワイン煮とじゃがいものピュレ","timeline":[["前夜","牛肉と野菜をワインに漬け、冷蔵庫で一晩置く。"],["14:30","肉の水気を拭き、焼き付けて煮込む。煮ている間に小玉ねぎときのこを炒めておく。"],["18:00","別鍋で芋をゆで始める。"],["仕上げ","肉の鍋で煮汁を煮詰め、具材を戻す。ピュレは牛乳で固さを整える。"]]},"maiale-al-latte":{"serves":4,"side":"carote-in-agrodolce-alla-siciliana","title":"豚肉のミルク煮とにんじんの甘酢煮","timeline":[["16:45","豚ロースの下ごしらえを始める。煮込みには90分を見ておく。"],["17:45","肉を煮込む間ににんじんを蒸し煮にし、甘酢を絡める。"],["仕上げ","にんじんに30分ほど味をなじませる間に、肉のソースを仕上げる。"]]}},"css":"#guide-sample{margin:2.5rem 0;padding:1.4rem 0 0;border-block:1px solid #d8cebc;font-size:.94rem;line-height:1.8;color:#352c21}\n#guide-sample small{display:block;color:#8f2f24;font-weight:600;letter-spacing:.06em;font-size:.82rem}\n#guide-sample strong{display:block;font-family:\"Hiragino Mincho ProN\",\"Yu Mincho\",serif;font-size:1.28rem;line-height:1.55;margin:.4rem 0 .6rem;text-wrap:balance}\n#guide-sample p{margin:.6rem 0;font-size:inherit;color:inherit;line-height:inherit}\n#guide-sample p:empty{margin:0}\n#guide-sample a{color:#8f2f24;text-decoration:underline;text-underline-offset:.2em}\n#guide-sample .gs-board{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);align-items:center;gap:1.3rem}\n#guide-sample svg{width:100%;max-width:320px;display:block;margin:auto}\n#guide-sample dl{display:grid;gap:.5rem;margin:.8rem 0}\n#guide-sample dl div{display:grid;grid-template-columns:4.6em auto}\n#guide-sample dt{font-weight:650;font-variant-numeric:tabular-nums}\n#guide-sample dd{margin:0}\n#guide-sample details{margin:.9rem 0 0;border-top:1px solid #e6ded1;padding:0}\n#guide-sample details[open]{padding-bottom:.9rem}\n#guide-sample summary{cursor:pointer;color:#8f2f24;padding:.85rem 0;font-weight:600;line-height:1.55;display:list-item}\n#guide-sample .gs-teacher{margin-top:0}\n#guide-sample .gs-teacher>summary{font-size:.85rem;color:#645848}\n#guide-sample button{display:block;border:none;border-radius:8px;background:#8f2f24;color:white;font:inherit;font-weight:600;min-height:48px;min-width:44px;padding:.7rem 1rem;margin:.8rem 0;cursor:pointer;transition:opacity .15s}\n#guide-sample button:active{opacity:.72}\n#guide-sample button:disabled{background:#ede8df;color:#4c453e;cursor:default}\n@media(max-width:640px){#guide-sample .gs-board{grid-template-columns:1fr;gap:.2rem}#guide-sample button{width:100%}}\n@media print{#guide-sample{display:none}}\n","diagram":"<svg viewBox=\"0 0 302 180\" role=\"img\" aria-label=\"大皿の奥に小鉢を2つ、手前にブルスケッタを4枚並べた図\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"2\" y=\"2\" width=\"298\" height=\"176\" rx=\"78\" fill=\"#f5ecd9\" stroke=\"#c2ab89\"/>\n<rect x=\"9\" y=\"9\" width=\"284\" height=\"162\" rx=\"72\" fill=\"#fffdf8\" stroke=\"#bfa785\"/>\n<g fill=\"#f8f3e7\" stroke=\"#678477\" stroke-width=\"2\"><circle cx=\"91\" cy=\"58\" r=\"32\"/><circle cx=\"211\" cy=\"58\" r=\"32\"/></g>\n<circle cx=\"91.0\" cy=\"58.0\" r=\"5\" fill=\"#ebbe70\" stroke=\"#995d2c\" stroke-width=\".6\"/><circle cx=\"101.0\" cy=\"58.0\" r=\"5\" fill=\"#ebbe70\" stroke=\"#995d2c\" stroke-width=\".6\"/><circle cx=\"96.0\" cy=\"66.7\" r=\"5\" fill=\"#f6d992\" stroke=\"#995d2c\" stroke-width=\".6\"/><circle cx=\"86.0\" cy=\"66.7\" r=\"5\" fill=\"#d79a46\" stroke=\"#995d2c\" stroke-width=\".6\"/><circle cx=\"81.0\" cy=\"58.0\" r=\"5\" fill=\"#ebbe70\" stroke=\"#995d2c\" stroke-width=\".6\"/><circle cx=\"86.0\" cy=\"49.4\" r=\"5\" fill=\"#f6d992\" stroke=\"#995d2c\" stroke-width=\".6\"/><circle cx=\"96.0\" cy=\"49.3\" r=\"5\" fill=\"#d79a46\" stroke=\"#995d2c\" stroke-width=\".6\"/><circle cx=\"111.0\" cy=\"58.0\" r=\"5\" fill=\"#ebbe70\" stroke=\"#995d2c\" stroke-width=\".6\"/><circle cx=\"108.3\" cy=\"68.0\" r=\"5\" fill=\"#f6d992\" stroke=\"#995d2c\" stroke-width=\".6\"/><circle cx=\"101.0\" cy=\"75.3\" r=\"5\" fill=\"#d79a46\" stroke=\"#995d2c\" stroke-width=\".6\"/><circle cx=\"91.0\" cy=\"78.0\" r=\"5\" fill=\"#ebbe70\" stroke=\"#995d2c\" stroke-width=\".6\"/><circle cx=\"81.0\" cy=\"75.3\" r=\"5\" fill=\"#f6d992\" stroke=\"#995d2c\" stroke-width=\".6\"/><circle cx=\"73.7\" cy=\"68.0\" r=\"5\" fill=\"#d79a46\" stroke=\"#995d2c\" stroke-width=\".6\"/><circle cx=\"71.0\" cy=\"58.0\" r=\"5\" fill=\"#ebbe70\" stroke=\"#995d2c\" stroke-width=\".6\"/><circle cx=\"73.7\" cy=\"48.0\" r=\"5\" fill=\"#f6d992\" stroke=\"#995d2c\" stroke-width=\".6\"/><circle cx=\"81.0\" cy=\"40.7\" r=\"5\" fill=\"#d79a46\" stroke=\"#995d2c\" stroke-width=\".6\"/><circle cx=\"91.0\" cy=\"38.0\" r=\"5\" fill=\"#ebbe70\" stroke=\"#995d2c\" stroke-width=\".6\"/><circle cx=\"101.0\" cy=\"40.7\" r=\"5\" fill=\"#f6d992\" stroke=\"#995d2c\" stroke-width=\".6\"/><circle cx=\"108.3\" cy=\"47.9\" r=\"5\" fill=\"#d79a46\" stroke=\"#995d2c\" stroke-width=\".6\"/><path d=\"M192 40 q-6 10 0 17 t0 18\" fill=\"none\" stroke=\"#d0522d\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M200 40 q-6 10 0 17 t0 18\" fill=\"none\" stroke=\"#eda636\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M208 40 q-6 10 0 17 t0 18\" fill=\"none\" stroke=\"#d0522d\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M216 40 q-6 10 0 17 t0 18\" fill=\"none\" stroke=\"#eda636\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M224 40 q-6 10 0 17 t0 18\" fill=\"none\" stroke=\"#d0522d\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n<path d=\"M80 49q9 -8 15 2q-6 4 -15 -2 M202 56q10 -12 17 -5q-5 10 -17 5\" fill=\"#496d3d\"/>\n<g font-size=\"12\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#513a2a\"><text x=\"91\" y=\"107\">ひよこ豆</text><text x=\"211\" y=\"107\">焼きパプリカ</text></g>\n<g transform=\"translate(67 136) rotate(-8)\"><rect x=\"-23\" y=\"-14\" width=\"46\" height=\"28\" rx=\"11\" fill=\"#eac077\" stroke=\"#ac633a\" stroke-width=\"2.6\"/><path d=\"M-16 -5h9v10h-9z M-5 -8h10v8h-10z M8 -5h9v11h-9z M-4 2h9v7h-9z\" fill=\"#c94c30\"/><path d=\"M-12 0q6 -10 14 -3q-6 9 -14 3 M3 3q7 -7 11 -3q-3 7 -11 3\" fill=\"#426037\"/></g><g transform=\"translate(123 136) rotate(-4)\"><rect x=\"-23\" y=\"-14\" width=\"46\" height=\"28\" rx=\"11\" fill=\"#eac077\" stroke=\"#ac633a\" stroke-width=\"2.6\"/><path d=\"M-16 -5h9v10h-9z M-5 -8h10v8h-10z M8 -5h9v11h-9z M-4 2h9v7h-9z\" fill=\"#c94c30\"/><path d=\"M-12 0q6 -10 14 -3q-6 9 -14 3 M3 3q7 -7 11 -3q-3 7 -11 3\" fill=\"#426037\"/></g><g transform=\"translate(179 136) rotate(4)\"><rect x=\"-23\" y=\"-14\" width=\"46\" height=\"28\" rx=\"11\" fill=\"#eac077\" stroke=\"#ac633a\" stroke-width=\"2.6\"/><path d=\"M-16 -5h9v10h-9z M-5 -8h10v8h-10z M8 -5h9v11h-9z M-4 2h9v7h-9z\" fill=\"#c94c30\"/><path d=\"M-12 0q6 -10 14 -3q-6 9 -14 3 M3 3q7 -7 11 -3q-3 7 -11 3\" fill=\"#426037\"/></g><g transform=\"translate(235 136) rotate(8)\"><rect x=\"-23\" y=\"-14\" width=\"46\" height=\"28\" rx=\"11\" fill=\"#eac077\" stroke=\"#ac633a\" stroke-width=\"2.6\"/><path d=\"M-16 -5h9v10h-9z M-5 -8h10v8h-10z M8 -5h9v11h-9z M-4 2h9v7h-9z\" fill=\"#c94c30\"/><path d=\"M-12 0q6 -10 14 -3q-6 9 -14 3 M3 3q7 -7 11 -3q-3 7 -11 3\" fill=\"#426037\"/></g><text x=\"151\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#513a2a\">ブルスケッタ</text></svg>\n"});
