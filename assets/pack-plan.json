@@ -189,39 +189,6 @@
       "next": "tortelli-di-zucca-alla-mantovana",
       "remaining": 120
     },
-    "pasta-ncasciata": {
-      "slug": "pasta-ncasciata",
-      "title": "リコッタとほうれん草のニューディ バターとセージ",
-      "grams": 50,
-      "servings": 4,
-      "product": "ambrosi-parmigiano24",
-      "ingredient": "9f7902a0-9c69-4271-82a5-39db1c64ab03",
-      "pack": 150,
-      "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
-      "remaining": 100
-    },
-    "passatelli-in-brodo": {
-      "slug": "passatelli-in-brodo",
-      "title": "ボローニャ風ラグーのタリアテッレ（ボロネーゼ）",
-      "grams": 100,
-      "servings": 4,
-      "product": "ambrosi-parmigiano24",
-      "ingredient": "9b4bfdc7-8700-4728-98cd-da957e8a4136",
-      "pack": 150,
-      "next": "tagliatelle-al-ragu-ragu-alla-bolognese",
-      "remaining": 50
-    },
-    "garganelli-al-ragu-bianco-di-vitello": {
-      "slug": "garganelli-al-ragu-bianco-di-vitello",
-      "title": "リコッタとほうれん草のニューディ バターとセージ",
-      "grams": 50,
-      "servings": 4,
-      "product": "ambrosi-parmigiano24",
-      "ingredient": "adb24caa-a45e-440a-8530-3feda2727862",
-      "pack": 150,
-      "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
-      "remaining": 100
-    },
     "polenta-taragna": {
       "slug": "polenta-taragna",
       "title": "トルテッリ・ディ・ズッカ・アッラ・マントヴァーナ（マントヴァ風かぼちゃのトルテッリ）",
@@ -243,6 +210,39 @@
       "pack": 150,
       "next": "funghi-ripieni-al-forno",
       "remaining": 30
+    },
+    "garganelli-al-ragu-bianco-di-vitello": {
+      "slug": "garganelli-al-ragu-bianco-di-vitello",
+      "title": "リコッタとほうれん草のニューディ バターとセージ",
+      "grams": 50,
+      "servings": 4,
+      "product": "ambrosi-parmigiano24",
+      "ingredient": "adb24caa-a45e-440a-8530-3feda2727862",
+      "pack": 150,
+      "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
+      "remaining": 100
+    },
+    "passatelli-in-brodo": {
+      "slug": "passatelli-in-brodo",
+      "title": "ボローニャ風ラグーのタリアテッレ（ボロネーゼ）",
+      "grams": 100,
+      "servings": 4,
+      "product": "ambrosi-parmigiano24",
+      "ingredient": "9b4bfdc7-8700-4728-98cd-da957e8a4136",
+      "pack": 150,
+      "next": "tagliatelle-al-ragu-ragu-alla-bolognese",
+      "remaining": 50
+    },
+    "pasta-ncasciata": {
+      "slug": "pasta-ncasciata",
+      "title": "リコッタとほうれん草のニューディ バターとセージ",
+      "grams": 50,
+      "servings": 4,
+      "product": "ambrosi-parmigiano24",
+      "ingredient": "9f7902a0-9c69-4271-82a5-39db1c64ab03",
+      "pack": 150,
+      "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
+      "remaining": 100
     },
     "asparagi-alla-parmigiana": {
       "slug": "asparagi-alla-parmigiana",
