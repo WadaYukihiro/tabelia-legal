@@ -258,6 +258,22 @@
       });
       return;
     }
+    if (!link.hasAttribute('data-source')) {
+      var productId = link.getAttribute('data-product-id');
+      var details = {
+        merchant: link.getAttribute('data-affiliate') || '',
+        source: 'recipe_ingredients',
+        ingredient_name: link.getAttribute('data-ingredient') || '',
+        recipe_slug: page.recipe_slug || '',
+        placement: productId ? 'ingredient_product' : 'ingredient_search',
+      };
+      if (productId) {
+        details.product_id = productId;
+        details.product_kind = 'ingredient';
+      }
+      track('affiliate_link_opened', details);
+      return;
+    }
     // 記事の道具（article_tools）と本場の品（article_products）は data-source に配置名を持つ
     track('affiliate_link_opened', {
       merchant: link.getAttribute('data-affiliate') || '',
