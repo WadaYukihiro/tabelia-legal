@@ -1,9 +1,11 @@
 // tabelia.app/img/<bucket>/<path>?width=&height=&resize=&quality= を配信する。
 // Supabase Storage は公開画像にも X-Robots-Tag: none を付けて返すため、Google が画像を索引に登録せず、
 // 検索結果にサムネイルが出ない（2026-10-08 確認）。Storage の画像変換エンドポイントから取得し、
-// そのヘッダーを外して自ドメインから返す。/img/ 以外は静的ファイル（env.ASSETS）に渡す。
+// そのヘッダーを外して自ドメインから返す。授業準備キットには公開レシピから材料と工程を返す。
 //
 // 生成側の対応は project-authentica の scripts/lib/web-image-url.ts。バケットとクエリはそちらと揃える。
+
+import { teacherRecipe } from './teacher-recipes.mjs';
 
 const STORAGE_RENDER = 'https://zyvkuzjemabnvbxwzxll.supabase.co/storage/v1/render/image/public/';
 const BUCKETS = new Set(['recipe-images', 'learn-images']);
@@ -14,6 +16,7 @@ const CACHE_CONTROL = 'public, max-age=604800';
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/kit-recipes/')) return teacherRecipe(request, env.ASSETS);
     if (!url.pathname.startsWith('/img/')) return env.ASSETS.fetch(request);
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
