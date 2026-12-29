@@ -276,6 +276,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/koaji-no-nambanzuke/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/015e049d-71c0-4db9-b3f6-cb1264831d57_1798551869493.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>小あじの南蛮漬け</image:title>
+      <image:caption>小あじを低温でじっくり揚げ、熱いうちに南蛮酢へ漬けます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/spaghetti-al-nero-di-seppia/</loc>
     <lastmod>2026-05-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/spaghetti-al-nero-di-seppia/"/>
@@ -286,6 +295,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/01fe83af-4fe2-4874-98c1-80f288d40849_1790663707281.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>イカ墨のスパゲッティ（Spaghetti al Nero di Seppia）</image:title>
       <image:caption>イカ墨で真っ黒に染めたスパゲッティ。シチリアやヴェネツィアの海辺で作られ、イカの濃厚な旨みが前面に出る。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/hirame-no-kobujime/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/0224f1e4-19d1-425a-ae62-d80ad719a5aa_1798551780143.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>平目の昆布締め</image:title>
+      <image:caption>ひらめの水分を昆布に吸わせ、薄い身にうまみを移します。</image:caption>
     </image:image>
   </url>
   <url>
@@ -315,6 +333,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/iwashi-no-sashimi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/03ffc006-32bb-48a3-b8dd-c5b923e345be_1798551795368.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>いわしの刺身</image:title>
+      <image:caption>いわしの薄皮を手で引き、しょうがと青ねぎで香りを添えます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/spaghetti-con-alici-fresche-e-pangrattato/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/spaghetti-con-alici-fresche-e-pangrattato/"/>
@@ -334,6 +361,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/041c3119-0fb3-4a3d-b052-363f59675713_1796864828460.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>カロロ（Carolo）</image:title>
       <image:caption>アーモンドのメレンゲ生地で、プラリネ入りのバタークリームを挟む小さな菓子です。側面にはビスケットの細かなくずをまぶし、上には粉糖を振ります。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/kanpachi-no-hirazukuri/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/049014d2-b7bd-4f8d-a2b9-ebcbfafd0846_1798551795383.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>かんぱちの平造り</image:title>
+      <image:caption>厚みのあるかんぱちを平造りに引き、脂ののった身の弾力を残します。</image:caption>
     </image:image>
   </url>
   <url>
@@ -465,6 +501,24 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/nibuta/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/086084b3-f7df-4260-9c25-0e747dbfd3af_1798551971534.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>煮豚</image:title>
+      <image:caption>肩ロースを焼き付け、しょうがとねぎを加えた煮汁で煮ます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/kani-suki/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/0878a126-10ee-4beb-8269-07873605e7f8_1798552008507.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>かにすき</image:title>
+      <image:caption>殻に切り込みを入れたずわいがにを薄口しょうゆ仕立ての鍋で煮ます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/jibuni/</loc>
     <lastmod>2026-12-28</lastmod>
     <image:image>
@@ -515,6 +569,24 @@
       <image:loc>https://tabelia.app/img/recipe-images/096b92e6-c870-4dbb-83bc-99d20bc4548c_1790663481095.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>カスレ（Cassoulet）</image:title>
       <image:caption>白いんげん豆に鴨のコンフィ、トゥールーズソーセージ、豚肩バラ肉を合わせて煮込み、パン粉をのせてオーブンで焼く、フランス南西部トゥールーズを代表する煮込み。焼く途中で表面の香ばしい皮を何度か崩して豆に沈め、また新しい皮ができるのを待つのが伝統的な作り方である。鴨のコンフィは市販の缶詰や真空パックを使うのが現実的で、輸入食材店や通販で手に入る。仕込みから焼き上げまで丸一日近くかかる。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/takenoko-no-kinomeae/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/0a6efb56-9211-4027-b02b-75eec21de843_1798551744698.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>たけのこの木の芽和え</image:title>
+      <image:caption>木の芽をすり、白味噌に春の香りを移してたけのこを和えます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/ishikari-nabe/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/0a9eafa3-e624-4c19-be77-8612d357309c_1798551861858.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>石狩鍋</image:title>
+      <image:caption>昆布から引いた汁で鮭とじゃがいもを煮て米味噌で仕立てます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -627,6 +699,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/hiryozu-no-fukumeni/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/0da003b5-9971-4c94-93f9-43d1576c5d57_1798551832611.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>飛竜頭の含め煮</image:title>
+      <image:caption>豆腐に長芋と野菜を加えて丸め、油で揚げてから煮含めます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/baci-di-dama/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/baci-di-dama/"/>
@@ -736,6 +817,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/tai-no-shiogamayaki/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/10b75fb3-1327-4a13-bff6-b51b0daab42b_1798551986027.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>鯛の塩釜焼き</image:title>
+      <image:caption>卵白で固めた塩の中で真鯛を蒸し焼きにします。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/truchas-navidenas/</loc>
     <lastmod>2026-12-12</lastmod>
     <image:image>
@@ -816,6 +906,33 @@
       <image:loc>https://tabelia.app/img/recipe-images/1357a0a4-293a-4904-ab52-3d86338324e9_1798443426761.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>セルダーニャのトリンチャット（Trinxat de la Cerdanya）</image:title>
       <image:caption>冬キャベツとじゃがいもを粗くつぶし、豚バラ肉の脂で両面を香ばしく焼くカタルーニャの料理です。カリッと焼いた豚肉をのせます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/ebi-no-onigarayaki/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/135d2ec4-9830-4c92-a846-42ded931a894_1798551919869.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>海老の鬼殻焼き</image:title>
+      <image:caption>有頭えびを殻ごと背開きにし、たれを重ねて焼きます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/horenso-no-shiraae/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/13b3957b-d7c0-4815-9fa9-46289948b8d0_1798551744656.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>ほうれん草の白和え</image:title>
+      <image:caption>豆腐にすりごまを混ぜ、ゆでたほうれん草をふんわり包みます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/iwashi-no-tsumire-jiru/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/13c48c04-9c13-460a-8008-0c3e3be6b792_1798551771558.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>いわしのつみれ汁</image:title>
+      <image:caption>いわしを包丁でたたいて丸め、しょうがの香るつみれ汁にします。</image:caption>
     </image:image>
   </url>
   <url>
@@ -912,6 +1029,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/1680ce84-a7c5-4d34-821c-8693dae91041_1790663744610.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>ヤリイカの詰め物オーブン焼き（Totani Ripieni al Forno）</image:title>
       <image:caption>イカの胴に、刻んだ足とパン粉、ケッパー、パセリを合わせた詰め物を詰め、白ワインをかけてオーブンで焼く南イタリアの家庭料理。詰め物は焼くと膨らむので、胴の7割までしか詰めない。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/tai-no-sugata-shioyaki/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/16aed13f-20a0-4f1a-aad7-cc8822bea60b_1798551918416.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>鯛の姿塩焼き</image:title>
+      <image:caption>尾とひれに塩をまとわせ、一尾の鯛を姿のまま焼きます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -1140,6 +1266,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/tori-chashu/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/1b9464f1-d815-4bc8-a254-2102a1279dd5_1798551978468.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>鶏チャーシュー</image:title>
+      <image:caption>鶏もも肉を巻き、皮に焼き色をつけて煮込みます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/vitello-tonnato/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/vitello-tonnato/"/>
@@ -1282,6 +1417,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/2008a36c-886c-4ffc-a655-1773db445e8d_1790663503635.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>ボルロッティ豆のトマト煮（Fagioli Borlotti al Pomodoro）</image:title>
       <image:caption>まだら模様のボルロッティ豆をセージ・にんにく・トマトで煮込むヴェネト地方の伝統料理。豆のねっとりした食感にトマトの酸味が絡み、赤身肉の付け合わせによく合う。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/kuwai-no-fukumeni/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/203bea2b-0dc6-4592-8a84-9b9a9ca6c8a0_1798551936995.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>くわいの含め煮</image:title>
+      <image:caption>くわいの芽を折らずに皮をむき、薄い色に炊き上げます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -1584,6 +1728,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/ika-to-satoimo-no-nimono/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/26913d19-a775-4b39-8f6e-8af542f9ee58_1798551832582.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>いかと里芋の煮物</image:title>
+      <image:caption>いかを先にさっと煮て取り出し、その煮汁で里芋を煮ます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/magret-de-canard-aux-figues/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/magret-de-canard-aux-figues/"/>
@@ -1658,12 +1811,30 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/tendon/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/293024ee-6eca-43d3-b64a-7a2616661adc_1798551902456.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>天丼</image:title>
+      <image:caption>えびとなすの天ぷらを揚げ、煮詰めた丼つゆを絡めます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/katsudon/</loc>
     <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://tabelia.app/img/recipe-images/29b611dd-45ca-4365-b1f1-708a9552b86e_1798446123741.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>かつ丼</image:title>
       <image:caption>揚げた豚ロースを切り分け、玉ねぎを煮ただしに入れ、上から溶き卵を回しかけてとじます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/nanohana-no-karashiae/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/29b8ecb1-8c2b-4184-af80-5ec59566a5a5_1798551744691.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>菜の花のからし和え</image:title>
+      <image:caption>菜の花の茎とつぼみを時間差でゆで、からしを溶いた調味液で和えます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -1826,6 +1997,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/2ee8dcc8-314e-4718-8ff9-60a05a2f1487_1791853176079.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>ナティージャス・マドリレーニャス（Natillas madrileñas）</image:title>
       <image:caption>卵黄と牛乳を弱火で混ぜ、なめらかに仕上げるマドリードのデザート。バニラの香るクリームを冷やし、小さな器に盛ってシナモンを振ります。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/buri-shabu/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/2f34cecb-f4fc-4133-a562-866d0c35b70e_1798551986016.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>ぶりしゃぶ</image:title>
+      <image:caption>薄く引いたぶりを昆布の出汁にくぐらせ、おろしぽん酢でいただきます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -2003,6 +2183,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/onishime/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/33ca4efc-eeb6-4816-9a10-1b56c1f24a76_1798551936965.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>お煮しめ</image:title>
+      <image:caption>里芋と根菜を分けて煮て、手綱こんにゃくと絹さやを合わせます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/cavolfiore-gratinato/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/cavolfiore-gratinato/"/>
@@ -2099,6 +2288,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/furofuki-daikon/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/37380ee4-2bc0-4e70-ad66-c551d0e9eff7_1798551832604.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>ふろふき大根</image:title>
+      <image:caption>厚く切った大根を昆布で炊き、甘い練り味噌をかけます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/conejo-en-salmorejo/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/conejo-en-salmorejo/"/>
@@ -2135,6 +2333,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/386c9e4f-eb5b-4488-bf67-618ec521caf7_1790663561314.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>カステッルッチョのレンズ豆（Lenticchie di Castelluccio）</image:title>
       <image:caption>ウンブリア州カステッルッチョ産のレンズ豆を、ソフリットと煮込む郷土料理。小粒で皮が薄く、水に浸けずに30分ほどで煮える。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/kikka-kabu/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/386cb656-7384-4fe7-a9c3-5299064b1455_1798551952976.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>菊花かぶ</image:title>
+      <image:caption>小かぶに細かい格子の切り込みを入れて甘酢に漬けます。切り口をそっと開くと、白い菊の花のように広がります。</image:caption>
     </image:image>
   </url>
   <url>
@@ -2220,6 +2427,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/3a28364c-6d1f-4959-9ea4-4618b4c50c01_1796953884202.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>イビサのグレイショネラ（Greixonera ibicenca）</image:title>
       <image:caption>渦巻き菓子パンのエンサイマーダを牛乳と卵に浸し、カラメルを敷いた土鍋で焼きます。レモンとシナモンが香る、イビサ島のしっとりしたプディングです。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/buta-no-misozukeyaki/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/3ab67b9a-48c9-4344-be9d-d923f8280856_1798551832586.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>豚の味噌漬け焼き</image:title>
+      <image:caption>豚ロースをしょうが入りの味噌床に漬けて焼きます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -2341,6 +2557,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/miso-nikomi-udon/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/3df21e8a-8ba2-4472-9d0b-bbf5e1aa0595_1798551923887.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>味噌煮込みうどん</image:title>
+      <image:caption>豆味噌を溶いたつゆに塩を使わない生うどんを直接入れて煮込みます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/pesche-ripiene-al-forno-con-amaretti/</loc>
     <lastmod>2026-05-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/pesche-ripiene-al-forno-con-amaretti/"/>
@@ -2459,6 +2684,24 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/tai-no-aradaki/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/40fcecda-8591-4fcb-bafe-a1058eb716cd_1798551832596.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>鯛のあら炊き</image:title>
+      <image:caption>鯛の頭と中骨に熱湯をかけ、骨際のうまみを煮汁に引き出します。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/yuzu-daikon/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/412793e5-0afe-422e-852f-188e9c227a31_1798552012295.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>ゆず大根</image:title>
+      <image:caption>拍子木に切った大根を塩でもみ、ゆずの果汁を合わせた甘酢に漬けます。ひと口かじると、歯切れのよい大根からゆずが香ります。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/mille-feuille-a-la-vanille/</loc>
     <lastmod>2026-10-05</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/mille-feuille-a-la-vanille/"/>
@@ -2524,12 +2767,30 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/tako-no-yawarakani/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/440db4ee-3794-4d9b-ac07-7aebbeaaae10_1798551945589.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>たこのやわらか煮</image:title>
+      <image:caption>たこの足を炭酸水で静かに煮て、しょうゆと砂糖で甘辛く仕上げます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/patatas-panaderas/</loc>
     <lastmod>2026-10-22</lastmod>
     <image:image>
       <image:loc>https://tabelia.app/img/recipe-images/4448eb77-838d-5da0-a55f-3a7fddfc0886_1792630094981.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>パタタス・パナデラス（Patatas panaderas）</image:title>
       <image:caption>じゃがいも、玉ねぎ、緑のピーマンをフライパンで炒め焼きする、スペインの付け合わせ。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/kamo-nanban-soba/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/44dffd89-3046-415d-95e3-8c5145e8c17b_1798551923876.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>鴨南蛮そば</image:title>
+      <image:caption>合鴨の脂で長ねぎを焼き、その香りを温かいそばつゆに移します。</image:caption>
     </image:image>
   </url>
   <url>
@@ -2673,6 +2934,24 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/nakami-jiru/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/496e5691-5bc8-4e2e-b196-1d8b8115531e_1798551968640.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>中身汁</image:title>
+      <image:caption>ゆでこぼした豚のもつを細く切り、かつおの香る汁で煮ます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/fukagawa-meshi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/4a06e032-4adf-441a-917a-e35d532b4032_1798551890988.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>深川めし</image:title>
+      <image:caption>あさりとねぎを味噌仕立てで煮て熱いご飯にかける深川めしです。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/paris-brest/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/paris-brest/"/>
@@ -2791,6 +3070,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/chikuwa-no-isobeage/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/4df60de3-b18d-4504-9a10-e417c03eb04e_1798551873123.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>ちくわの磯辺揚げ</image:title>
+      <image:caption>青のりを混ぜた薄い衣でちくわを揚げます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/espinacas-con-garbanzos/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/espinacas-con-garbanzos/"/>
@@ -2801,6 +3089,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/4e4dd666-460a-5d72-b88f-d0d3f4920b28_1790832714573.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>ほうれん草とひよこ豆の煮込み（Espinacas con garbanzos）</image:title>
       <image:caption>ほうれん草とひよこ豆を、揚げ焼きしたパンとにんにくのペーストでまとめ、パプリカとクミンで香りを付けるセビリアの定番の煮込み。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/kozuyu/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/4ea07fe4-e053-4522-8c1a-e90175c4d00f_1798551968689.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>こづゆ</image:title>
+      <image:caption>干し貝柱の戻し汁で小さく切った具を煮る会津のこづゆです。</image:caption>
     </image:image>
   </url>
   <url>
@@ -2955,6 +3252,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/agedashi-mochi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/5421e8f8-ef7f-4f9b-826e-1fe684c71a7d_1798551873113.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>揚げ出し餅</image:title>
+      <image:caption>揚げた餅に熱いつゆを張り、大根おろしを添えます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/crostata-di-ricotta/</loc>
     <lastmod>2026-05-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/crostata-di-ricotta/"/>
@@ -3029,6 +3335,24 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/tai-chazuke/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/54f835d7-46b2-44e6-975a-d86712ac62d3_1798551914257.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>鯛茶漬け</image:title>
+      <image:caption>ごまだれをまとわせた鯛に熱い出汁を注ぎます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/aigamo-no-rosuni/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/555af01f-130d-401a-9ddf-39f61fd1b948_1798551933588.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>合鴨のロース煮</image:title>
+      <image:caption>合鴨の皮を焼いて脂を落とし、ねぎと一緒に煮含めます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/sorbetto-alla-pesca/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/sorbetto-alla-pesca/"/>
@@ -3070,6 +3394,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/5651720d-48ed-4177-9b5b-d18ba754b88e_1790663684325.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>ナポリ風ラグーのリガトーニ（Rigatoni al Ragù Napoletano）</image:title>
       <image:caption>ブラチョーレ（ペコリーノ・松の実・レーズンを包んだ牛肉ロール）、豚スペアリブ、サルシッチャを、トマトのパッサータで最低4〜5時間煮込むナポリの日曜日の伝統料理。鍋の表面がかすかに泡立つだけの火加減（ピッピャーレ）を保って煮る。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/yatsugashira-no-fukumeni/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/566a0532-6601-4868-8797-d1e97e5b1b65_1798551936986.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>八つ頭の含め煮</image:title>
+      <image:caption>八つ頭を大ぶりに切り、煮崩さずに味を含ませます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -3393,6 +3726,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/hamaguri-no-ushiojiru/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/5e5e2615-8ad6-4c3e-97d0-444bfef404ee_1798551744706.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>はまぐりの潮汁</image:title>
+      <image:caption>昆布を浸した水からはまぐりを煮て、貝のうまみを澄んだ汁に移します。三つ葉を添え、薄口しょうゆと塩で味を調えます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/pesce-allacqua-pazza/</loc>
     <lastmod>2026-05-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/pesce-allacqua-pazza/"/>
@@ -3487,6 +3829,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/60ad45f3-c1f5-4ebf-8fbd-88b744cb84bb_1791937318628.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>カイエッテ（Cajettes）</image:title>
       <image:caption>生のじゃがいもとライ麦粉で作るピエモンテの小さな団子。ほうれん草とトーマを生地に混ぜ、バターで炒めた玉ねぎと重ねて焼き、柔らかな団子の上に、香ばしいパン粉の層を作ります。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/renkon-manju/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/6102a6b1-7a80-48e9-b6b2-5601988741c2_1798551832589.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>れんこんまんじゅう</image:title>
+      <image:caption>すりおろしたれんこんに角切りのれんこんを混ぜ、蒸してあんをかけます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -3665,6 +4016,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/aji-furai/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/670c51d4-e97b-4a24-88e9-2d1589c98c44_1798551861906.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>あじフライ</image:title>
+      <image:caption>背開きのあじを一枚のまま揚げて身の厚みを残します。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/insalata-di-sgombro/</loc>
     <lastmod>2026-05-22</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/insalata-di-sgombro/"/>
@@ -3783,6 +4143,24 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/matsutake-no-dobinmushi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/69ea9759-2e73-4ccc-82b1-d3039e598152_1798551771555.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>松茸の土瓶蒸し</image:title>
+      <image:caption>松茸の香りを土瓶に閉じ込め、すだちを搾って香りの変化を楽しみます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/wafu-gyu-steak-oroshi-ponzu-zoe/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/6a02d554-8180-4425-bb1d-a0c90e5f40b8_1798551985992.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>和風牛ステーキおろしポン酢添え</image:title>
+      <image:caption>焼き付けた牛肉に大根おろしとゆずのぽん酢を添えます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/fideua/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/fideua/"/>
@@ -3879,12 +4257,30 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/takenoko-gohan/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/6b540da5-510a-4a37-974e-d42ed349f548_1798551891063.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>たけのこご飯</image:title>
+      <image:caption>たけのこと油揚げを昆布と削り節の出汁で炊き込みます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/carne-de-fiesta/</loc>
     <lastmod>2026-11-19</lastmod>
     <image:image>
       <image:loc>https://tabelia.app/img/recipe-images/6b9e7f3c-78cb-4e28-904e-95d758b2137a_1795140884167.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>カルネ・デ・フィエスタ（Carne de fiesta）</image:title>
       <image:caption>豚肉を白ワイン、にんにく、パプリカパウダー、香草に漬け、香ばしく揚げ焼きにするテネリフェの肉料理です。煮立てた漬け汁をからめて仕上げます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/hotate-no-kaiyaki-miso/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/6bc87ab7-8919-49bf-a6e0-0d2de2e0bbec_1798551832603.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>帆立の貝焼き味噌</image:title>
+      <image:caption>帆立を味噌仕立ての汁で煮て、溶き卵でとじます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -3924,6 +4320,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/6c79ac3f-e3a9-466d-91ce-13d391500800_1790663623208.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>4種チーズのペンネ（Penne ai Quattro Formaggi）</image:title>
       <image:caption>4種のチーズを絡めた、北イタリアのクリーミーなパスタ。ゴルゴンゾーラを主役に、フォンティーナ、パルミジャーノ、ペコリーノを合わせる。秘訣は沸騰させないこと。沸騰させるとチーズが分離する。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/gindara-no-saikyoyaki/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/6cc2fb69-b3da-4602-948c-e714a8fe4236_1798551807221.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>銀だらの西京焼き</image:title>
+      <image:caption>銀だらを西京白味噌に一昼夜漬け、焦げやすい味噌を拭って焼きます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -4027,6 +4432,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/tori-no-yasaimaki/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/6feb82c1-c8de-4d01-8c1f-c0e9aef0247a_1798551974943.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>鶏の野菜巻き</image:title>
+      <image:caption>鶏もも肉でごぼうとにんじんを巻き、甘辛く照りをつけます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/pizza-sette-sfoglie-di-cerignola/</loc>
     <lastmod>2026-12-08</lastmod>
     <image:image>
@@ -4116,6 +4530,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/733f8ddb-0c3f-4869-8454-5da5e0c9d620_1790654545807.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>日曜日のローストチキン（Poulet Rôti du Dimanche）</image:title>
       <image:caption>日曜の昼、フランスの家庭とロティスリーで焼かれる丸鶏のロースト。バターを塗り重ねて皮をパリッと焼き上げ、焼き汁から作るジュを添えて家族で切り分ける。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/tako-to-kyuri-no-sunomono/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/73697605-1405-4945-8081-251214fd1305_1798551744658.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>たこときゅうりの酢の物</image:title>
+      <image:caption>たこのそぎ切りと塩もみしたきゅうりを三杯酢で和えます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -4298,6 +4721,24 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/hotate-no-bata-joyuyaki/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/793df5c5-e3af-4bf3-88c2-ded6725bc328_1798551991795.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>帆立のバター醤油焼き</image:title>
+      <image:caption>帆立の貝柱に焼き色をつけ、仕上げにバターとしょうゆを絡めます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/iwanori-no-sumashi-zoni/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/794941f2-8c47-44cc-bbf1-e83ef124c9cc_1798551959268.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>岩のりのすまし雑煮</image:title>
+      <image:caption>ゆでた丸餅にすまし汁を張り、乾かした岩のりと花かつおをのせます。汁を吸ってほどける岩のりの香りを楽しむ一椀です。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/saumon-en-croute/</loc>
     <lastmod>2026-10-05</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/saumon-en-croute/"/>
@@ -4350,6 +4791,24 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/ika-somen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/7adacd3c-8260-4ce2-ba83-bd782a9710fb_1798551798390.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>いかそうめん</image:title>
+      <image:caption>いかを糸のように細く引き、しょうがじょうゆでいただきます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/hotate-no-shimofurizukuri/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/7b8a9431-22ba-4ccb-a8c2-b475e5b9b552_1798551795360.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>帆立の霜降り造り</image:title>
+      <image:caption>帆立の表面をさっと湯にくぐらせ、中心の甘みを残します。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/spinaci-al-burro-e-parmigiano/</loc>
     <lastmod>2026-07-26</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/spinaci-al-burro-e-parmigiano/"/>
@@ -4360,6 +4819,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/7baa779b-0d17-4bcd-82ef-a68baf4829de_1790663721730.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>ほうれん草のバター・パルミジャーノソテー（Spinaci al Burro e Parmigiano）</image:title>
       <image:caption>さっと茹でたほうれん草をバターでソテーし、パルミジャーノとナツメグで仕上げる北イタリアの定番の付け合わせ（コントルノ）。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/anago-no-tempura/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/7bbbc25c-3a24-404f-b0ed-6dbb054275ab_1798551891006.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>穴子の天ぷら</image:title>
+      <image:caption>開いた穴子を薄衣で揚げ、塩でいただきます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -4459,6 +4927,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/renkon-no-hasamiage/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/7dd44f49-1156-4bde-b433-bd7ac5e10816_1798551870015.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>れんこんのはさみ揚げ</image:title>
+      <image:caption>薄切りのれんこんでえびのすり身を挟みます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/flan-de-huevo/</loc>
     <lastmod>2026-10-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/flan-de-huevo/"/>
@@ -4469,6 +4946,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/7de4e7b7-4904-50f3-828e-59850d0b4d97_1790832723988.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>フラン・デ・ウエボ（Flan de huevo）</image:title>
       <image:caption>卵と牛乳の生地をカラメルを敷いた型に入れ、湯煎で静かに焼くスペインの食後の甘味。気泡の少ない、滑らかな口当たりに仕上げる。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/ebi-no-umani/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/7ea4e414-11dd-43fa-ab4e-f2602784e8c9_1798551991797.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>海老のうま煮</image:title>
+      <image:caption>頭と殻を残してえびを丸く曲げ、出汁で煮含めます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -4551,6 +5037,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/kamo-nanban-nabe/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/81316fcb-311f-4c00-8b98-2c9ac37b8b79_1798551986020.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>鴨南蛮鍋</image:title>
+      <image:caption>鴨の脂で焼いた長ねぎをたっぷり入れる鍋です。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/huevos-rotos-con-jamon/</loc>
     <lastmod>2026-10-21</lastmod>
     <image:image>
@@ -4623,6 +5118,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/sake-no-chanchanyaki/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/820d94e9-bba0-415b-b275-d72dc7dea6d9_1798551807238.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>鮭のちゃんちゃん焼き</image:title>
+      <image:caption>鮭と野菜を鉄板で蒸し焼きにし、味噌とバターを絡めます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/gratin-dauphinois/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/gratin-dauphinois/"/>
@@ -4633,6 +5137,24 @@
       <image:loc>https://tabelia.app/img/recipe-images/822279f8-fd42-404e-8691-227f55690fd0_1798443426710.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>グラタン・ドフィノワ（Gratin Dauphinois）</image:title>
       <image:caption>ドフィネ地方に伝わるじゃがいものグラタン。本場の定義ではチーズを一切載せず、じゃがいも・牛乳・生クリーム・にんにくだけで作る。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/kaki-no-dotenabe/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/82345993-d15e-45a6-b171-857c27811744_1798552005440.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>牡蠣の土手鍋</image:title>
+      <image:caption>土鍋の縁に味噌を塗り、少しずつ溶かしながらかきを煮ます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/tori-soboro-don/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/82575fe3-ac1e-4de6-9849-86a061eebd63_1798551902540.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>鶏そぼろ丼</image:title>
+      <image:caption>しょうが入りの鶏そぼろと炒り卵を二色に盛ります。</image:caption>
     </image:image>
   </url>
   <url>
@@ -4732,6 +5254,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/sekihan/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/83d04b50-f434-415a-964c-2c19b7cd64d2_1798552019827.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>赤飯</image:title>
+      <image:caption>ささげの煮汁でもち米を染め、せいろで蒸します。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/porri-brasati-al-burro/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/porri-brasati-al-burro/"/>
@@ -4789,12 +5320,30 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/ankimo-ponzu/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/84c8925a-a66c-4513-a43f-b7dc071de77e_1798551744669.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>あん肝ポン酢</image:title>
+      <image:caption>あん肝を筒状に蒸し、ゆずとしょうゆを合わせたぽん酢でいただきます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/coq-a-la-biere/</loc>
     <lastmod>2026-11-18</lastmod>
     <image:image>
       <image:loc>https://tabelia.app/img/recipe-images/84e6dc0a-0342-4bcc-a505-ebdb9393eca2_1798443426732.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>コック・ア・ラ・ビエール（Coq à la bière）</image:title>
       <image:caption>鶏を琥珀色のビールで煮込むフランス北部の料理です。玉ねぎとにんじんを加え、ビールの煮汁を煮詰めてソースにします。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/su-renkon/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/85270055-0a96-44a5-9e55-9ca169a52b24_1798551952776.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>酢れんこん</image:title>
+      <image:caption>輪切りのれんこんの外側から、隣り合う穴の間に向けて浅く切り込みを入れ、花の形に整えます。甘酢でさっと煮て、歯切れを残します。</image:caption>
     </image:image>
   </url>
   <url>
@@ -4826,6 +5375,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/85dfe82f-edc8-5070-93b6-a3fd8a7e1517_1793357680926.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>カルカムサス（Carcamusas）</image:title>
       <image:caption>RTVEの現地料理紹介にあるチョリソ・ハモン・グリーンピース入りを採用する。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/ayu-no-shioyaki/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/8648c4ce-0492-4416-8e50-d11c1ba57376_1798551807235.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>鮎の塩焼き</image:title>
+      <image:caption>鮎のひれに化粧塩をつけ、皮を香ばしく焼きます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -4892,6 +5450,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/8722b2d8-5209-4e66-8760-63ee2c25f5c3_1790663514832.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>ンドゥイヤとトマトのフィレヤ（Fileja con 'Nduja e Pomodoro）</image:title>
       <image:caption>カラブリアの手打ちパスタ「フィレヤ」を、ヴィボ・ヴァレンツィア産の激辛サラミ「ンドゥイヤ」のトマトソースで和えるパスタ。ンドゥイヤは豚の脂と唐辛子で作る柔らかなサラミで、ソースに溶かすと強烈な辛みと旨みが広がる。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/nishin-soba/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/8764b95c-2574-4486-bb77-b8aa53417a69_1798551923883.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>にしんそば</image:title>
+      <image:caption>戻した身欠きにしんを甘辛く煮て、澄んだつゆのそばにのせます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -5216,12 +5783,30 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/tonkatsu/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/8f59d831-2113-4df9-a718-88ede291bb0b_1798551861833.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>とんかつ</image:title>
+      <image:caption>厚切りの豚ロースにパン粉をまとわせ、二度揚げで衣をさっくり仕上げます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/poulet-a-la-creme/</loc>
     <lastmod>2026-11-18</lastmod>
     <image:image>
       <image:loc>https://tabelia.app/img/recipe-images/8febed1e-7411-4a65-ae13-080a0245e8bc_1798443426722.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>プーレ・ア・ラ・クレーム（Poulet à la crème）</image:title>
       <image:caption>切り分けた鶏をバターで焼き、生クリームと白ワインで煮ます。こしたソースをかけると、鶏ときのこのうまみがクリームに重なります。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/karami-mochi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/8fff258e-fb1d-4caf-9fa7-73b8bcb51199_1798552023570.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>からみ餅</image:title>
+      <image:caption>ゆでたての餅を辛みのある大根おろしで和えます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -5248,6 +5833,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/90157a59-027a-41ba-9713-d07a27160b16_1791218080137.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>オマール海老のビスク（Bisque de Homard）</image:title>
       <image:caption>米でとろみをつける古典の作り方のオマール海老のビスク。殻ごと炒めて煮た海老を米と一緒に砕き、殻から香りを搾り切るように漉して、沸かさずにバターと生クリームでまとめる。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/aji-no-namero/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/903ac860-b5f9-4c6c-9ee7-e89eb4e382c9_1798551780135.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>あじのなめろう</image:title>
+      <image:caption>あじを薬味と味噌でたたき、身の粒を残しながら粘りを出します。</image:caption>
     </image:image>
   </url>
   <url>
@@ -5391,6 +5985,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/sawara-no-yuanyaki/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/95423f8e-48ff-42bf-885b-938692081596_1798551807231.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>さわらの幽庵焼き</image:title>
+      <image:caption>ゆずの輪切りを浮かべた漬け汁にさわらを浸してから焼きます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/involtini-di-pesce-spada/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/involtini-di-pesce-spada/"/>
@@ -5401,6 +6004,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/955a2f4b-0575-4863-8037-439ea0d36bba_1790663557428.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>メカジキのインヴォルティーニ（Involtini di Pesce Spada）</image:title>
       <image:caption>薄切りのメカジキでパン粉・松の実・レーズン・パセリの詰め物を巻き、串に刺して焼くシチリアの料理。甘じょっぱい詰め物がメカジキの旨みを引き立てる。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/shiromiso-jitate-no-kyozoni/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/955eb9be-4b47-4788-bb3c-8429f23d5850_1798551775810.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>白味噌仕立ての京雑煮</image:title>
+      <image:caption>丸餅と里芋をゆで、甘みのある西京白味噌を溶いた汁を注ぎます。仕上げに花かつおをのせます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -5432,6 +6044,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/96917a8f-df64-45d4-9b50-bd41dd63415c_1795006446286.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>ヴォー・オ・ゾリーヴ（Veau aux olives）</image:title>
       <image:caption>仔牛肉を香草とワインで煮て、仕上げにグリーンオリーブを加えます。柔らかい肉に、果実の塩気と香りがよく合います。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/kuri-gohan/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/969decdb-9f77-442d-9d8d-e29cffd0709d_1798551891019.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>栗ご飯</image:title>
+      <image:caption>むきたての栗を塩と清酒で炊き込みます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -5563,6 +6184,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/miyako-kurumi-zoni/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/9a177240-105b-49d5-af8d-48dfaa670e7a_1798551955456.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>宮古くるみ雑煮</image:title>
+      <image:caption>鮭と根菜を煮た汁に焼き餅を入れ、甘いくるみだれを別の器に添えます。椀から餅を取り出し、たれをからめていただきます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/linguine-ai-gamberi-e-zucchine/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/linguine-ai-gamberi-e-zucchine/"/>
@@ -5576,12 +6206,39 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/tataki-gobo/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/9ab4db6c-fcfb-4a8e-bcb4-b11283884ac6_1798551744692.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>たたきごぼう</image:title>
+      <image:caption>ゆでたごぼうを軽くたたき、繊維の間に甘酢と香ばしいごまをからめます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/tori-no-matsukazeyaki/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/9b0832d4-b310-4f58-b2ab-109d7d94b706_1798551816240.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>鶏の松風焼き</image:title>
+      <image:caption>鶏ひき肉の半分をそぼろにし、残りのひき肉と合わせて四角く焼きます。表にだけ白ごまを振り、羽子板形に切り分けます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/buri-no-teriyaki/</loc>
     <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://tabelia.app/img/recipe-images/9b1d0fc0-bc32-4c39-ac57-09417673d726_1798446115462.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>ぶりの照り焼き</image:title>
       <image:caption>ぶりに薄く下味をつけて焼き、長ねぎと一緒にたれを煮からめます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/kitsune-udon/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/9b5e92b3-48b1-42e5-9617-b48707d8fc29_1798551923916.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>きつねうどん</image:title>
+      <image:caption>甘辛く含め煮にした油揚げを薄口しょうゆ仕立てのうどんにのせます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -5833,6 +6490,24 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/tai-no-matsukawazukuri/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/a2ca2737-43ba-4e9a-8f66-66af6a544fda_1798551771594.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>鯛の松皮造り</image:title>
+      <image:caption>真鯛の皮だけに湯を当て、身との食感の違いを残します。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/kohaku-namasu/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/a2dc16fe-1f9d-42ee-9dce-54b4084604e6_1798551744815.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>紅白なます</image:title>
+      <image:caption>大根の白に細いにんじんの赤が映える、お正月の酢の物です。塩をしてから水気を絞り、米酢と砂糖でさっぱりと仕上げます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/pommes-de-terre-a-la-boulangere/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/pommes-de-terre-a-la-boulangere/"/>
@@ -5865,6 +6540,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/a3a8ea42-4e18-4ce2-afa4-96d024c859c2_1790663485687.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>ひよこ豆のトマト煮（Ceci in Umido）</image:title>
       <image:caption>ひよこ豆をローズマリーとトマトでゆっくり煮込む、トスカーナの素朴な副菜。ひよこ豆は、豆好きのイタリア人に「il fagiolo del povero（貧者の豆）」と呼ばれて親しまれてきた。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/kasu-jiru/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/a47a90e2-7991-4d8f-a380-dd39f526a0ed_1798551771543.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>粕汁</image:title>
+      <image:caption>根菜と鮭を煮た熱い汁で酒粕をゆっくり溶きのばします。</image:caption>
     </image:image>
   </url>
   <url>
@@ -5994,6 +6678,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/a7e27d01-b217-4263-9f64-d97e2d5a3817_1790663431700.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>シチリア風アランチーニ（Arancini Siciliani）</image:title>
       <image:caption>サフランライスでラグー、グリーンピース、モッツァレラを包み、パン粉をまとわせて揚げるシチリアの米料理。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/sansai-okowa/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/a8b8c6a4-a690-46ec-b5b2-60db537dea3d_1798551902472.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>山菜おこわ</image:title>
+      <image:caption>せいろで蒸したもち米に煮含めた山菜を混ぜ、二度蒸しします。</image:caption>
     </image:image>
   </url>
   <url>
@@ -6159,6 +6852,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/kani-no-takikomigohan/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/ac61133d-ac15-47ab-837f-018807a824ea_1798552019832.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>かにの炊き込みご飯</image:title>
+      <image:caption>昆布をのせて米を炊き、ほぐし身を二度に分けて加えます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/caldereta-extremena/</loc>
     <lastmod>2026-11-20</lastmod>
     <image:image>
@@ -6217,6 +6919,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/kaki-furai/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/aee2d868-d3fb-42d9-a14d-b0a44d1fb6d0_1798551869282.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>牡蠣フライ</image:title>
+      <image:caption>かきのひだについた汚れを落とし、衣で包んで揚げます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/insalata-mista/</loc>
     <lastmod>2026-05-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/insalata-mista/"/>
@@ -6261,6 +6972,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/nagoya-zoni/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/afcc354e-78f5-461d-af88-7d8645a84f78_1798551952980.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>名古屋雑煮</image:title>
+      <image:caption>角餅を焼かずにかつおの出汁で煮て、餅菜を合わせます。椀によそってから花かつおを振ります。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/melanzane-alla-scapece/</loc>
     <lastmod>2026-05-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/melanzane-alla-scapece/"/>
@@ -6271,6 +6991,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/afd5424f-1c7d-4d32-9324-76639e1cc1d7_1790663575645.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>メランザーネ・アッラ・スカペーチェ（Melanzane alla Scapece）</image:title>
       <image:caption>揚げたなすをミントとビネガーでマリネするナポリの伝統前菜。夏に作り置きできる保存食でもある。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/gyuniku-no-shigureni/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/b004b324-191f-4f9b-ac40-8f1ec0dfad07_1798551982817.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>牛肉のしぐれ煮</image:title>
+      <image:caption>牛肉をほぐしながら甘辛く煮て、最後に細切りのしょうがを加えます。煮汁はご飯にのせても流れない程度に詰めます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -6354,6 +7083,24 @@
       <image:loc>https://tabelia.app/img/recipe-images/b246206e-9f96-4f95-b39e-983d4fd1500b_1798432945482.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>フィナンシェ（Financiers）</image:title>
       <image:caption>焦がしバターの香りを生かした、金の延べ棒のような長方形の焼き菓子です。卵白とアーモンドパウダーを使い、縁は香ばしく、中はしっとりと焼き上げます。4人分で8個焼けます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/nagaimo-no-bainikuae/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/b29e59fc-0ea3-42f5-9d53-89c524ca8178_1798552012293.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>長芋の梅肉和え</image:title>
+      <image:caption>短冊に切った長芋に、包丁でたたいた梅肉と大葉を絡めます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/hoto/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/b2dddd7b-d725-4545-8dbd-beb0aada0298_1798551926776.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>ほうとう</image:title>
+      <image:caption>塩を加えず打った幅広の麺を、かぼちゃや根菜と煮込みます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -6451,6 +7198,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/wakatake-wan/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/b618996c-8873-40f6-85d2-1e1a52ea1bdc_1798551771561.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>若竹椀</image:title>
+      <image:caption>薄く切ったたけのことわかめを合わせ、木の芽を吸い口にします。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/maccarrones-a-ferrittu/</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image>
@@ -6479,6 +7235,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/b6eaf1c0-aa84-467f-a93a-c7901ce0618d_1793496994054.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>パンケマオ（Panquemao）</image:title>
       <image:caption>柑橘の皮とオリーブオイルを練り込み、砂糖を散らして濃いきつね色に焼くバレンシアの菓子パンです。手でしっかりこね、二度の発酵を経て、やわらかくふくらんだ丸いパンに仕上げます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/suzuki-no-arai/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/b7f8c1c0-a3a1-407d-a3f2-ef7a7f33f387_1798551795740.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>すずきの洗い</image:title>
+      <image:caption>すずきの薄い身を氷水の中で泳がせ、身を縮ませます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -6541,6 +7306,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/b99d1139-dd5c-47f5-9224-695af7ea4966_1798443426681.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>フィアドーヌ・コルス（Fiadone Corse）</image:title>
       <image:caption>コルシカ島特産のチーズ「ブロッチュ」とレモン、卵、砂糖だけで作る、台の生地を使わない焼きチーズ菓子。粉を使わないため口当たりは軽く、チーズとレモンの風味がまっすぐに立つ。表面にしっかり焼き色をつけるのがコルシカ流で、材料が少ないぶん、焼き加減がそのまま仕上がりを決める。島の家庭で復活祭や日曜の食卓に焼かれてきた菓子。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/gyuniku-no-yawatamaki/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/b9a07b75-bbff-46a5-8946-4cb8397f8d36_1798551826233.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>牛肉の八幡巻き</image:title>
+      <image:caption>ごぼうとにんじんを市松模様に組み、薄切りの牛肉で巻きます。転がしながらたれを煮詰めて、表面につやを出します。</image:caption>
     </image:image>
   </url>
   <url>
@@ -6609,6 +7383,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/kenchin-jiru/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/ba3fa8dc-b583-46b4-a4c5-5e0fcb24cfa1_1798551771577.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>けんちん汁</image:title>
+      <image:caption>ごま油で炒めた根菜と手で崩した豆腐を昆布と椎茸の精進出汁で煮ます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/natsu-yasai-no-agebitashi/</loc>
     <lastmod>2026-12-26</lastmod>
     <image:image>
@@ -6666,6 +7449,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/hakata-mizutaki/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/bbaf5202-b818-476e-9d9e-ad76941798dd_1798551858952.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>博多水炊き</image:title>
+      <image:caption>骨付き肉から取った鶏のスープを味わってから野菜を煮ます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/gnocchi-alla-sorrentina/</loc>
     <lastmod>2026-08-15</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/gnocchi-alla-sorrentina/"/>
@@ -6692,6 +7484,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/awabi-no-sakamushi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/bce3f56a-4dc7-41d7-9616-d467884326ab_1798551991775.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>あわびの酒蒸し</image:title>
+      <image:caption>あわびを殻つきで蒸し、蒸し汁を薄切りの身にかけます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/impepata-di-cozze/</loc>
     <lastmod>2026-05-22</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/impepata-di-cozze/"/>
@@ -6702,6 +7503,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/bcebb6de-a2d5-4c4a-be24-63c164211d60_1790663546690.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>ムール貝の黒胡椒蒸し（Impepata di Cozze）</image:title>
       <image:caption>ナポリで親しまれる、ごく簡素な魚介料理。ムール貝を蓋付きの鍋で一気に蒸して殻を開かせ、黒こしょうをたっぷり効かせて、出てきた香り豊かな汁ごと味わう。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/komatsuna-to-aburaage-no-nibitashi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/bd75d68d-791f-4290-930d-04f7fd90b8ed_1798551744652.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>小松菜と油揚げの煮びたし</image:title>
+      <image:caption>油揚げに含ませた出汁を、小松菜の茎の歯触りと楽しむ煮びたしです。</image:caption>
     </image:image>
   </url>
   <url>
@@ -6754,6 +7564,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/be58a032-d9ba-4969-9df7-81aaf684ca6f_1790663708539.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>トマトソースのスパゲッティ（Spaghetti al Pomodoro）</image:title>
       <image:caption>トマト、にんにく、バジル、オリーブオイルで作る、ナポリの簡素なパスタ。素材の良さがそのまま味に出る。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/ebi-shinjo-no-osuimono/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/be5b4717-1858-41e0-b630-30033a41831c_1798551744683.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>海老しんじょのお吸い物</image:title>
+      <image:caption>粗くたたいたえびの半量をすり、残りを混ぜて粒の食感を残します。</image:caption>
     </image:image>
   </url>
   <url>
@@ -6824,6 +7643,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/c18241b6-4ef5-49fa-976b-b0e3534f6eda_1798443426709.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>アンコウのアルモリケーヌ（Lotte à l'Armoricaine）</image:title>
       <image:caption>骨付きのアンコウの尾の身を、ラングスティーヌ（アカザエビ）の殻とトマト、コニャック、白ワインで煮込み、生クリームを加えたオレンジ色のソースで食べる魚料理。バスマティ米を輪にして添える。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/koyadofu-no-fukumeni/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/c1b3b6e4-2b12-444c-9669-e9f3c7df75cd_1798552012269.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>高野豆腐の含め煮</image:title>
+      <image:caption>高野豆腐を柔らかく戻し、少し甘めの煮汁をたっぷり含ませます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -7007,6 +7835,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/c54c4d0c-ba5c-49cc-942c-c7288e07ecdd_1790663692936.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>リゾット・アッラ・ピロータ（Risotto alla Pilota）</image:title>
       <image:caption>マントヴァのリゾット。かき混ぜて澱粉を引き出すミラノ式とは逆に、塩水で炊いた米を布と蓋で蒸らし、一粒ずつほどける「sgranato（ズグラナート）」に仕上げる。崩して焼いたサラメッラ（マントヴァの生ソーセージ）を、肉汁と脂ごと合わせる。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/toriten/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/c59006b3-56b6-4a78-bf69-bfc006c7d1bd_1798551869478.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>とり天</image:title>
+      <image:caption>にんにくで下味をつけた鶏肉を、卵入りの衣で揚げます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -7233,6 +8070,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/kinmedai-no-nitsuke/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/cb578d2a-61ee-4d8e-908e-903883e7caef_1798551832598.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>金目鯛の煮付け</image:title>
+      <image:caption>金目鯛とごぼうを浅鍋に並べ、煮汁をかけながら煮ます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/bohemienne-comtadine/</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image>
@@ -7265,6 +8111,24 @@
       <image:loc>https://tabelia.app/img/recipe-images/cc269c19-d29b-4333-89ef-3c260705db12_1798443426776.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>鶏肉のディアボラ風グリル（Pollo alla Diavola）</image:title>
       <image:caption>背骨を外して平らに開いた丸鶏に唐辛子と黒こしょうをたっぷりまぶし、重しで押さえて焼く、トスカーナやラツィオの鶏のグリル。厚さがそろうので、外はカリカリ、中はジューシーに焼き上がる。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/isobeyaki/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/cc878c99-61e1-4dc1-9bf7-c4d22ca9797b_1798552022761.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>磯辺焼き</image:title>
+      <image:caption>焼いた角餅にしょうゆを二度つけ、焼きのりで巻きます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/asari-no-sakamushi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/cc981ca6-208a-4b4e-a8c9-81d484a9b5a8_1798551852048.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>あさりの酒蒸し</image:title>
+      <image:caption>殻ごと清酒で蒸し、貝から出た汁も一緒に盛ります。</image:caption>
     </image:image>
   </url>
   <url>
@@ -7395,6 +8259,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/maguro-no-yamakake/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/cf1a7940-be95-4701-a500-4f7d2150c835_1798551795379.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>まぐろの山かけ</image:title>
+      <image:caption>しょうゆで下味をつけたまぐろに、すりおろした長芋をかけます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/risotto-al-barolo/</loc>
     <lastmod>2026-05-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/risotto-al-barolo/"/>
@@ -7486,6 +8359,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/hakata-zoni/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/d2ffffac-118a-4830-84de-49c646c78b25_1798551968676.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>博多雑煮</image:title>
+      <image:caption>焼きあごと昆布、かつお節の出汁に、塩をしたぶりとかつお菜を合わせます。丸餅を別にゆで、澄んだ汁を張ります。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/trouchia/</loc>
     <lastmod>2026-10-27</lastmod>
     <image:image>
@@ -7504,6 +8386,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/nanakusa-gayu/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/d3bd0f17-75b3-47ee-9c5d-977f37b0ae88_1798552019858.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>七草粥</image:title>
+      <image:caption>米からゆっくり炊いた粥に春の七草を混ぜます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/casoncelli-alla-bergamasca/</loc>
     <lastmod>2026-10-08</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/casoncelli-alla-bergamasca/"/>
@@ -7514,6 +8405,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/d3ebeb70-8304-4b1d-bdc4-1bea385843e1_1790663479155.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>ベルガモ風カゾンチェッリ（Casoncelli alla Bergamasca）</image:title>
       <image:caption>牛ひき肉・生ソーセージ・干しぶどうなどを詰めた、ベルガモの半月形の詰め物パスタ。焦がしバター・パンチェッタ・セージのソースで食べる。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/wakatake-ni/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/d471f7a9-2067-4ebf-9968-e918c22e6da4_1798551832600.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>若竹煮</image:title>
+      <image:caption>出汁で含め煮にしたたけのこに、わかめを合わせてさっと温めます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -7597,6 +8497,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/tako-no-karaage/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/d5ca639e-8232-4eb9-820d-84f6fb9b253c_1798551869295.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>たこの唐揚げ</image:title>
+      <image:caption>たこにしょうがじょうゆで下味をつけ、片栗粉をまぶして香ばしく揚げます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/gratin-de-chou-fleur/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/gratin-de-chou-fleur/"/>
@@ -7667,6 +8576,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/edo-zoni/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/d8f65af2-ed3c-4e15-8c53-1ed1d788b696_1798551955375.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>江戸雑煮</image:title>
+      <image:caption>焼いた角餅に鶏のうまみを重ねたすまし汁を注ぎ、小松菜とにんじんを添えます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/cacciucco-alla-livornese/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/cacciucco-alla-livornese/"/>
@@ -7695,6 +8613,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/d963669b-5c11-42fd-b505-04198ad313f1_1798443426743.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>マラガ風サラダ（Ensalada malagueña）</image:title>
       <image:caption>ゆでたじゃがいもに、塩だら、オレンジ、葉玉ねぎ、グリーンオリーブを重ねるサラダです。たらの塩気と果実の甘みを、オリーブオイルでまとめます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/tako-meshi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/d994269b-3ac2-464d-9f8e-e68d71052b2a_1798551902463.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>たこ飯</image:title>
+      <image:caption>たこの薄切りにしょうがを利かせて炊き上げます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -7794,6 +8721,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/noppe/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/da904b91-12fa-45ba-8e7f-c98475a17964_1798551968641.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>のっぺ</image:title>
+      <image:caption>里芋から出る自然なとろみで具をまとめる新潟の煮物です。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/verdure-grigliate-miste/</loc>
     <lastmod>2026-05-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/verdure-grigliate-miste/"/>
@@ -7826,6 +8762,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/db34d495-d854-4567-a313-34d41da80b2d_1798443426704.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>コック・オー・リースリング（Coq au Riesling）</image:title>
       <image:caption>焼き色をつけた骨付き鶏肉を、アルザスの辛口リースリングで煮込みます。マッシュルームの入った煮汁に生クリームを加え、鶏肉にかけて食べます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/hoshi-shiitake-no-amakara-ni/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/db5903fa-9eac-4dbc-915c-c03da7203356_1798552012314.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>干し椎茸の甘辛煮</image:title>
+      <image:caption>干し椎茸を一晩戻し、その戻し汁でつやよく煮詰めます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -7943,6 +8888,24 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/anmochi-zoni/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/ddb5b273-9e14-49cc-963a-7cd296a635c3_1798551959273.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>あん餅雑煮</image:title>
+      <image:caption>煮干しの出汁で大根と金時にんじんを煮て、あん入りの丸餅を合わせます。甘い白味噌を溶いたら、餅が破れないうちに椀へ移します。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/shungiku-to-kikka-no-ohitashi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/ddcb5310-7489-49eb-8c6f-b3e4b340f24f_1798551744697.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>春菊と菊花のおひたし</image:title>
+      <image:caption>香りの強い春菊に、酢を落とした湯で色よくゆでた菊を合わせます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/aragosta-alla-catalana/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/aragosta-alla-catalana/"/>
@@ -7966,6 +8929,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/de570fd6-94b3-4f7d-8282-b9e195b06d38_1790663638583.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>鶏肉のレモンピッカータ（Piccata di Pollo al Limone）</image:title>
       <image:caption>仔牛のスカロッピーナ（薄切り肉）を鶏胸肉に置き換えた定番の肉料理。鶏胸肉を薄くたたいて素早く焼き、レモン・ケッパー・バターのソースで仕上げる。イタリアの家庭でよく作られる。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/hitsumabushi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/de9e83b4-ee29-4913-9b7e-d0ef13c02d07_1798551902503.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>ひつまぶし</image:title>
+      <image:caption>うなぎをたれ焼きにし、薬味と熱い出汁を添えます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -8043,6 +9015,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/unagi-no-kabayaki/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/e28ff5ba-d595-4912-833b-e8674e42a535_1798551807216.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>うなぎの蒲焼き</image:title>
+      <image:caption>うなぎの白焼きを蒸し、たれを何度も塗って焼き上げます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/piselli-alla-fiorentina/</loc>
     <lastmod>2026-07-26</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/piselli-alla-fiorentina/"/>
@@ -8101,6 +9082,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/e39b1566-a6a1-46b5-9108-110da93a4814_1790663536391.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>仔牛の白いラグーのガルガネッリ（Garganelli al Ragù Bianco di Vitello）</image:title>
       <image:caption>トマトを使わない「白いラグー（ラグー・ビアンコ）」で仕上げる、エミリア＝ロマーニャの手打ちパスタ。仔牛肉の繊細な旨みを、白ワインと野菜だけで引き出す。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/kaki-meshi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/e43429a4-e32d-4bf5-82ae-d1db0553cb82_1798551902530.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>かき飯</image:title>
+      <image:caption>かきの煮汁で米を炊き、仕上げに身を戻します。</image:caption>
     </image:image>
   </url>
   <url>
@@ -8210,6 +9200,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/e6d9e877-755c-484e-a25b-b811907c460d_1795178893646.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>あんこうとじゃがいもの焦がしにんにく煮（Rap amb all cremat）</image:title>
       <image:caption>にんにくを濃いきつね色に炒め、トマト、じゃがいも、あんこうを煮込みます。にんにくの香ばしさと魚のうまみを煮汁に移す、カタルーニャの海辺の料理です。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/shimesaba/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/e6f2b654-8b63-4b79-85a3-273f9e95b152_1798551783319.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>しめさば</image:title>
+      <image:caption>冷蔵庫で塩を当てたさばを米酢で締め、銀色の皮を残します。</image:caption>
     </image:image>
   </url>
   <url>
@@ -8359,6 +9358,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/kakitama-jiru/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/ec45895a-1af6-4200-a10d-72fc1afae35a_1798551771592.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>かきたま汁</image:title>
+      <image:caption>薄くとろみをつけた吸い地に卵を細く流して仕上げます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/carpaccio-di-manzo/</loc>
     <lastmod>2026-05-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/carpaccio-di-manzo/"/>
@@ -8391,6 +9399,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/ed4bf25b-6ffe-4778-861f-b0059b9591f7_1792455101228.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>ファーヴェ・デイ・モルティ（Fave dei morti）</image:title>
       <image:caption>アーモンドを細かく挽き、卵と小麦粉を合わせて丸く焼くマルケ州のお菓子です。中央を指でくぼませ、レモンの皮とシナモンを香らせます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/renkon-no-kinpira/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/ed5cec18-5f34-471a-833c-141c2da6fe16_1798552008569.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>れんこんのきんぴら</image:title>
+      <image:caption>輪切りにしたれんこんに赤唐辛子の香りを移し、本みりんとしょうゆをさっと煮からめます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -8466,6 +9483,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/ef35efce-9d46-4aaf-9a42-edf06983b39f_1796431351511.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>ヴァンデー風白いんげん豆の煮込み（Mogettes à la vendéenne）</image:title>
       <image:caption>乾燥した白いんげん豆のモジェットをにんにくとタイムでやわらかく煮て、バターをなじませるヴァンデーの豆料理です。豆が少し崩れた煮汁まで一緒に盛り、肉料理に添えます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/shijimi-no-misoshiru/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/ef4685ca-0a7d-4609-b8a3-31c8a0963aca_1798551771605.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>しじみの味噌汁</image:title>
+      <image:caption>しじみを水から煮て貝の汁に米味噌を溶きます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -8598,6 +9624,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/f1eb261e-34a5-4fcb-a9dd-5a016cf7b8ea_1790663448563.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>スズキの塩釜焼き（Branzino al Sale）</image:title>
       <image:caption>丸ごとのスズキの腹にハーブを詰め、粗塩ですっかり覆ってオーブンで焼く塩釜焼き。塩の殻の中で蒸し焼きになり、身がしっとり仕上がる。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/goma-dofu/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/f2117107-db05-4b31-a734-b588d62baea5_1798551700576.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>胡麻豆腐</image:title>
+      <image:caption>昆布の出汁と本葛を練り、白ごまの油分でなめらかに仕上げます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -8764,6 +9799,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/wafu-rosuto-bifu/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/f6ecb417-444e-43ca-a60c-fbca56be1fff_1798551933561.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>和風ローストビーフ</image:title>
+      <image:caption>牛もも肉をオーブンで焼き、肉汁にしょうゆと本みりんを合わせます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/rabotte-picarde/</loc>
     <lastmod>2026-11-17</lastmod>
     <image:image>
@@ -8814,6 +9858,24 @@
       <image:loc>https://tabelia.app/img/recipe-images/f8e29633-e975-47e7-b886-adf773d59458_1795164151378.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>塩だらのにんにくパプリカ焼き（Bacallà a la llauna）</image:title>
       <image:caption>塩抜きしたたらに薄力粉をまぶして揚げ焼きにし、にんにくとパプリカ、白ワインのソースをかけてオーブンで仕上げます。金属製の焼き皿で焼く、バルセロナの料理です。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/satoimo-no-dengaku/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/f9c5ca24-e23a-4a61-af3f-54dc341b4ca1_1798551832578.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>里芋の田楽</image:title>
+      <image:caption>蒸した里芋に照りのある練り味噌をのせて焼きます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/wakegi-to-asari-no-nuta/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/fa0c07ea-17f3-4b66-96e5-96f583fc88a9_1798551744725.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>わけぎとあさりのぬた</image:title>
+      <image:caption>酒蒸しにしたあさりとわけぎを、甘みのある酢味噌で和えます。</image:caption>
     </image:image>
   </url>
   <url>
