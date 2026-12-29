@@ -1,89 +1,104 @@
-// 「今日の Hodie」。日付だけを種に Hodie（今日作る）の候補から1品を選ぶ。
+var TabeliaHodieCore=(function(){
+const HODIE_EPOCH_UTC = Date.UTC(2026, 9, 10);
+const HODIE_REPEAT_WINDOW = 90;
+const HODIE_CUISINE_RUN = 2;
+const HODIE_DAY_MS = 86400000;
+function hodieDayIndex(year, month, day) {
+    const n = Math.round((Date.UTC(year, month - 1, day) - HODIE_EPOCH_UTC) / HODIE_DAY_MS);
+    return n > 0 ? n : 0;
+}
+function hodieDayIndexOf(date) {
+    return hodieDayIndex(date.getFullYear(), date.getMonth() + 1, date.getDate());
+}
+function hodieHash32(s) {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+}
+function hodieRanked(pool, day) {
+    return pool
+        .map((entry) => ({ entry, key: hodieHash32(day + ':' + entry.slug) }))
+        .sort((a, b) => a.key - b.key || (a.entry.slug < b.entry.slug ? -1 : 1))
+        .map((x) => x.entry);
+}
+function hodieSequence(pool, lastDay) {
+    const picks = [];
+    if (!pool || pool.length === 0)
+        return picks;
+    const window = Math.min(HODIE_REPEAT_WINDOW, Math.max(0, pool.length > HODIE_REPEAT_WINDOW ? pool.length - 1 : Math.floor(pool.length / 2)));
+    for (let day = 0; day <= lastDay; day++) {
+        const order = hodieRanked(pool, day);
+        const recent = {};
+        for (let i = Math.max(0, day - window); i < day; i++)
+            recent[picks[i].slug] = true;
+        const prev = day > 0 ? picks[day - 1] : null;
+        let runCuisine = null;
+        if (day >= HODIE_CUISINE_RUN) {
+            let same = true;
+            for (let j = 1; j <= HODIE_CUISINE_RUN; j++)
+                if (picks[day - j].cuisine !== picks[day - 1].cuisine)
+                    same = false;
+            if (same)
+                runCuisine = picks[day - 1].cuisine;
+        }
+        const rules = [
+            (e) => !recent[e.slug] && e.cuisine !== runCuisine && (!prev || e.course !== prev.course),
+            (e) => !recent[e.slug] && e.cuisine !== runCuisine,
+            (e) => !recent[e.slug],
+            () => true,
+        ];
+        let chosen = null;
+        for (let r = 0; r < rules.length && !chosen; r++) {
+            for (let k = 0; k < order.length; k++) {
+                if (rules[r](order[k])) {
+                    chosen = order[k];
+                    break;
+                }
+            }
+        }
+        picks.push(chosen);
+    }
+    return picks;
+}
+function hodiePicksFor(pool, day) {
+    const seq = hodieSequence(pool, day);
+    return { today: seq[day] || null, yesterday: day > 0 ? seq[day - 1] || null : null };
+}
+function chooseHodie(pool, day, exclude) {
+    const picks = hodiePicksFor(pool, day);
+    if (picks.today && exclude && picks.today.slug === exclude)
+        return picks.yesterday || null;
+    return picks.today;
+}
+const HODIE_POOL_URL = 'https://tabelia.app/recipes/hodie-daily.json';
+
+return {HODIE_EPOCH_UTC,HODIE_REPEAT_WINDOW,hodieDayIndex,hodieDayIndexOf,hodieHash32,hodieSequence,hodiePicksFor,chooseHodie};
+})();
+// 「今日の Hodie」のカードの描画とブラウザでの差し替え。
 //
-// 1つの実装を生成器（Node。静的 HTML に生成日の1品を焼く）とブラウザ（閲覧日の1品に差し替える）の
-// 両方で使う。生成器は scripts/lib/web-hodie.ts 経由で require し、公開サイトには候補の JSON を
-// 末尾に足した /recipes/hodie-daily.js として書き出す（generate-web-recipes.ts）。
-//
-// 選び方（docs/KPI.md 第2層・2026-10-21 決定）
-//   - 同じ日は誰が見ても同じ料理。翌日は別の料理
-//   - 同じ国が3日続かない。同じコースが2日続かない。直近 REPEAT_WINDOW 日に出した料理は出さない
-//   - 候補の並び順には依存しない（日付と slug のハッシュで順位を決める）。候補が増減すると、
-//     その日以降の料理は決め直しになる。過去に見せた料理の記録は持たない
-//   - 条件を満たす候補が無い日は、コース → 国 → 繰り返しの順に条件を外す
+// 選び方（日付と候補から1品を決める）は src/lib/hodieDaily.ts が唯一の正で、アプリも同じ関数を使う。
+// 生成器（Node）は require で読み、公開サイトの /recipes/hodie-daily.js には scripts/lib/web-hodie.ts が
+// hodieDaily.ts をブラウザ用に変換したもの（グローバル TabeliaHodieCore）を先頭に、候補の JSON を末尾に足す。
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.TabeliaHodieDaily = factory();
-})(typeof self !== 'undefined' ? self : this, function () {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('../src/lib/hodieDaily'));
+  // eslint-disable-next-line no-undef -- hodie-daily.js の先頭で web-hodie.ts が定義する
+  else root.TabeliaHodieDaily = factory(TabeliaHodieCore);
+})(typeof self !== 'undefined' ? self : this, function (core) {
   'use strict';
 
-  var EPOCH_UTC = Date.UTC(2026, 9, 10); // Hodie 公開日（2026-10-10）。これより前の日付は 0 日目として扱う
-  var DAY_MS = 86400000;
-  var REPEAT_WINDOW = 90;
-  var CUISINE_RUN = 2; // 同じ国が続いてよい日数
   var WEEKDAYS = '日月火水木金土';
   var HODIE_PATH = '/recipes/hodie/';
 
-  function dayIndex(year, month, day) {
-    var n = Math.round((Date.UTC(year, month - 1, day) - EPOCH_UTC) / DAY_MS);
-    return n > 0 ? n : 0;
-  }
-  function dayIndexOf(date) {
-    return dayIndex(date.getFullYear(), date.getMonth() + 1, date.getDate());
-  }
-
-  // FNV-1a（32bit）。日付と slug の組で順位を決める
-  function hash32(s) {
-    var h = 2166136261;
-    for (var i = 0; i < s.length; i++) {
-      h ^= s.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return h >>> 0;
-  }
-
-  function ranked(pool, day) {
-    return pool
-      .map(function (entry) { return { entry: entry, key: hash32(day + ':' + entry.slug) }; })
-      .sort(function (a, b) { return a.key - b.key || (a.entry.slug < b.entry.slug ? -1 : 1); })
-      .map(function (x) { return x.entry; });
-  }
-
-  // 0 日目から lastDay までの料理を順に決める。条件は前日までの結果に対して見る
-  function sequence(pool, lastDay) {
-    var picks = [];
-    if (!pool || pool.length === 0) return picks;
-    var window = Math.min(REPEAT_WINDOW, Math.max(0, pool.length > REPEAT_WINDOW ? pool.length - 1 : Math.floor(pool.length / 2)));
-    for (var day = 0; day <= lastDay; day++) {
-      var order = ranked(pool, day);
-      var recent = {};
-      for (var i = Math.max(0, day - window); i < day; i++) recent[picks[i].slug] = true;
-      var prev = day > 0 ? picks[day - 1] : null;
-      var runCuisine = null;
-      if (day >= CUISINE_RUN) {
-        var same = true;
-        for (var j = 1; j <= CUISINE_RUN; j++) if (picks[day - j].cuisine !== picks[day - 1].cuisine) same = false;
-        if (same) runCuisine = picks[day - 1].cuisine;
-      }
-      var rules = [
-        function (e) { return !recent[e.slug] && e.cuisine !== runCuisine && (!prev || e.course !== prev.course); },
-        function (e) { return !recent[e.slug] && e.cuisine !== runCuisine; },
-        function (e) { return !recent[e.slug]; },
-        function () { return true; },
-      ];
-      var chosen = null;
-      for (var r = 0; r < rules.length && !chosen; r++) {
-        for (var k = 0; k < order.length; k++) if (rules[r](order[k])) { chosen = order[k]; break; }
-      }
-      picks.push(chosen);
-    }
-    return picks;
-  }
-
-  /** その日（0 日目からの通し番号）の料理と、前日の料理 */
-  function picksFor(pool, day) {
-    var seq = sequence(pool, day);
-    return { today: seq[day] || null, yesterday: day > 0 ? seq[day - 1] || null : null };
-  }
+  var dayIndex = core.hodieDayIndex;
+  var dayIndexOf = core.hodieDayIndexOf;
+  var hash32 = core.hodieHash32;
+  var sequence = core.hodieSequence;
+  var picksFor = core.hodiePicksFor;
+  var choose = core.chooseHodie;
 
   function formatDateJa(date) {
     return (date.getMonth() + 1) + '月' + date.getDate() + '日（' + WEEKDAYS.charAt(date.getDay()) + '）';
@@ -108,13 +123,6 @@
       '<span class="hodie-today-time">' + escapeHtml(entry.minutesLabel) + '</span>' +
       (entry.note ? '<span class="hodie-today-note">' + escapeHtml(entry.note) + '</span>' : '') +
       '</span></a>';
-  }
-
-  /** 置き場所ごとの表示。閲覧中の料理（exclude）がその日の料理なら前日の料理を出す */
-  function choose(pool, day, exclude) {
-    var picks = picksFor(pool, day);
-    if (picks.today && exclude && picks.today.slug === exclude) return picks.yesterday || null;
-    return picks.today;
   }
 
   function track(name, params) {
@@ -157,8 +165,8 @@
   }
 
   return {
-    EPOCH_UTC: EPOCH_UTC,
-    REPEAT_WINDOW: REPEAT_WINDOW,
+    EPOCH_UTC: core.HODIE_EPOCH_UTC,
+    REPEAT_WINDOW: core.HODIE_REPEAT_WINDOW,
     HODIE_PATH: HODIE_PATH,
     dayIndex: dayIndex,
     dayIndexOf: dayIndexOf,
