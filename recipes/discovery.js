@@ -261,7 +261,11 @@ function startDiscovery(copy, facets) {
       var body = el('div', 'discovery-card-body');
       body.append(el('h3', '', r.nameOriginal || r.title));
       if (r.title !== r.nameOriginal) body.append(el('p', '', r.title));
-      else if (r.nameJa || r.subtitle) body.append(el('p', '', r.nameJa || r.subtitle));
+      else {
+        // 日本料理は原題と和名が同じなので、索引の subtitle（読み）を出す。空なら副タイトルを出さない
+        var sub = r.subtitle != null ? r.subtitle : r.nameJa;
+        if (sub) body.append(el('p', '', sub));
+      }
       var meta = el('small', 'discovery-card-meta');
       if (cuisine) { var ribbon = el('span', 'cuisine-ribbon'); ribbon.style.background = cuisine.ribbon; ribbon.setAttribute('aria-hidden', 'true'); meta.append(ribbon); }
       if (course) meta.append(el('span', '', course.name));

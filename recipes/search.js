@@ -122,7 +122,7 @@
       if (recipe.hero) { var img = document.createElement('img'); img.src = recipe.hero; img.alt = ''; img.loading = 'lazy'; img.width = 48; img.height = 48; link.append(img); }
       var body = text('span', 'search-result-body', '');
       body.append(text('span', 'search-result-title', (recipe.nameOriginal || recipe.title)));
-      var subtitle = text('span', 'search-result-subtitle', (recipe.nameJa || recipe.subtitle));
+      var subtitle = text('span', 'search-result-subtitle', (recipe.subtitle != null ? recipe.subtitle : recipe.nameJa));
       if (multiCuisine && recipe.cuisine) subtitle.append(text('span', 'search-result-cuisine', recipe.cuisine));
       body.append(subtitle);
       link.append(body); results.append(link);
