@@ -5,6 +5,7 @@
 //
 // 生成側の対応は project-authentica の scripts/lib/web-image-url.ts。バケットとクエリはそちらと揃える。
 
+import { deliveryResponse, variantKey } from './media.mjs';
 import { teacherRecipe } from './teacher-recipes.mjs';
 
 const STORAGE_RENDER = 'https://zyvkuzjemabnvbxwzxll.supabase.co/storage/v1/render/image/public/';
@@ -36,12 +37,23 @@ export default {
     const search = query.toString() ? `?${query}` : '';
 
     // Storage は Accept を見て WebP か原形式を返すが Vary を付けない。形式ごとにキャッシュを分ける
-    const webp = (request.headers.get('Accept') || '').includes('image/webp');
-    const cacheKey = new Request(`${url.origin}/img/${objectPath}${search}${search ? '&' : '?'}format=${webp ? 'webp' : 'original'}`);
+    // expo-image は Accept を送らず、アプリの画像 URL で WebP を明示する。
+    const webp = url.searchParams.get('format') === 'webp' ||
+      (request.headers.get('Accept') || '').split(',').some(range => {
+        const [mime, ...params] = range.toLowerCase().split(';').map(s => s.trim());
+        return mime === 'image/webp' && !params.some(p => /^q\s*=\s*0(?:\.0*)?$/.test(p));
+      });
+    // R2 は配信専用のバインディングと明示的な切替の両方がある場合だけ使用。
+    // 旧キャッシュとは分離し、切り戻したら既存のキャッシュを再利用する。
+    const key = env.MEDIA_SOURCE === 'r2-first' && env.MEDIA_DELIVERY
+      ? variantKey(objectPath, query, webp) : null;
+    const partition = key ? '&source=r2-v1' : '';
+    const cacheKey = new Request(`${url.origin}/img/${objectPath}${search}${search ? '&' : '?'}format=${webp ? 'webp' : 'original'}${partition}`);
     const cache = caches.default;
     let response = await cache.match(cacheKey);
     if (!response) {
-      const upstream = await fetch(`${STORAGE_RENDER}${objectPath}${search}`, {
+      const staged = key && await deliveryResponse(env.MEDIA_DELIVERY, key);
+      const upstream = staged || await fetch(`${STORAGE_RENDER}${objectPath}${search}`, {
         headers: { Accept: webp ? 'image/webp,*/*' : '*/*' },
       });
       const type = upstream.headers.get('Content-Type') || '';
@@ -52,7 +64,7 @@ export default {
       }
       response = new Response(upstream.body, {
         status: 200,
-        headers: { 'Content-Type': type, 'Cache-Control': CACHE_CONTROL, Vary: 'Accept' },
+        headers: { 'Content-Type': type, 'Cache-Control': key && !staged ? 'public, max-age=60' : CACHE_CONTROL, Vary: 'Accept' },
       });
       ctx.waitUntil(cache.put(cacheKey, response.clone()));
     }
