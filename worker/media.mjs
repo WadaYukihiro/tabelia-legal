@@ -21,22 +21,46 @@ export function variantKey(objectPath, query, webp) {
   return key.length <= 1024 ? key : null;
 }
 
-// Bound the wait for R2 metadata on a cache miss. A late stream must not win
-// over, or keep resources open during, a request to the existing origin.
+// Never send a 200 until the complete R2 body is available. Bound the temporary
+// buffer per image and across concurrent reads in this Worker isolate.
+const maxImageBytes = 8 * 1024 * 1024;
+let readingBytes = 0;
+
 export async function deliveryResponse(bucket, key, timeoutMs = 1500) {
   if (!key || !bucket) return null;
-  let timer, expired = false;
+  let timer, reader, expired = false;
+  const cancel = () => reader?.cancel().catch(() => {});
   try {
     const timeout = new Promise(resolve => {
-      timer = setTimeout(() => { expired = true; resolve(null); }, timeoutMs);
+      timer = setTimeout(() => { expired = true; cancel(); resolve(null); }, timeoutMs);
     });
     const type = key.endsWith('.webp') ? 'image/webp' : 'image/png';
-    const read = Promise.resolve(bucket.get(key)).then(item => {
-      if (expired || !item?.body || !(item.size > 0) || item.httpMetadata?.contentType !== type) {
+    const read = Promise.resolve(bucket.get(key)).then(async item => {
+      const size = item?.size;
+      if (expired || !item?.body || !Number.isSafeInteger(size) || size <= 0 ||
+          size > maxImageBytes || readingBytes + size > 3 * maxImageBytes ||
+          item.httpMetadata?.contentType !== type) {
         item?.body?.cancel?.().catch(() => {});
         return null;
       }
-      return new Response(item.body, { headers: { 'Content-Type': type } });
+      reader = item.body.getReader();
+      readingBytes += size;
+      try {
+        const bytes = new Uint8Array(size);
+        let offset = 0;
+        while (!expired) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          if (offset + value.byteLength > size) { cancel(); return null; }
+          bytes.set(value, offset);
+          offset += value.byteLength;
+        }
+        if (expired || offset !== size) return null;
+        return new Response(bytes, { headers: { 'Content-Type': type } });
+      } finally {
+        readingBytes -= size;
+        reader.releaseLock();
+      }
     });
     return await Promise.race([read, timeout]);
   } catch {

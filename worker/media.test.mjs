@@ -26,7 +26,7 @@ beforeEach(() => {
   };
   env = { ASSETS:{fetch:()=>new Response('static')}, MEDIA_DELIVERY:{get: async key => {
     reads.push(key);
-    return {body:'new',size:3,httpMetadata:{contentType:key.endsWith('.png')?'image/png':'image/webp'}};
+    return {body:new Response('new').body,size:3,httpMetadata:{contentType:key.endsWith('.png')?'image/png':'image/webp'}};
   }}};
 });
 afterEach(() => {globalThis.fetch=originalFetch;globalThis.caches=originalCaches;});
@@ -105,4 +105,33 @@ test('rejects unapproved buckets and methods and does not cache upstream failure
   for (const bad of ['../recipe-images/a.png','recipe-images/%2e%2e/a.png','drafts/x.png']) {
     assert.equal(variantKey(bad,new URLSearchParams(query),true),null);
   }
+});
+
+test('a body timeout cancels the pending read before returning the fallback signal', async () => {
+  let cancelled = false;
+  const body = new ReadableStream({ cancel() { cancelled = true; } });
+  const get = () => ({body, size:3, httpMetadata:{contentType:'image/webp'}});
+  assert.equal(await deliveryResponse({get},'test.webp',5),null);
+  assert.equal(cancelled,true);
+});
+test('stream errors and lengths outside the declared size never cache broken bodies', async () => {
+  env.MEDIA_SOURCE = 'r2-first';
+  for (const size of [2,4,0,8388609,'bad',3]) {
+    data.clear();
+    const body = size === 3 ? new ReadableStream({start(c){c.error(Error('broken'));}}) : new Response('new').body;
+    env.MEDIA_DELIVERY.get = () => ({body,size,httpMetadata:{contentType:'image/webp'}});
+    assert.equal(await (await request()).text(),'old');
+    assert.equal(await (await request()).text(),'old');
+  }
+  assert.equal(upstream.length,6);
+});
+test('the browser rechecks within a minute while the Worker can reuse verified delivery data', async () => {
+  env.MEDIA_SOURCE = 'r2-first';
+  for (const method of ['GET','GET','HEAD']) {
+    assert.equal((await request(method)).headers.get('cache-control'),'public, max-age=60');
+  }
+  assert.equal(data.values().next().value.headers.get('cache-control'),'public, max-age=604800');
+  assert.equal(reads.length,1);
+  delete env.MEDIA_SOURCE;
+  assert.equal((await request()).headers.get('cache-control'),'public, max-age=604800');
 });

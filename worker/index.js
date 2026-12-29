@@ -68,6 +68,12 @@ export default {
       });
       ctx.waitUntil(cache.put(cacheKey, response.clone()));
     }
+    // 段階移行中は端末に残る時間を短くし、Worker 内のキャッシュだけ長く保つ。
+    if (key) {
+      const headers = new Headers(response.headers);
+      headers.set('Cache-Control', 'public, max-age=60');
+      response = new Response(response.body, { headers });
+    }
     return request.method === 'HEAD' ? new Response(null, { headers: response.headers }) : response;
   },
 };
