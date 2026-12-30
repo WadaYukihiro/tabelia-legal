@@ -393,42 +393,42 @@
         </div>
 
         <div class="review-form-wrap" id="review-form-wrap">
-          <h3>この料理を作った感想を教えてください</h3>
-          <form id="review-form" class="review-form" novalidate>
-            <div class="review-form-field">
-              <label id="review-rating-label">評価</label>
-              <div class="review-rating-input" role="radiogroup" aria-labelledby="review-rating-label">
-                <input type="radio" id="review-rating-5" name="rating" value="5" required><label for="review-rating-5" aria-label="5">5</label>
-                <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4">4</label>
-                <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3">3</label>
-                <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2">2</label>
-                <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1">1</label>
-              </div>
+          <h3 id="review-rating-label">この料理を作った感想を教えてください</h3>
+          <div class="review-quick-row">
+            <div class="review-quick" id="review-quick" role="radiogroup" aria-labelledby="review-rating-label">
+              <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1 / 5"></label>
+              <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2 / 5"></label>
+              <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3 / 5"></label>
+              <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4 / 5"></label>
+              <input type="radio" id="review-rating-5" name="rating" value="5"><label for="review-rating-5" aria-label="5 / 5"></label>
             </div>
+            <span class="review-quick-value" id="review-quick-value" aria-hidden="true"></span>
+          </div>
+          <p class="review-form-error" id="review-quick-error" role="alert" hidden></p>
+          <div class="turnstile-slot" id="review-turnstile"></div>
+          <form id="review-comment-form" class="review-form review-comment-form" novalidate hidden>
             <div class="review-form-field">
-              <label for="review-comment">コメント（任意）</label>
-              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなどをお聞かせください"></textarea>
+              <label for="review-comment">コメント</label>
+              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなど"></textarea>
             </div>
-            <div class="review-form-field">
+            <div class="review-form-field" id="review-name-field" hidden>
               <label for="review-name">お名前（表示用・任意）</label>
-              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="例：匿名">
+              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="匿名">
             </div>
             <div class="review-honeypot" aria-hidden="true">
               <label for="review-website">Website</label>
               <input type="text" id="review-website" name="website" tabindex="-1" autocomplete="off">
             </div>
-            <!-- Turnstile のウィジェットは 300px 固定幅。320px 幅の端末ではフォーム内に収まらず
-                 ページ全体が横スクロールするため、ラッパーで幅を封じ込める（style.css の .turnstile-slot）。 -->
-            <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="0x4AAAAAAEAapSGiHW2O3lq_"></div></div>
-            <button type="submit" class="review-submit-button">評価を投稿する</button>
+            <button type="submit" class="review-submit-button">コメントを送る</button>
             <p class="review-form-error" id="review-form-error" role="alert" hidden></p>
           </form>
-          <div class="review-form-thanks" id="review-form-thanks" aria-live="polite" hidden>
-            <p>評価ありがとうございます。確認後に公開されます。</p>
+          <div class="review-form-thanks" id="review-comment-thanks" aria-live="polite" hidden>
+            <p>コメントを受け付けました。確認後に公開されます。</p>
+            <button type="button" class="review-comment-edit" id="review-comment-edit">書き直す</button>
           </div>
         </div>
 
-        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"0622a82b-3263-4d0f-9bf6-3f2f652ef350","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
+        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"0622a82b-3263-4d0f-9bf6-3f2f652ef350","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4","turnstileSiteKey":"0x4AAAAAAEAapSGiHW2O3lq_"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
       </section>
       </article>
     </main>
@@ -478,8 +478,8 @@
   <script type="application/json" id="recipe-interaction-data">{"recipe":{"id":"0622a82b-3263-4d0f-9bf6-3f2f652ef350","nameJa":"焼きピーマンのアンチョビ・ケッパーマリネ","baseServings":4,"minServings":1,"maxServings":20,"timing":{"prepMinutes":25,"cookMinutes":20,"inactiveMinutes":720,"difficultyText":"★★☆☆☆","labels":{"total":"合計","difficulty":"難易度","servings":"分量","prep":"準備","cook":"調理","inactive":"待ち時間"}}},"ingredients":[{"id":"d8f3c55c-1c0a-4b1d-841d-69b47622e3db","nameOriginal":"Peperoni rossi e gialli","nameJa":"赤黄パプリカ","nameEn":"Red and yellow bell peppers","quantity":4,"unit":"個","role":"essential","scalingBehavior":null,"notes":"直火で焼き、皮をむく","buy":{"amazon":"https://www.amazon.co.jp/s?k=%E8%B5%A4%E9%BB%84%E3%83%91%E3%83%97%E3%83%AA%E3%82%AB&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E8%25B5%25A4%25E9%25BB%2584%25E3%2583%2591%25E3%2583%2597%25E3%2583%25AA%25E3%2582%25AB%2F"},"substitutionOptions":[]},{"id":"0e57e085-09a7-447d-a01f-ba164d123bb6","nameOriginal":"Acciughe sottolio","nameJa":"アンチョビ","nameEn":"Anchovies in oil","quantity":4,"unit":"枚","role":"flavor","scalingBehavior":null,"notes":"細かく刻む","buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%82%A2%E3%83%B3%E3%83%81%E3%83%A7%E3%83%93&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25A2%25E3%2583%25B3%25E3%2583%2581%25E3%2583%25A7%25E3%2583%2593%2F"},"substitutionOptions":[]},{"id":"099c78a3-6265-4771-9566-179b380c0f78","nameOriginal":"Capperi sotto sale","nameJa":"ケッパー","nameEn":"Salt-packed capers","quantity":20,"unit":"g","role":"flavor","scalingBehavior":null,"notes":"塩抜きする","buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%82%B1%E3%83%83%E3%83%91%E3%83%BC&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25B1%25E3%2583%2583%25E3%2583%2591%25E3%2583%25BC%2F"},"substitutionOptions":[]},{"id":"bb43e082-7f31-4482-8e9b-bf2395fd8f7b","nameOriginal":"Aglio","nameJa":"にんにく","nameEn":"Garlic","quantity":1,"unit":"片","role":"flavor","scalingBehavior":null,"notes":"薄切り","buy":null,"substitutionOptions":[]},{"id":"64915f0b-5171-44e6-bdc2-04a675e29289","nameOriginal":"Olio extravergine di oliva","nameJa":"エキストラバージンオリーブオイル","nameEn":"Extra virgin olive oil","quantity":60,"unit":"ml","role":"essential","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%82%A8%E3%82%AD%E3%82%B9%E3%83%88%E3%83%A9%E3%83%90%E3%83%BC%E3%82%B8%E3%83%B3%E3%82%AA%E3%83%AA%E3%83%BC%E3%83%96%E3%82%AA%E3%82%A4%E3%83%AB&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25A8%25E3%2582%25AD%25E3%2582%25B9%25E3%2583%2588%25E3%2583%25A9%25E3%2583%2590%25E3%2583%25BC%25E3%2582%25B8%25E3%2583%25B3%25E3%2582%25AA%25E3%2583%25AA%25E3%2583%25BC%25E3%2583%2596%25E3%2582%25AA%25E3%2582%25A4%25E3%2583%25AB%2F"},"substitutionOptions":[]},{"id":"5fe2c89b-3ff3-42ba-9d84-d8419c7e7479","nameOriginal":"Aceto di vino bianco","nameJa":"白ワインビネガー","nameEn":"White wine vinegar","quantity":15,"unit":"ml","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E7%99%BD%E3%83%AF%E3%82%A4%E3%83%B3%E3%83%93%E3%83%8D%E3%82%AC%E3%83%BC&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%2599%25BD%25E3%2583%25AF%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2593%25E3%2583%258D%25E3%2582%25AC%25E3%2583%25BC%2F"},"substitutionOptions":[]},{"id":"d3a91145-92a0-4092-a3bb-1bd7fb2e0b62","nameOriginal":"Prezzemolo","nameJa":"イタリアンパセリ","nameEn":"Flat-leaf parsley","quantity":4,"unit":"枝","role":"garnish","scalingBehavior":null,"notes":"みじん切り","buy":null,"substitutionOptions":[]},{"id":"d124fa0a-55db-41c0-aec4-ad0fb6dd52e0","nameOriginal":"Sale","nameJa":"塩","nameEn":"Salt","quantity":2,"unit":"g","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E5%A1%A9&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A1%25A9%2F"},"substitutionOptions":[]}],"glossary":[{"id":"term-70","term":"塩抜き","gloss":"塩漬け食材の塩を水で抜くこと","description":"塩漬けのアンチョビやケッパー、干し鱈などを水に浸けて、余分な塩を抜くことです。時間は食材によって数分から数日まで異なります。","surfaces":["塩抜き"]}],"steps":[{"stepNumber":1,"imageHtml":"","instruction":"ケッパー20gを水に10分浸けて塩抜きする。アンチョビ4枚は細かく刻む。にんにく1片は薄切りにする。イタリアンパセリ4枝はみじん切りにする。ケッパーの塩気が穏やかになったら次へ。","title":"香味を準備する","actionItems":["ケッパー20gを水に10分浸けて塩抜きする。","アンチョビ4枚は細かく刻む。","にんにく1片は薄切りにする。","イタリアンパセリ4枝はみじん切りにする。"],"parallelItems":[],"completionCriteria":["ケッパーの塩気が穏やかになったら次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":12,"attentionLevel":"active","sectionTitle":null},{"stepNumber":2,"imageHtml":"","instruction":"赤黄パプリカ4個を直火または魚焼きグリルで焼く。表面全体が黒く焦げ、果肉が少し沈むほど柔らかくなったらボウルに移す。","title":"パプリカを直火で焼く","actionItems":["赤黄パプリカ4個を直火または魚焼きグリルで焼く。","表面全体が黒く焦げ、果肉が少し沈むほど柔らかくなったらボウルに移す。"],"parallelItems":[],"completionCriteria":[],"cautionItems":[],"tipItems":[],"durationMinutes":15,"attentionLevel":"active","sectionTitle":null},{"stepNumber":3,"imageHtml":"","instruction":"ボウルにラップをかけて10分蒸らす。赤黄パプリカの焦げた皮を手でむき、種を取り、包丁で細切りに切る。果肉が裂けずにしっとりしていれば次へ。","title":"蒸らして皮をむく","actionItems":["ボウルにラップをかけて10分蒸らす。","赤黄パプリカの焦げた皮を手でむき、種を取り、包丁で細切りに切る。"],"parallelItems":[],"completionCriteria":["果肉が裂けずにしっとりしていれば次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":15,"attentionLevel":"active","sectionTitle":null},{"stepNumber":4,"imageHtml":"","instruction":"保存容器に赤黄パプリカ、アンチョビ、ケッパー、にんにく、エキストラバージンオリーブオイル60ml、白ワインビネガー15ml、塩2gを入れて合わせる。冷蔵庫で12時間置き、油と野菜の汁が一体になったら次へ。","title":"一晩マリネする","actionItems":["保存容器に赤黄パプリカ、アンチョビ、ケッパー、にんにく、エキストラバージンオリーブオイル60ml、白ワインビネガー15ml、塩2gを入れて合わせる。"],"parallelItems":[],"completionCriteria":["冷蔵庫で12時間置き、油と野菜の汁が一体になったら次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":720,"attentionLevel":"waiting","sectionTitle":null},{"stepNumber":5,"imageHtml":"","instruction":"常温に15分戻し、イタリアンパセリを散らす。パプリカの甘い香りとアンチョビの塩気がなじんだら完成。","title":"仕上げる","actionItems":["常温に15分戻し、イタリアンパセリを散らす。"],"parallelItems":[],"completionCriteria":["パプリカの甘い香りとアンチョビの塩気がなじんだら完成。"],"cautionItems":[],"tipItems":[],"durationMinutes":3,"attentionLevel":"active","sectionTitle":null}]}</script>
   <script src="/recipes/search.js" defer></script>
   <script src="/recipes/interactions.js" defer></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <script src="/recipes/reviews.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="/recipes/reviews.js?v=2" defer></script>
   <script type="application/json" id="recipe-save-config">{"toggleUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/toggle-recipe-save","countsUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-saves","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"}</script>
   <script src="/recipe-save.js" defer></script>
 </body>

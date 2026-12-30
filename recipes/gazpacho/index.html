@@ -363,42 +363,42 @@
         </div>
 
         <div class="review-form-wrap" id="review-form-wrap">
-          <h3>この料理を作った感想を教えてください</h3>
-          <form id="review-form" class="review-form" novalidate>
-            <div class="review-form-field">
-              <label id="review-rating-label">評価</label>
-              <div class="review-rating-input" role="radiogroup" aria-labelledby="review-rating-label">
-                <input type="radio" id="review-rating-5" name="rating" value="5" required><label for="review-rating-5" aria-label="5">5</label>
-                <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4">4</label>
-                <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3">3</label>
-                <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2">2</label>
-                <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1">1</label>
-              </div>
+          <h3 id="review-rating-label">この料理を作った感想を教えてください</h3>
+          <div class="review-quick-row">
+            <div class="review-quick" id="review-quick" role="radiogroup" aria-labelledby="review-rating-label">
+              <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1 / 5"></label>
+              <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2 / 5"></label>
+              <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3 / 5"></label>
+              <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4 / 5"></label>
+              <input type="radio" id="review-rating-5" name="rating" value="5"><label for="review-rating-5" aria-label="5 / 5"></label>
             </div>
+            <span class="review-quick-value" id="review-quick-value" aria-hidden="true"></span>
+          </div>
+          <p class="review-form-error" id="review-quick-error" role="alert" hidden></p>
+          <div class="turnstile-slot" id="review-turnstile"></div>
+          <form id="review-comment-form" class="review-form review-comment-form" novalidate hidden>
             <div class="review-form-field">
-              <label for="review-comment">コメント（任意）</label>
-              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなどをお聞かせください"></textarea>
+              <label for="review-comment">コメント</label>
+              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなど"></textarea>
             </div>
-            <div class="review-form-field">
+            <div class="review-form-field" id="review-name-field" hidden>
               <label for="review-name">お名前（表示用・任意）</label>
-              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="例：匿名">
+              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="匿名">
             </div>
             <div class="review-honeypot" aria-hidden="true">
               <label for="review-website">Website</label>
               <input type="text" id="review-website" name="website" tabindex="-1" autocomplete="off">
             </div>
-            <!-- Turnstile のウィジェットは 300px 固定幅。320px 幅の端末ではフォーム内に収まらず
-                 ページ全体が横スクロールするため、ラッパーで幅を封じ込める（style.css の .turnstile-slot）。 -->
-            <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="0x4AAAAAAEAapSGiHW2O3lq_"></div></div>
-            <button type="submit" class="review-submit-button">評価を投稿する</button>
+            <button type="submit" class="review-submit-button">コメントを送る</button>
             <p class="review-form-error" id="review-form-error" role="alert" hidden></p>
           </form>
-          <div class="review-form-thanks" id="review-form-thanks" aria-live="polite" hidden>
-            <p>評価ありがとうございます。確認後に公開されます。</p>
+          <div class="review-form-thanks" id="review-comment-thanks" aria-live="polite" hidden>
+            <p>コメントを受け付けました。確認後に公開されます。</p>
+            <button type="button" class="review-comment-edit" id="review-comment-edit">書き直す</button>
           </div>
         </div>
 
-        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"c041baa5-1131-502c-95a5-236103e6be51","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
+        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"c041baa5-1131-502c-95a5-236103e6be51","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4","turnstileSiteKey":"0x4AAAAAAEAapSGiHW2O3lq_"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
       </section>
       </article>
     </main>
@@ -448,8 +448,8 @@
   <script type="application/json" id="recipe-interaction-data">{"recipe":{"id":"c041baa5-1131-502c-95a5-236103e6be51","nameJa":"ガスパチョ","baseServings":4,"minServings":2,"maxServings":8,"timing":{"prepMinutes":25,"cookMinutes":0,"inactiveMinutes":120,"difficultyText":"★★☆☆☆","labels":{"total":"合計","difficulty":"難易度","servings":"分量","prep":"準備","cook":"調理","inactive":"待ち時間"}}},"ingredients":[{"id":"e6eaeb85-2d48-4207-9ed6-f7bf30583bbe","nameOriginal":"Tomate","nameJa":"トマト","nameEn":"Tomato","quantity":1000,"unit":"g","role":"essential","scalingBehavior":null,"notes":null,"buy":null,"substitutionOptions":[]},{"id":"2f6eeb8e-d0ef-40c6-9159-582517ca87bc","nameOriginal":"Pepino","nameJa":"きゅうり","nameEn":"Cucumber","quantity":150,"unit":"g","role":"essential","scalingBehavior":null,"notes":null,"buy":null,"substitutionOptions":[]},{"id":"57d397e1-5490-4a4b-97dd-19a5c436d5fe","nameOriginal":"Pimiento verde","nameJa":"ピーマン","nameEn":"Green pepper","quantity":80,"unit":"g","role":"essential","scalingBehavior":null,"notes":null,"buy":null,"substitutionOptions":[]},{"id":"342a2f38-3301-4079-98ca-531a5a2e3ccd","nameOriginal":"Pan","nameJa":"パン","nameEn":"Bread","quantity":80,"unit":"g","role":"essential","scalingBehavior":null,"notes":"白いパンの中身","buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%83%91%E3%83%B3&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2591%25E3%2583%25B3%2F"},"substitutionOptions":[]},{"id":"8dcbab04-fa6f-46bc-a829-6559e6c39604","nameOriginal":"Ajo","nameJa":"にんにく","nameEn":"Garlic","quantity":5,"unit":"g","role":"flavor","scalingBehavior":null,"notes":null,"buy":null,"substitutionOptions":[]},{"id":"8c2e54c3-ea15-41db-a806-f35da5639935","nameOriginal":"Aceite de oliva","nameJa":"オリーブオイル","nameEn":"Olive oil","quantity":60,"unit":"ml","role":"technique","scalingBehavior":null,"notes":"乳化用","buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%82%AA%E3%83%AA%E3%83%BC%E3%83%96%E3%82%AA%E3%82%A4%E3%83%AB&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25AA%25E3%2583%25AA%25E3%2583%25BC%25E3%2583%2596%25E3%2582%25AA%25E3%2582%25A4%25E3%2583%25AB%2F"},"substitutionOptions":[]},{"id":"157c48f9-3aaa-48e5-8b05-406cc2f49d49","nameOriginal":"Vinagre de Jerez","nameJa":"シェリービネガー","nameEn":"Sherry vinegar","quantity":25,"unit":"ml","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%82%B7%E3%82%A7%E3%83%AA%E3%83%BC%E3%83%93%E3%83%8D%E3%82%AC%E3%83%BC&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25B7%25E3%2582%25A7%25E3%2583%25AA%25E3%2583%25BC%25E3%2583%2593%25E3%2583%258D%25E3%2582%25AC%25E3%2583%25BC%2F"},"substitutionOptions":[]},{"id":"91073bf2-ecc4-4143-8b7a-c6864bc59797","nameOriginal":"Agua","nameJa":"水","nameEn":"Water","quantity":200,"unit":"ml","role":"essential","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E6%B0%B4&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E6%25B0%25B4%2F"},"substitutionOptions":[]},{"id":"b58a14a9-6510-4d3d-9303-480613a559c5","nameOriginal":"Sal","nameJa":"塩","nameEn":"Salt","quantity":7,"unit":"g","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E5%A1%A9&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A1%25A9%2F"},"substitutionOptions":[]}],"glossary":[],"steps":[{"stepNumber":1,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/c041baa5-1131-502c-95a5-236103e6be51_step1_1791557388557.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/c041baa5-1131-502c-95a5-236103e6be51_step1_1791557388557.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/c041baa5-1131-502c-95a5-236103e6be51_step1_1791557388557.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"完熟野菜を切りパンを浸す\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"トマト1kgはへたを除いてざく切りにする。きゅうり150gは皮をむき、ピーマン80gはへたと種を除き、それぞれ小さく切る。にんにく5gは皮と芯を除く。パン80gをちぎり、水200mlに5分浸す。パンの芯まで水が入り、野菜にへたや種の塊が残っていなければ次へ。","title":"完熟野菜を切りパンを浸す","actionItems":["トマト1kgはへたを除いてざく切りにする。","きゅうり150gは皮をむき、ピーマン80gはへたと種を除き、それぞれ小さく切る。","にんにく5gは皮と芯を除く。","パン80gをちぎり、水200mlに5分浸す。"],"parallelItems":[],"completionCriteria":["パンの芯まで水が入り、野菜にへたや種の塊が残っていなければ次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":15,"attentionLevel":"active","sectionTitle":null},{"stepNumber":2,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/c041baa5-1131-502c-95a5-236103e6be51_step2_1791557388944.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/c041baa5-1131-502c-95a5-236103e6be51_step2_1791557388944.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/c041baa5-1131-502c-95a5-236103e6be51_step2_1791557388944.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"野菜とパンを滑らかに乳化する\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"野菜、にんにく、パンと浸し水、シェリービネガー25ml、塩7gをミキサーで2〜3分攪拌する。ミキサーの野菜ペーストにオリーブオイル60mlを細く加え、さらに1分攪拌する。細かいざるでこし、皮や粗い繊維を取り除く。油が浮かず、薄い橙赤色の滑らかな液体になれば次へ。","title":"野菜とパンを滑らかに乳化する","actionItems":["野菜、にんにく、パンと浸し水、シェリービネガー25ml、塩7gをミキサーで2〜3分攪拌する。","ミキサーの野菜ペーストにオリーブオイル60mlを細く加え、さらに1分攪拌する。","細かいざるでこし、皮や粗い繊維を取り除く。"],"parallelItems":[],"completionCriteria":["油が浮かず、薄い橙赤色の滑らかな液体になれば次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":10,"attentionLevel":"active","sectionTitle":null},{"stepNumber":3,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/c041baa5-1131-502c-95a5-236103e6be51_step3_1791557389275.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/c041baa5-1131-502c-95a5-236103e6be51_step3_1791557389275.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/c041baa5-1131-502c-95a5-236103e6be51_step3_1791557389275.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"冷たい第一の皿に仕上げる\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"蓋付きの容器に移し、冷蔵庫で2時間冷やす。底から混ぜ、冷たい器4つに均等に注ぐ。全体が冷え、表面に大きな油の層がなければ完成。","title":"冷たい第一の皿に仕上げる","actionItems":["蓋付きの容器に移し、冷蔵庫で2時間冷やす。","底から混ぜ、冷たい器4つに均等に注ぐ。"],"parallelItems":[],"completionCriteria":["全体が冷え、表面に大きな油の層がなければ完成。"],"cautionItems":[],"tipItems":[],"durationMinutes":120,"attentionLevel":"waiting","sectionTitle":null}]}</script>
   <script src="/recipes/search.js" defer></script>
   <script src="/recipes/interactions.js" defer></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <script src="/recipes/reviews.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="/recipes/reviews.js?v=2" defer></script>
   <script type="application/json" id="recipe-save-config">{"toggleUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/toggle-recipe-save","countsUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-saves","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"}</script>
   <script src="/recipe-save.js" defer></script>
 </body>

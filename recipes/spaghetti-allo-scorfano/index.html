@@ -383,42 +383,42 @@
         </div>
 
         <div class="review-form-wrap" id="review-form-wrap">
-          <h3>この料理を作った感想を教えてください</h3>
-          <form id="review-form" class="review-form" novalidate>
-            <div class="review-form-field">
-              <label id="review-rating-label">評価</label>
-              <div class="review-rating-input" role="radiogroup" aria-labelledby="review-rating-label">
-                <input type="radio" id="review-rating-5" name="rating" value="5" required><label for="review-rating-5" aria-label="5">5</label>
-                <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4">4</label>
-                <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3">3</label>
-                <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2">2</label>
-                <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1">1</label>
-              </div>
+          <h3 id="review-rating-label">この料理を作った感想を教えてください</h3>
+          <div class="review-quick-row">
+            <div class="review-quick" id="review-quick" role="radiogroup" aria-labelledby="review-rating-label">
+              <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1 / 5"></label>
+              <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2 / 5"></label>
+              <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3 / 5"></label>
+              <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4 / 5"></label>
+              <input type="radio" id="review-rating-5" name="rating" value="5"><label for="review-rating-5" aria-label="5 / 5"></label>
             </div>
+            <span class="review-quick-value" id="review-quick-value" aria-hidden="true"></span>
+          </div>
+          <p class="review-form-error" id="review-quick-error" role="alert" hidden></p>
+          <div class="turnstile-slot" id="review-turnstile"></div>
+          <form id="review-comment-form" class="review-form review-comment-form" novalidate hidden>
             <div class="review-form-field">
-              <label for="review-comment">コメント（任意）</label>
-              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなどをお聞かせください"></textarea>
+              <label for="review-comment">コメント</label>
+              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなど"></textarea>
             </div>
-            <div class="review-form-field">
+            <div class="review-form-field" id="review-name-field" hidden>
               <label for="review-name">お名前（表示用・任意）</label>
-              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="例：匿名">
+              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="匿名">
             </div>
             <div class="review-honeypot" aria-hidden="true">
               <label for="review-website">Website</label>
               <input type="text" id="review-website" name="website" tabindex="-1" autocomplete="off">
             </div>
-            <!-- Turnstile のウィジェットは 300px 固定幅。320px 幅の端末ではフォーム内に収まらず
-                 ページ全体が横スクロールするため、ラッパーで幅を封じ込める（style.css の .turnstile-slot）。 -->
-            <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="0x4AAAAAAEAapSGiHW2O3lq_"></div></div>
-            <button type="submit" class="review-submit-button">評価を投稿する</button>
+            <button type="submit" class="review-submit-button">コメントを送る</button>
             <p class="review-form-error" id="review-form-error" role="alert" hidden></p>
           </form>
-          <div class="review-form-thanks" id="review-form-thanks" aria-live="polite" hidden>
-            <p>評価ありがとうございます。確認後に公開されます。</p>
+          <div class="review-form-thanks" id="review-comment-thanks" aria-live="polite" hidden>
+            <p>コメントを受け付けました。確認後に公開されます。</p>
+            <button type="button" class="review-comment-edit" id="review-comment-edit">書き直す</button>
           </div>
         </div>
 
-        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"c5080692-1930-40db-9c32-c1143b586e34","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
+        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"c5080692-1930-40db-9c32-c1143b586e34","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4","turnstileSiteKey":"0x4AAAAAAEAapSGiHW2O3lq_"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
       </section>
       </article>
     </main>
@@ -468,8 +468,8 @@
   <script type="application/json" id="recipe-interaction-data">{"recipe":{"id":"c5080692-1930-40db-9c32-c1143b586e34","nameJa":"カサゴのスパゲッティ","baseServings":2,"minServings":1,"maxServings":20,"timing":{"prepMinutes":25,"cookMinutes":45,"inactiveMinutes":null,"difficultyText":"★★★★☆","labels":{"total":"合計","difficulty":"難易度","servings":"分量","prep":"準備","cook":"調理","inactive":"待ち時間"}}},"ingredients":[{"id":"667b6b88-015f-4d76-931f-20971dde21fd","nameOriginal":"Scorfano intero","nameJa":"カサゴ","nameEn":"Whole scorpionfish","quantity":600,"unit":"g","role":"essential","scalingBehavior":null,"notes":"うろこ、えら、内臓を取り除く","buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%82%AB%E3%82%B5%E3%82%B4&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25AB%25E3%2582%25B5%25E3%2582%25B4%2F"},"substitutionOptions":[]},{"id":"0eb666bb-94e9-4244-9618-1ee2114f9117","nameOriginal":"Spaghetti","nameJa":"スパゲッティ","nameEn":"Spaghetti","quantity":180,"unit":"g","role":"essential","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%82%B9%E3%83%91%E3%82%B2%E3%83%83%E3%83%86%E3%82%A3&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25B9%25E3%2583%2591%25E3%2582%25B2%25E3%2583%2583%25E3%2583%2586%25E3%2582%25A3%2F"},"substitutionOptions":[]},{"id":"ece05e2c-5818-4570-a3d0-24dafe210db9","nameOriginal":"Pomodorini","nameJa":"ミニトマト","nameEn":"Cherry tomatoes","quantity":12,"unit":"個","role":"essential","scalingBehavior":null,"notes":"半割り","buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%83%9F%E3%83%8B%E3%83%88%E3%83%9E%E3%83%88&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%259F%25E3%2583%258B%25E3%2583%2588%25E3%2583%259E%25E3%2583%2588%2F"},"substitutionOptions":[]},{"id":"96dffa03-660f-42f8-b500-40403589b678","nameOriginal":"Aglio","nameJa":"にんにく","nameEn":"Garlic","quantity":1,"unit":"片","role":"flavor","scalingBehavior":null,"notes":"つぶす","buy":null,"substitutionOptions":[]},{"id":"4bf16c20-a3e3-438f-a14f-a3099a21ffc4","nameOriginal":"Vino bianco","nameJa":"白ワイン","nameEn":"Dry white wine","quantity":80,"unit":"ml","role":"essential","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E7%99%BD%E3%83%AF%E3%82%A4%E3%83%B3&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%2599%25BD%25E3%2583%25AF%25E3%2582%25A4%25E3%2583%25B3%2F"},"substitutionOptions":[]},{"id":"e85cdf23-563b-4349-9893-6c2ba759d0bf","nameOriginal":"Olio extravergine di oliva","nameJa":"エキストラバージンオリーブオイル","nameEn":"Extra virgin olive oil","quantity":50,"unit":"ml","role":"technique","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%82%A8%E3%82%AD%E3%82%B9%E3%83%88%E3%83%A9%E3%83%90%E3%83%BC%E3%82%B8%E3%83%B3%E3%82%AA%E3%83%AA%E3%83%BC%E3%83%96%E3%82%AA%E3%82%A4%E3%83%AB&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25A8%25E3%2582%25AD%25E3%2582%25B9%25E3%2583%2588%25E3%2583%25A9%25E3%2583%2590%25E3%2583%25BC%25E3%2582%25B8%25E3%2583%25B3%25E3%2582%25AA%25E3%2583%25AA%25E3%2583%25BC%25E3%2583%2596%25E3%2582%25AA%25E3%2582%25A4%25E3%2583%25AB%2F"},"substitutionOptions":[]},{"id":"45968477-26b2-4083-baf3-bda0365b8c1a","nameOriginal":"Prezzemolo","nameJa":"イタリアンパセリ","nameEn":"Flat-leaf parsley","quantity":5,"unit":"枝","role":"garnish","scalingBehavior":null,"notes":"みじん切り","buy":null,"substitutionOptions":[]},{"id":"bd7d6908-3ca3-4b95-9f3f-3475fd97a5a3","nameOriginal":"Sale","nameJa":"塩","nameEn":"Salt","quantity":8,"unit":"g","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E5%A1%A9&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A1%25A9%2F"},"substitutionOptions":[]},{"id":"da32bcee-7643-53dd-8a23-67b1fcc49055","nameOriginal":"Acqua","nameJa":"水","nameEn":"Water","quantity":500,"unit":"ml","role":"technique","scalingBehavior":null,"notes":"魚のスープ用","buy":{"amazon":"https://www.amazon.co.jp/s?k=%E6%B0%B4&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E6%25B0%25B4%2F"},"substitutionOptions":[]}],"glossary":[{"id":"term-73","term":"血合い","gloss":"魚の身の赤黒い部分","description":"魚の身の中心や腹側にある赤黒い部分です。においが強いので、生臭さを抑えたい料理では取り除きます。","surfaces":["血合い"]},{"id":"term-77","term":"アルデンテ","gloss":"芯にわずかな歯ごたえが残る茹で加減","description":"パスタの中心にわずかな歯ごたえが残る茹で加減のことです。ソースと和える間にも火が入るので、袋の表示より1〜2分早く上げます。切ると中心に白い点が残る程度が目安です。","surfaces":["アルデンテ","アル・デンテ"],"learn":{"path":"/articles/pasta-basics-04-shapes-and-sauces/","title":"パスタマシンでの麺の切り方とほぐし方","seriesSlug":"pasta-basics"}}],"steps":[{"stepNumber":1,"imageHtml":"","instruction":"カサゴ600gはうろこ、えら、内臓を取り除く。ミニトマト12個は半割りにする。にんにく1片はつぶす。イタリアンパセリ5枝はみじん切りにする。魚の血合いが洗い流せたら次へ。","title":"魚と香味を準備する","actionItems":["カサゴ600gはうろこ、えら、内臓を取り除く。","ミニトマト12個は半割りにする。","にんにく1片はつぶす。","イタリアンパセリ5枝はみじん切りにする。"],"parallelItems":[],"completionCriteria":["魚の血合いが洗い流せたら次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":20,"attentionLevel":"active","sectionTitle":null},{"stepNumber":2,"imageHtml":"","instruction":"（魚を20分煮る間に）大鍋に湯を沸かし始める。鍋にエキストラバージンオリーブオイル25mlとにんにくを入れて香りを出す。カサゴを入れて白ワイン80mlを注ぎ、水500mlを加える。魚に火が通り身が骨から外れやすくなったら取り出す。","title":"魚のスープを取る","actionItems":["鍋にエキストラバージンオリーブオイル25mlとにんにくを入れて香りを出す。","カサゴを入れて白ワイン80mlを注ぎ、水500mlを加える。","魚に火が通り身が骨から外れやすくなったら取り出す。"],"parallelItems":["（魚を20分煮る間に）大鍋に湯を沸かし始める。"],"completionCriteria":[],"cautionItems":[],"tipItems":[],"durationMinutes":28,"attentionLevel":"active","sectionTitle":null},{"stepNumber":3,"imageHtml":"","instruction":"カサゴの身を骨から外し、骨と頭はスープに戻して10分煮る。スープを濾し、骨が残っていない状態にする。","title":"身をほぐす","actionItems":["カサゴの身を骨から外し、骨と頭はスープに戻して10分煮る。"],"parallelItems":[],"completionCriteria":["スープを濾し、骨が残っていない状態にする。"],"cautionItems":[],"tipItems":[],"durationMinutes":15,"attentionLevel":"active","sectionTitle":null},{"stepNumber":4,"imageHtml":"","instruction":"（ソースを煮詰める間に）大鍋の湯を沸騰状態に整える。フライパンにエキストラバージンオリーブオイル25ml、ミニトマト、魚のスープを入れて煮る。トマトが崩れ、ソースが軽くとろむまで煮詰める。","title":"ソースを作る","actionItems":["フライパンにエキストラバージンオリーブオイル25ml、ミニトマト、魚のスープを入れて煮る。","トマトが崩れ、ソースが軽くとろむまで煮詰める。"],"parallelItems":["（ソースを煮詰める間に）大鍋の湯を沸騰状態に整える。"],"completionCriteria":[],"cautionItems":[],"tipItems":[],"durationMinutes":10,"attentionLevel":"active","sectionTitle":null},{"stepNumber":5,"imageHtml":"","instruction":"沸騰した湯に、湯1Lに対して塩10gを加える。スパゲッティ180gを茹で、アルデンテでソースに移す。カサゴのほぐし身とイタリアンパセリを加え、麺に魚の旨みが絡んだら完成。","title":"パスタを仕上げる","actionItems":["沸騰した湯に、湯1Lに対して塩10gを加える。","スパゲッティ180gを茹で、アルデンテでソースに移す。","カサゴのほぐし身とイタリアンパセリを加え、麺に魚の旨みが絡んだら完成。"],"parallelItems":[],"completionCriteria":[],"cautionItems":[],"tipItems":[],"durationMinutes":10,"attentionLevel":"active","sectionTitle":null}]}</script>
   <script src="/recipes/search.js" defer></script>
   <script src="/recipes/interactions.js" defer></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <script src="/recipes/reviews.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="/recipes/reviews.js?v=2" defer></script>
   <script type="application/json" id="recipe-save-config">{"toggleUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/toggle-recipe-save","countsUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-saves","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"}</script>
   <script src="/recipe-save.js" defer></script>
 </body>

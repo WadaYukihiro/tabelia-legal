@@ -1471,9 +1471,12 @@ td { padding: 0.55rem 0.85rem; border: 1px solid #e0e0e0; vertical-align: top; }
    フォームの内寸に収まらず、ページ全体を横に押し広げてしまう。ラッパーで幅を封じ込め、
    はみ出す分だけ縮小して見た目も収める（レイアウト幅は overflow:hidden 側が抑える）。 */
 .turnstile-slot { max-width: 100%; overflow: hidden; }
-@media (max-width: 400px) {
-  .turnstile-slot .cf-turnstile { transform: scale(0.82); transform-origin: left top; }
-  .turnstile-slot { height: 56px; }
+/* 確認が必要なときだけ枠が出る（appearance: interaction-only）。出ている間だけ余白と縮小を当てる。
+   縮小は 300px の枠が投稿欄の内寸に収まらない幅（〜370px）だけ */
+.turnstile-slot.is-interactive { margin-top: 1rem; }
+@media (max-width: 370px) {
+  .turnstile-slot.is-interactive > * { transform: scale(0.82); transform-origin: left top; }
+  .turnstile-slot.is-interactive { height: 56px; }
 }
 .review-form-field { display: flex; flex-direction: column; gap: 0.35rem; }
 .review-form-field > label { font-size: 0.8rem; font-weight: 600; color: #4a4238; }
@@ -1487,23 +1490,34 @@ td { padding: 0.55rem 0.85rem; border: 1px solid #e0e0e0; vertical-align: top; }
 .review-form-field input:focus { outline: none; border-color: #c17832; box-shadow: 0 0 0 3px rgba(193,120,50,0.15); }
 .review-form-hint { margin: 0; color: #8a8177; font-size: 0.72rem; }
 
-/* 評価の選択UI（★不使用）。CSSの隣接/後続兄弟セレクタでホバー・選択済みを塗る（星評価と同じ仕組み・矩形版） */
-.review-rating-input { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 0.4rem; }
-.review-rating-input input { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; }
-.review-rating-input label {
-  display: flex; align-items: center; justify-content: center;
-  width: 2.4rem; height: 2.4rem; border-radius: 8px;
-  background: #efe6da; color: #a08a6f; border: 1px solid #e5d9c8;
-  font-weight: 700; font-size: 0.9rem; cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+/* 評価の入力（★不使用）。表示側の .rating-segment と同じ四角を、押しやすい大きさ（44px）で並べる。
+   押した瞬間に送信する（scripts/web-recipe-reviews.js）。input → label の順に 1〜5 を並べ、
+   選んだ値より左の四角を :has() で塗る。ホバーはホバーできる端末だけ（タッチで塗りが残らないように） */
+.review-quick-row { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+.review-quick { display: flex; gap: 0.35rem; }
+.review-quick input { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; }
+.review-quick label {
+  width: 2.75rem; height: 2.75rem; border-radius: 7px; background: #e9e0d3; cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
 }
-.review-rating-input input:checked + label,
-.review-rating-input input:checked ~ label,
-.review-rating-input label:hover,
-.review-rating-input label:hover ~ label {
-  background: linear-gradient(135deg, #c17832, #a85c28); color: #fff; border-color: #a85c28;
+.review-quick label:has(~ input:checked),
+.review-quick input:checked + label { background: linear-gradient(135deg, #c17832, #a85c28); }
+@media (hover: hover) {
+  /* ホバー中は選択済みの塗りを消し、指している四角まで塗る（詳細度は打ち消しの規則より上にそろえる） */
+  .review-quick:has(label:hover) label { background: #e9e0d3; }
+  .review-quick:has(label:hover) label:hover,
+  .review-quick:has(label:hover) label:has(~ label:hover) { background: linear-gradient(135deg, #c17832, #a85c28); }
 }
-.review-rating-input input:focus-visible + label { outline: 2px solid #8f2f24; outline-offset: 2px; }
+.review-quick label:active { transform: scale(0.94); }
+.review-quick input:focus-visible + label { outline: 2px solid #8f2f24; outline-offset: 2px; }
+.review-quick[aria-busy="true"] label { cursor: progress; }
+.review-quick-value { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: #8f2f24; min-width: 3.2rem; }
+.review-quick-value:empty { display: none; }
+.review-quick-row + .review-form-error { margin-top: 0.6rem; }
+.review-comment-form { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e5ddd2; }
+.review-form-wrap .review-form-thanks { margin-top: 1.25rem; }
+.review-form-thanks p { margin: 0; }
+.review-comment-edit { margin-top: 0.5rem; padding: 0; border: 0; background: none; color: #2f5d3a; font: inherit; font-size: 0.82rem; text-decoration: underline; cursor: pointer; }
 
 /* honeypot: display:none だとボットに無視されやすいため、画面外配置で視覚的にのみ隠す */
 .review-honeypot { position: absolute; left: -9999px; top: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -1712,7 +1726,6 @@ body.dialog-open { position: fixed; left: 0; right: 0; width: 100%; }
   .reviews-summary { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1rem 1.15rem; }
   .reviews-distribution { min-width: 0; width: 100%; }
   .review-form-wrap { padding: 1.15rem; }
-  .review-rating-input label { width: 2.1rem; height: 2.1rem; font-size: 0.82rem; }
   .recipe-customizer { grid-template-columns: 76px 1fr; gap: 1rem; padding: 1rem; }
   .authenticity-meter { width: 72px; height: 72px; border-width: 5px; padding-top: 17px; }
   .authenticity-meter-value { font-size: 1.55rem; }

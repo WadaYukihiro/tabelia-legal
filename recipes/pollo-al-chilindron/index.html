@@ -356,42 +356,42 @@
         </div>
 
         <div class="review-form-wrap" id="review-form-wrap">
-          <h3>この料理を作った感想を教えてください</h3>
-          <form id="review-form" class="review-form" novalidate>
-            <div class="review-form-field">
-              <label id="review-rating-label">評価</label>
-              <div class="review-rating-input" role="radiogroup" aria-labelledby="review-rating-label">
-                <input type="radio" id="review-rating-5" name="rating" value="5" required><label for="review-rating-5" aria-label="5">5</label>
-                <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4">4</label>
-                <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3">3</label>
-                <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2">2</label>
-                <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1">1</label>
-              </div>
+          <h3 id="review-rating-label">この料理を作った感想を教えてください</h3>
+          <div class="review-quick-row">
+            <div class="review-quick" id="review-quick" role="radiogroup" aria-labelledby="review-rating-label">
+              <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1 / 5"></label>
+              <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2 / 5"></label>
+              <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3 / 5"></label>
+              <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4 / 5"></label>
+              <input type="radio" id="review-rating-5" name="rating" value="5"><label for="review-rating-5" aria-label="5 / 5"></label>
             </div>
+            <span class="review-quick-value" id="review-quick-value" aria-hidden="true"></span>
+          </div>
+          <p class="review-form-error" id="review-quick-error" role="alert" hidden></p>
+          <div class="turnstile-slot" id="review-turnstile"></div>
+          <form id="review-comment-form" class="review-form review-comment-form" novalidate hidden>
             <div class="review-form-field">
-              <label for="review-comment">コメント（任意）</label>
-              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなどをお聞かせください"></textarea>
+              <label for="review-comment">コメント</label>
+              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなど"></textarea>
             </div>
-            <div class="review-form-field">
+            <div class="review-form-field" id="review-name-field" hidden>
               <label for="review-name">お名前（表示用・任意）</label>
-              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="例：匿名">
+              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="匿名">
             </div>
             <div class="review-honeypot" aria-hidden="true">
               <label for="review-website">Website</label>
               <input type="text" id="review-website" name="website" tabindex="-1" autocomplete="off">
             </div>
-            <!-- Turnstile のウィジェットは 300px 固定幅。320px 幅の端末ではフォーム内に収まらず
-                 ページ全体が横スクロールするため、ラッパーで幅を封じ込める（style.css の .turnstile-slot）。 -->
-            <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="0x4AAAAAAEAapSGiHW2O3lq_"></div></div>
-            <button type="submit" class="review-submit-button">評価を投稿する</button>
+            <button type="submit" class="review-submit-button">コメントを送る</button>
             <p class="review-form-error" id="review-form-error" role="alert" hidden></p>
           </form>
-          <div class="review-form-thanks" id="review-form-thanks" aria-live="polite" hidden>
-            <p>評価ありがとうございます。確認後に公開されます。</p>
+          <div class="review-form-thanks" id="review-comment-thanks" aria-live="polite" hidden>
+            <p>コメントを受け付けました。確認後に公開されます。</p>
+            <button type="button" class="review-comment-edit" id="review-comment-edit">書き直す</button>
           </div>
         </div>
 
-        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"f5e57a03-fc55-5e41-b8b8-d8b9c70c38db","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
+        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"f5e57a03-fc55-5e41-b8b8-d8b9c70c38db","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4","turnstileSiteKey":"0x4AAAAAAEAapSGiHW2O3lq_"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
       </section>
       </article>
     </main>
@@ -441,8 +441,8 @@
   <script type="application/json" id="recipe-interaction-data">{"recipe":{"id":"f5e57a03-fc55-5e41-b8b8-d8b9c70c38db","nameJa":"鶏のチリンドロン煮込み","baseServings":4,"minServings":2,"maxServings":8,"timing":{"prepMinutes":20,"cookMinutes":55,"inactiveMinutes":null,"difficultyText":"★★☆☆☆","labels":{"total":"合計","difficulty":"難易度","servings":"分量","prep":"準備","cook":"調理","inactive":"待ち時間"}}},"ingredients":[{"id":"5612ccb7-a041-495d-b474-1580e693f089","nameOriginal":"Pollo","nameJa":"鶏肉（骨付き）","nameEn":"Bone-in chicken","quantity":1200,"unit":"g","role":"essential","scalingBehavior":null,"notes":null,"buy":null,"substitutionOptions":[]},{"id":"7258bd5a-9d5c-42d2-b312-da42616ce2bd","nameOriginal":"Pimiento rojo","nameJa":"赤パプリカ","nameEn":"Red pepper","quantity":300,"unit":"g","role":"essential","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E8%B5%A4%E3%83%91%E3%83%97%E3%83%AA%E3%82%AB&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E8%25B5%25A4%25E3%2583%2591%25E3%2583%2597%25E3%2583%25AA%25E3%2582%25AB%2F"},"substitutionOptions":[]},{"id":"b6dcfdac-2b1b-4922-9b56-17f2a485f13a","nameOriginal":"Pimiento verde","nameJa":"ピーマン","nameEn":"Green pepper","quantity":150,"unit":"g","role":"essential","scalingBehavior":null,"notes":null,"buy":null,"substitutionOptions":[]},{"id":"d72c36f6-14ca-4bba-95e3-610af18936ce","nameOriginal":"Cebolla","nameJa":"玉ねぎ","nameEn":"Onion","quantity":250,"unit":"g","role":"flavor","scalingBehavior":null,"notes":null,"buy":null,"substitutionOptions":[]},{"id":"8290ccc7-8e48-46be-bb84-95b40007ee42","nameOriginal":"Tomate","nameJa":"トマト","nameEn":"Tomato","quantity":400,"unit":"g","role":"essential","scalingBehavior":null,"notes":null,"buy":null,"substitutionOptions":[]},{"id":"8cd60823-a398-4257-9671-4f2ddd0a21e9","nameOriginal":"Ajo","nameJa":"にんにく","nameEn":"Garlic","quantity":15,"unit":"g","role":"flavor","scalingBehavior":null,"notes":null,"buy":null,"substitutionOptions":[]},{"id":"0e5d00d3-b8ac-40b4-ab61-8b45d9ffde44","nameOriginal":"Jamón serrano","nameJa":"ハモン・セラーノ","nameEn":"Serrano ham","quantity":80,"unit":"g","role":"essential","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%83%8F%E3%83%A2%E3%83%B3%E3%83%BB%E3%82%BB%E3%83%A9%E3%83%BC%E3%83%8E&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%258F%25E3%2583%25A2%25E3%2583%25B3%25E3%2583%25BB%25E3%2582%25BB%25E3%2583%25A9%25E3%2583%25BC%25E3%2583%258E%2F"},"substitutionOptions":[]},{"id":"25632851-93b0-4e59-9cda-455f3d5c445a","nameOriginal":"Vino blanco seco","nameJa":"辛口白ワイン","nameEn":"Dry white wine","quantity":150,"unit":"ml","role":"essential","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E8%BE%9B%E5%8F%A3%E7%99%BD%E3%83%AF%E3%82%A4%E3%83%B3&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E8%25BE%259B%25E5%258F%25A3%25E7%2599%25BD%25E3%2583%25AF%25E3%2582%25A4%25E3%2583%25B3%2F"},"substitutionOptions":[]},{"id":"78b0a9d5-99ef-47fe-800b-179ec2557895","nameOriginal":"Aceite de oliva","nameJa":"オリーブオイル","nameEn":"Olive oil","quantity":50,"unit":"ml","role":"technique","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%82%AA%E3%83%AA%E3%83%BC%E3%83%96%E3%82%AA%E3%82%A4%E3%83%AB&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25AA%25E3%2583%25AA%25E3%2583%25BC%25E3%2583%2596%25E3%2582%25AA%25E3%2582%25A4%25E3%2583%25AB%2F"},"substitutionOptions":[]},{"id":"1d04e6fb-196b-4dbc-9f29-f7669205bf43","nameOriginal":"Sal","nameJa":"塩","nameEn":"Salt","quantity":7,"unit":"g","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E5%A1%A9&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A1%25A9%2F"},"substitutionOptions":[]},{"id":"b6300c1d-42d3-4f21-85e3-acf746ac0ac5","nameOriginal":"Pimienta negra","nameJa":"黒こしょう","nameEn":"Black pepper","quantity":0.5,"unit":"g","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E9%BB%92%E3%81%93%E3%81%97%E3%82%87%E3%81%86&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E9%25BB%2592%25E3%2581%2593%25E3%2581%2597%25E3%2582%2587%25E3%2581%2586%2F"},"substitutionOptions":[]}],"glossary":[],"steps":[{"stepNumber":1,"imageHtml":"","instruction":"鶏1.2kgを骨付きのぶつ切りで用意し、水気を拭いて塩5g、胡椒0.5gをまぶす。赤パプリカ300gとピーマン150gのへたと種を除き、幅1cmの細切りにする。玉ねぎ250gとにんにく15gを薄切り、ハモン80gを5mm角に切る。トマト400gをすりおろして皮を残す。鶏の水気がなく、野菜の切り幅が揃えば次へ。","title":"骨付き鶏と赤い野菜を切る","actionItems":["鶏1.2kgを骨付きのぶつ切りで用意し、水気を拭いて塩5g、胡椒0.5gをまぶす。","赤パプリカ300gとピーマン150gのへたと種を除き、幅1cmの細切りにする。","玉ねぎ250gとにんにく15gを薄切り、ハモン80gを5mm角に切る。","トマト400gをすりおろして皮を残す。"],"parallelItems":[],"completionCriteria":["鶏の水気がなく、野菜の切り幅が揃えば次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":20,"attentionLevel":"active","sectionTitle":null},{"stepNumber":2,"imageHtml":"","instruction":"厚手の鍋に油50mlを中火で熱し、鶏を皮側から入れる。15分かけて各面を焼き、いったん皿へ取り出す。皮が金褐色になれば次へ。","title":"鶏の表面を香ばしく焼く","actionItems":["厚手の鍋に油50mlを中火で熱し、鶏を皮側から入れる。","15分かけて各面を焼き、いったん皿へ取り出す。"],"parallelItems":[],"completionCriteria":["皮が金褐色になれば次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":15,"attentionLevel":"active","sectionTitle":null},{"stepNumber":3,"imageHtml":"","instruction":"同じ鍋にハモン、玉ねぎ、にんにく、ピーマン、赤パプリカを入れ、中弱火で10分炒める。トマトと塩2gを加え、5分煮詰める。野菜が柔らかく、トマトの水分が少なくなれば次へ。","title":"ピーマンとトマトで煮込みの土台を作る","actionItems":["同じ鍋にハモン、玉ねぎ、にんにく、ピーマン、赤パプリカを入れ、中弱火で10分炒める。","トマトと塩2gを加え、5分煮詰める。"],"parallelItems":[],"completionCriteria":["野菜が柔らかく、トマトの水分が少なくなれば次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":15,"attentionLevel":"active","sectionTitle":null},{"stepNumber":4,"imageHtml":"","instruction":"鶏を鍋に戻し、白ワイン150mlを加えて中火で3分煮立てる。蓋をして弱火で20〜25分煮て、途中で一度返す。厚い部分を切り、中まで赤みがなく火が通っていたら、野菜とソースごと盛る。骨の近くまで火が通り、ソースが鶏に絡む濃度なら完成。","title":"白ワインと野菜で鶏を煮る","actionItems":["鶏を鍋に戻し、白ワイン150mlを加えて中火で3分煮立てる。","蓋をして弱火で20〜25分煮て、途中で一度返す。","厚い部分を切り、中まで赤みがなく火が通っていたら、野菜とソースごと盛る。"],"parallelItems":[],"completionCriteria":["骨の近くまで火が通り、ソースが鶏に絡む濃度なら完成。"],"cautionItems":[],"tipItems":[],"durationMinutes":25,"attentionLevel":"passive","sectionTitle":null}]}</script>
   <script src="/recipes/search.js" defer></script>
   <script src="/recipes/interactions.js" defer></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <script src="/recipes/reviews.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="/recipes/reviews.js?v=2" defer></script>
   <script type="application/json" id="recipe-save-config">{"toggleUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/toggle-recipe-save","countsUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-saves","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"}</script>
   <script src="/recipe-save.js" defer></script>
 </body>

@@ -359,42 +359,42 @@
         </div>
 
         <div class="review-form-wrap" id="review-form-wrap">
-          <h3>この料理を作った感想を教えてください</h3>
-          <form id="review-form" class="review-form" novalidate>
-            <div class="review-form-field">
-              <label id="review-rating-label">評価</label>
-              <div class="review-rating-input" role="radiogroup" aria-labelledby="review-rating-label">
-                <input type="radio" id="review-rating-5" name="rating" value="5" required><label for="review-rating-5" aria-label="5">5</label>
-                <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4">4</label>
-                <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3">3</label>
-                <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2">2</label>
-                <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1">1</label>
-              </div>
+          <h3 id="review-rating-label">この料理を作った感想を教えてください</h3>
+          <div class="review-quick-row">
+            <div class="review-quick" id="review-quick" role="radiogroup" aria-labelledby="review-rating-label">
+              <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1 / 5"></label>
+              <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2 / 5"></label>
+              <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3 / 5"></label>
+              <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4 / 5"></label>
+              <input type="radio" id="review-rating-5" name="rating" value="5"><label for="review-rating-5" aria-label="5 / 5"></label>
             </div>
+            <span class="review-quick-value" id="review-quick-value" aria-hidden="true"></span>
+          </div>
+          <p class="review-form-error" id="review-quick-error" role="alert" hidden></p>
+          <div class="turnstile-slot" id="review-turnstile"></div>
+          <form id="review-comment-form" class="review-form review-comment-form" novalidate hidden>
             <div class="review-form-field">
-              <label for="review-comment">コメント（任意）</label>
-              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなどをお聞かせください"></textarea>
+              <label for="review-comment">コメント</label>
+              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなど"></textarea>
             </div>
-            <div class="review-form-field">
+            <div class="review-form-field" id="review-name-field" hidden>
               <label for="review-name">お名前（表示用・任意）</label>
-              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="例：匿名">
+              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="匿名">
             </div>
             <div class="review-honeypot" aria-hidden="true">
               <label for="review-website">Website</label>
               <input type="text" id="review-website" name="website" tabindex="-1" autocomplete="off">
             </div>
-            <!-- Turnstile のウィジェットは 300px 固定幅。320px 幅の端末ではフォーム内に収まらず
-                 ページ全体が横スクロールするため、ラッパーで幅を封じ込める（style.css の .turnstile-slot）。 -->
-            <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="0x4AAAAAAEAapSGiHW2O3lq_"></div></div>
-            <button type="submit" class="review-submit-button">評価を投稿する</button>
+            <button type="submit" class="review-submit-button">コメントを送る</button>
             <p class="review-form-error" id="review-form-error" role="alert" hidden></p>
           </form>
-          <div class="review-form-thanks" id="review-form-thanks" aria-live="polite" hidden>
-            <p>評価ありがとうございます。確認後に公開されます。</p>
+          <div class="review-form-thanks" id="review-comment-thanks" aria-live="polite" hidden>
+            <p>コメントを受け付けました。確認後に公開されます。</p>
+            <button type="button" class="review-comment-edit" id="review-comment-edit">書き直す</button>
           </div>
         </div>
 
-        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"8380f5bc-315b-45a4-8547-083796053e22","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
+        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"8380f5bc-315b-45a4-8547-083796053e22","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4","turnstileSiteKey":"0x4AAAAAAEAapSGiHW2O3lq_"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
       </section>
       </article>
     </main>
@@ -444,8 +444,8 @@
   <script type="application/json" id="recipe-interaction-data">{"recipe":{"id":"8380f5bc-315b-45a4-8547-083796053e22","nameJa":"キャベツのピエモンテ風アンチョビサラダ","baseServings":4,"minServings":1,"maxServings":20,"timing":{"prepMinutes":12,"cookMinutes":19,"inactiveMinutes":null,"difficultyText":"★★☆☆☆","labels":{"total":"合計","difficulty":"難易度","servings":"分量","prep":"準備","cook":"調理","inactive":"待ち時間"}}},"ingredients":[{"id":"0cb7cf93-7545-474c-8020-a1b2fb74caaa","nameOriginal":"Cavolo cappuccio","nameJa":"キャベツ","nameEn":"White cabbage","quantity":500,"unit":"g","role":"essential","scalingBehavior":null,"notes":"芯を除き、2〜3mm幅の千切り","buy":null,"substitutionOptions":[]},{"id":"c3058590-f153-406c-8604-55a1799be024","nameOriginal":"Acciughe sottolio","nameJa":"アンチョビ","nameEn":"Anchovies in oil","quantity":6,"unit":"枚","role":"flavor","scalingBehavior":null,"notes":"細かく刻む","buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%82%A2%E3%83%B3%E3%83%81%E3%83%A7%E3%83%93&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25A2%25E3%2583%25B3%25E3%2583%2581%25E3%2583%25A7%25E3%2583%2593%2F"},"substitutionOptions":[]},{"id":"86689f75-402f-493f-8001-e62c0eb36ed1","nameOriginal":"Aglio","nameJa":"にんにく","nameEn":"Garlic","quantity":2,"unit":"片","role":"flavor","scalingBehavior":null,"notes":"みじん切り","buy":null,"substitutionOptions":[]},{"id":"9327f1be-fe8a-4501-852f-03ae8208f807","nameOriginal":"Olio extravergine di oliva","nameJa":"エキストラバージンオリーブオイル","nameEn":"Extra virgin olive oil","quantity":60,"unit":"ml","role":"essential","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%82%A8%E3%82%AD%E3%82%B9%E3%83%88%E3%83%A9%E3%83%90%E3%83%BC%E3%82%B8%E3%83%B3%E3%82%AA%E3%83%AA%E3%83%BC%E3%83%96%E3%82%AA%E3%82%A4%E3%83%AB&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25A8%25E3%2582%25AD%25E3%2582%25B9%25E3%2583%2588%25E3%2583%25A9%25E3%2583%2590%25E3%2583%25BC%25E3%2582%25B8%25E3%2583%25B3%25E3%2582%25AA%25E3%2583%25AA%25E3%2583%25BC%25E3%2583%2596%25E3%2582%25AA%25E3%2582%25A4%25E3%2583%25AB%2F"},"substitutionOptions":[]},{"id":"41a93858-054a-46b3-affa-c32e062b045e","nameOriginal":"Aceto di vino rosso","nameJa":"赤ワインビネガー","nameEn":"Red wine vinegar","quantity":15,"unit":"ml","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E8%B5%A4%E3%83%AF%E3%82%A4%E3%83%B3%E3%83%93%E3%83%8D%E3%82%AC%E3%83%BC&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E8%25B5%25A4%25E3%2583%25AF%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%2593%25E3%2583%258D%25E3%2582%25AC%25E3%2583%25BC%2F"},"substitutionOptions":[]},{"id":"e8b0a590-d063-453d-9a4e-eba164987cd1","nameOriginal":"Sale","nameJa":"塩","nameEn":"Salt","quantity":2,"unit":"g","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E5%A1%A9&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A1%25A9%2F"},"substitutionOptions":[]},{"id":"77adb78d-dee1-4a58-9957-efc9bf084abf","nameOriginal":"Pepe nero","nameJa":"黒こしょう","nameEn":"Black pepper","quantity":1,"unit":"少々","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E9%BB%92%E3%81%93%E3%81%97%E3%82%87%E3%81%86&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E9%25BB%2592%25E3%2581%2593%25E3%2581%2597%25E3%2582%2587%25E3%2581%2586%2F"},"substitutionOptions":[]}],"glossary":[],"steps":[{"stepNumber":1,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/8380f5bc-315b-45a4-8547-083796053e22_step1_1791552218073.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/8380f5bc-315b-45a4-8547-083796053e22_step1_1791552218073.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/8380f5bc-315b-45a4-8547-083796053e22_step1_1791552218073.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"キャベツと香味を準備する\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"・キャベツ500gは芯を除き、2〜3mm幅の千切りにして大きめのボウルに入れる\n・にんにく2片はみじん切りにする\n・アンチョビ6枚は細かく刻む\nキャベツの幅が揃ったら次へ。","title":"キャベツと香味を準備する","actionItems":["キャベツ500gは芯を除き、2〜3mm幅の千切りにして大きめのボウルに入れる","にんにく2片はみじん切りにする","アンチョビ6枚は細かく刻む"],"parallelItems":[],"completionCriteria":["キャベツの幅が揃ったら次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":12,"attentionLevel":"active","sectionTitle":null},{"stepNumber":2,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/8380f5bc-315b-45a4-8547-083796053e22_step2_1791552218582.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/8380f5bc-315b-45a4-8547-083796053e22_step2_1791552218582.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/8380f5bc-315b-45a4-8547-083796053e22_step2_1791552218582.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"温かいアンチョビドレッシングを作る\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"小鍋にエキストラバージンオリーブオイル60mlとにんにくを入れて弱火にかける。にんにくの縁から小さな泡が立って香りが出たら、アンチョビを加えて木べらでつぶしながら溶かす。アンチョビの形が完全になくなり、油と一体になったら火を止める。","title":"温かいアンチョビドレッシングを作る","actionItems":["小鍋にエキストラバージンオリーブオイル60mlとにんにくを入れて弱火にかける。","にんにくの縁から小さな泡が立って香りが出たら、アンチョビを加えて木べらでつぶしながら溶かす。","アンチョビの形が完全になくなり、油と一体になったら火を止める。"],"parallelItems":[],"completionCriteria":[],"cautionItems":[],"tipItems":[],"durationMinutes":6,"attentionLevel":"active","sectionTitle":null},{"stepNumber":3,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/8380f5bc-315b-45a4-8547-083796053e22_step3_1791552219327.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/8380f5bc-315b-45a4-8547-083796053e22_step3_1791552219327.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/8380f5bc-315b-45a4-8547-083796053e22_step3_1791552219327.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"熱いうちに和える\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"小鍋のドレッシングに赤ワインビネガー15mlを加えて混ぜ、熱いうちにボウルのキャベツへまわしかける。全体を大きく混ぜ、塩2gで味を調える。キャベツ全体に油がまわったら次へ。","title":"熱いうちに和える","actionItems":["小鍋のドレッシングに赤ワインビネガー15mlを加えて混ぜ、熱いうちにボウルのキャベツへまわしかける。","全体を大きく混ぜ、塩2gで味を調える。"],"parallelItems":[],"completionCriteria":["キャベツ全体に油がまわったら次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":3,"attentionLevel":"active","sectionTitle":null},{"stepNumber":4,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/8380f5bc-315b-45a4-8547-083796053e22_step4_1791552219810.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/8380f5bc-315b-45a4-8547-083796053e22_step4_1791552219810.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/8380f5bc-315b-45a4-8547-083796053e22_step4_1791552219810.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"なじませる\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"常温で10分置く。キャベツがわずかにしんなりしてかさが少し沈んだら、黒こしょうを挽いて完成。","title":"なじませる","actionItems":["常温で10分置く。"],"parallelItems":[],"completionCriteria":["キャベツがわずかにしんなりしてかさが少し沈んだら、黒こしょうを挽いて完成。"],"cautionItems":[],"tipItems":[],"durationMinutes":10,"attentionLevel":"waiting","sectionTitle":null}]}</script>
   <script src="/recipes/search.js" defer></script>
   <script src="/recipes/interactions.js" defer></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <script src="/recipes/reviews.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="/recipes/reviews.js?v=2" defer></script>
   <script type="application/json" id="recipe-save-config">{"toggleUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/toggle-recipe-save","countsUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-saves","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"}</script>
   <script src="/recipe-save.js" defer></script>
 </body>

@@ -356,42 +356,42 @@
         </div>
 
         <div class="review-form-wrap" id="review-form-wrap">
-          <h3>この料理を作った感想を教えてください</h3>
-          <form id="review-form" class="review-form" novalidate>
-            <div class="review-form-field">
-              <label id="review-rating-label">評価</label>
-              <div class="review-rating-input" role="radiogroup" aria-labelledby="review-rating-label">
-                <input type="radio" id="review-rating-5" name="rating" value="5" required><label for="review-rating-5" aria-label="5">5</label>
-                <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4">4</label>
-                <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3">3</label>
-                <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2">2</label>
-                <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1">1</label>
-              </div>
+          <h3 id="review-rating-label">この料理を作った感想を教えてください</h3>
+          <div class="review-quick-row">
+            <div class="review-quick" id="review-quick" role="radiogroup" aria-labelledby="review-rating-label">
+              <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1 / 5"></label>
+              <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2 / 5"></label>
+              <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3 / 5"></label>
+              <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4 / 5"></label>
+              <input type="radio" id="review-rating-5" name="rating" value="5"><label for="review-rating-5" aria-label="5 / 5"></label>
             </div>
+            <span class="review-quick-value" id="review-quick-value" aria-hidden="true"></span>
+          </div>
+          <p class="review-form-error" id="review-quick-error" role="alert" hidden></p>
+          <div class="turnstile-slot" id="review-turnstile"></div>
+          <form id="review-comment-form" class="review-form review-comment-form" novalidate hidden>
             <div class="review-form-field">
-              <label for="review-comment">コメント（任意）</label>
-              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなどをお聞かせください"></textarea>
+              <label for="review-comment">コメント</label>
+              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなど"></textarea>
             </div>
-            <div class="review-form-field">
+            <div class="review-form-field" id="review-name-field" hidden>
               <label for="review-name">お名前（表示用・任意）</label>
-              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="例：匿名">
+              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="匿名">
             </div>
             <div class="review-honeypot" aria-hidden="true">
               <label for="review-website">Website</label>
               <input type="text" id="review-website" name="website" tabindex="-1" autocomplete="off">
             </div>
-            <!-- Turnstile のウィジェットは 300px 固定幅。320px 幅の端末ではフォーム内に収まらず
-                 ページ全体が横スクロールするため、ラッパーで幅を封じ込める（style.css の .turnstile-slot）。 -->
-            <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="0x4AAAAAAEAapSGiHW2O3lq_"></div></div>
-            <button type="submit" class="review-submit-button">評価を投稿する</button>
+            <button type="submit" class="review-submit-button">コメントを送る</button>
             <p class="review-form-error" id="review-form-error" role="alert" hidden></p>
           </form>
-          <div class="review-form-thanks" id="review-form-thanks" aria-live="polite" hidden>
-            <p>評価ありがとうございます。確認後に公開されます。</p>
+          <div class="review-form-thanks" id="review-comment-thanks" aria-live="polite" hidden>
+            <p>コメントを受け付けました。確認後に公開されます。</p>
+            <button type="button" class="review-comment-edit" id="review-comment-edit">書き直す</button>
           </div>
         </div>
 
-        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"ebc4be8a-1ac4-45ba-83a8-ae790abf7c8b","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
+        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"ebc4be8a-1ac4-45ba-83a8-ae790abf7c8b","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4","turnstileSiteKey":"0x4AAAAAAEAapSGiHW2O3lq_"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
       </section>
       </article>
     </main>
@@ -441,8 +441,8 @@
   <script type="application/json" id="recipe-interaction-data">{"recipe":{"id":"ebc4be8a-1ac4-45ba-83a8-ae790abf7c8b","nameJa":"まぐろの玉ねぎ煮","baseServings":4,"minServings":2,"maxServings":4,"timing":{"prepMinutes":10,"cookMinutes":35,"inactiveMinutes":null,"difficultyText":"★★☆☆☆","labels":{"total":"合計","difficulty":"難易度","servings":"分量","prep":"準備","cook":"調理","inactive":"待ち時間"}}},"ingredients":[{"id":"29308d2d-f8f0-4995-8e33-696fcc353ea4","nameOriginal":"Atún fresco","nameJa":"まぐろ（本まぐろの赤身・柵）","nameEn":"Raw bluefin tuna loin","quantity":600,"unit":"g","role":"essential","scalingBehavior":null,"notes":"解凍済み。皮と骨のない、味付けしていない赤身の柵。","buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%81%BE%E3%81%90%E3%82%8D&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%25BE%25E3%2581%2590%25E3%2582%258D%2F"},"substitutionOptions":[]},{"id":"613f4556-3728-48eb-9818-0109b58cfcb6","nameOriginal":"Cebollas","nameJa":"玉ねぎ","nameEn":"Onion","quantity":500,"unit":"g","role":"essential","scalingBehavior":null,"notes":"皮をむいた正味。","buy":null,"substitutionOptions":[]},{"id":"18668c06-2416-4408-934f-9c623bd6ef72","nameOriginal":"Ajo","nameJa":"にんにく","nameEn":"Garlic","quantity":12,"unit":"g","role":"flavor","scalingBehavior":null,"notes":"皮をむいた正味。","buy":null,"substitutionOptions":[]},{"id":"6d9b6e45-dc75-4b36-9f24-36a6b325fac1","nameOriginal":"Vino blanco seco","nameJa":"白ワイン（辛口）","nameEn":"Dry white wine","quantity":150,"unit":"ml","role":"essential","scalingBehavior":null,"notes":"調理用。","buy":{"amazon":"https://www.amazon.co.jp/s?k=%E7%99%BD%E3%83%AF%E3%82%A4%E3%83%B3&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%2599%25BD%25E3%2583%25AF%25E3%2582%25A4%25E3%2583%25B3%2F"},"substitutionOptions":[]},{"id":"637d48e7-f0a3-497a-a87c-4fe17b81881d","nameOriginal":"Aceite de oliva virgen extra","nameJa":"エキストラバージンオリーブオイル","nameEn":"Extra virgin olive oil","quantity":60,"unit":"ml","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%82%A8%E3%82%AD%E3%82%B9%E3%83%88%E3%83%A9%E3%83%90%E3%83%BC%E3%82%B8%E3%83%B3%E3%82%AA%E3%83%AA%E3%83%BC%E3%83%96%E3%82%AA%E3%82%A4%E3%83%AB&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25A8%25E3%2582%25AD%25E3%2582%25B9%25E3%2583%2588%25E3%2583%25A9%25E3%2583%2590%25E3%2583%25BC%25E3%2582%25B8%25E3%2583%25B3%25E3%2582%25AA%25E3%2583%25AA%25E3%2583%25BC%25E3%2583%2596%25E3%2582%25AA%25E3%2582%25A4%25E3%2583%25AB%2F"},"substitutionOptions":[]},{"id":"d6759335-7211-4d2c-a84c-3318588de5dc","nameOriginal":"Laurel","nameJa":"ローリエ","nameEn":"Bay leaf","quantity":1,"unit":"枚","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%83%AD%E3%83%BC%E3%83%AA%E3%82%A8&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%25AD%25E3%2583%25BC%25E3%2583%25AA%25E3%2582%25A8%2F"},"substitutionOptions":[]},{"id":"7cbd1165-62ef-437e-9a75-8c7e00e77aa5","nameOriginal":"Sal","nameJa":"塩","nameEn":"Fine table salt","quantity":4,"unit":"g","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E5%A1%A9&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A1%25A9%2F"},"substitutionOptions":[]}],"glossary":[],"steps":[{"stepNumber":1,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/ebc4be8a-1ac4-45ba-83a8-ae790abf7c8b_step1_1795140813339.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/ebc4be8a-1ac4-45ba-83a8-ae790abf7c8b_step1_1795140813339.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/ebc4be8a-1ac4-45ba-83a8-ae790abf7c8b_step1_1795140813339.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"まぐろと玉ねぎを切る\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"まぐろ600gの表面の水気を拭き、2cm角に切る。玉ねぎ500gを厚さ3mmほどの薄切り、にんにく12gを薄切りにする。まぐろの大きさがそろい、玉ねぎとにんにくが切れていれば次へ。","title":"まぐろと玉ねぎを切る","actionItems":["まぐろ600gの表面の水気を拭き、2cm角に切る。","玉ねぎ500gを厚さ3mmほどの薄切り、にんにく12gを薄切りにする。"],"parallelItems":[],"completionCriteria":["まぐろの大きさがそろい、玉ねぎとにんにくが切れていれば次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":10,"attentionLevel":"active","sectionTitle":null},{"stepNumber":2,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/ebc4be8a-1ac4-45ba-83a8-ae790abf7c8b_step2_1795140815503.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/ebc4be8a-1ac4-45ba-83a8-ae790abf7c8b_step2_1795140815503.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/ebc4be8a-1ac4-45ba-83a8-ae790abf7c8b_step2_1795140815503.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"玉ねぎを焦がさず炒める\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"2人分なら容量2L、3〜4人分なら容量3Lの浅鍋を使う。鍋にオリーブオイル60mlとにんにく全量を入れ、弱火で約1分温める。玉ねぎ全量とローリエ1枚を加え、弱めの中火で15〜20分、ときどき混ぜながら炒める。玉ねぎが透き通って柔らかくなり、茶色く焦げていなければ次へ。","title":"玉ねぎを焦がさず炒める","actionItems":["2人分なら容量2L、3〜4人分なら容量3Lの浅鍋を使う。鍋にオリーブオイル60mlとにんにく全量を入れ、弱火で約1分温める。","玉ねぎ全量とローリエ1枚を加え、弱めの中火で15〜20分、ときどき混ぜながら炒める。"],"parallelItems":[],"completionCriteria":["玉ねぎが透き通って柔らかくなり、茶色く焦げていなければ次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":20,"attentionLevel":"active","sectionTitle":null},{"stepNumber":3,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/ebc4be8a-1ac4-45ba-83a8-ae790abf7c8b_step3_1795140817866.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/ebc4be8a-1ac4-45ba-83a8-ae790abf7c8b_step3_1795140817866.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/ebc4be8a-1ac4-45ba-83a8-ae790abf7c8b_step3_1795140817866.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"まぐろをワインとともに煮る\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"まぐろに塩4gを振り、玉ねぎの鍋へ加える。白ワイン150mlを注ぎ、中火にする。煮汁がふつふつしてきたら火を少し弱め、ふたをせず4〜5分煮る。途中で一度、まぐろをそっと返す。厚い一切れを割って確かめ、赤い中心が残っていれば煮続ける。まぐろの中心まで色が変わり、玉ねぎが柔らかくなっていれば次へ。","title":"まぐろをワインとともに煮る","actionItems":["まぐろに塩4gを振り、玉ねぎの鍋へ加える。白ワイン150mlを注ぎ、中火にする。","煮汁がふつふつしてきたら火を少し弱め、ふたをせず4〜5分煮る。途中で一度、まぐろをそっと返す。","厚い一切れを割って確かめ、赤い中心が残っていれば煮続ける。"],"parallelItems":[],"completionCriteria":["まぐろの中心まで色が変わり、玉ねぎが柔らかくなっていれば次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":10,"attentionLevel":"active","sectionTitle":null},{"stepNumber":4,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/ebc4be8a-1ac4-45ba-83a8-ae790abf7c8b_step4_1795140819877.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/ebc4be8a-1ac4-45ba-83a8-ae790abf7c8b_step4_1795140819877.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/ebc4be8a-1ac4-45ba-83a8-ae790abf7c8b_step4_1795140819877.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"煮汁と玉ねぎを添えて盛る\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"火を止め、ローリエを取り除く。まぐろを崩さないよう玉ねぎとともに皿へ盛り、鍋に残った煮汁をかけて温かいうちに出す。まぐろに玉ねぎと煮汁がからんでいれば完成。","title":"煮汁と玉ねぎを添えて盛る","actionItems":["火を止め、ローリエを取り除く。","まぐろを崩さないよう玉ねぎとともに皿へ盛り、鍋に残った煮汁をかけて温かいうちに出す。"],"parallelItems":[],"completionCriteria":["まぐろに玉ねぎと煮汁がからんでいれば完成。"],"cautionItems":[],"tipItems":[],"durationMinutes":5,"attentionLevel":"active","sectionTitle":null}]}</script>
   <script src="/recipes/search.js" defer></script>
   <script src="/recipes/interactions.js" defer></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <script src="/recipes/reviews.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="/recipes/reviews.js?v=2" defer></script>
   <script type="application/json" id="recipe-save-config">{"toggleUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/toggle-recipe-save","countsUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-saves","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"}</script>
   <script src="/recipe-save.js" defer></script>
 </body>
