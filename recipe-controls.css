@@ -88,3 +88,14 @@ body:has(.recipe-save) { padding-bottom: 88px; }
 @media (min-width: 901px) {
   .recipe-hub-page .hub-cuisine-courses { grid-template-columns: repeat(var(--course-count, 3), minmax(0, 1fr)); gap: 1rem; }
 }
+
+/* 国ハブの「いま、よく見られている〜」（scripts/lib/web-recipe-views.ts）。PC は3列のカード、スマホは写真を左に置いた3行。
+   スマホのハブは2列なので、3品をカードのまま並べると1品だけが次の行に残る */
+.hub-heading-phrase { display: inline-block; }
+@media (max-width: 600px) {
+  .recipe-hub-page .recipe-grid.trending-grid { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+  .trending-grid .recipe-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 0.9rem; }
+  .trending-grid .recipe-card img { grid-column: 1; grid-row: 1 / -1; margin: 0; border-radius: 8px 8px 22px 8px; }
+  .trending-grid .recipe-card-title { grid-column: 2; grid-row: 2; }
+  .trending-grid .recipe-card-subtitle { grid-column: 2; grid-row: 3; }
+}
