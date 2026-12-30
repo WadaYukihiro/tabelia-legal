@@ -1,0 +1,54 @@
+name: Prepare quick rating pages
+on:
+  push:
+    branches: [publish-quick-rating-20261230]
+    paths: [.github/workflows/quick-rating.yml]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            recipes
+      - name: Apply public markup and verify all pages
+        run: |
+          set -eu
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git show "$GITHUB_SHA:quick-rating.json" > quick-rating.json
+          git show "$GITHUB_SHA:quick-rating.js" > recipes/reviews.js
+          node --check recipes/reviews.js
+          node <<'NODE'
+          const fs=require('fs'),[html,css,key]=require('./quick-rating.json')
+          function change(file,pairs){
+            let s=fs.readFileSync(file,'utf8')
+            for(const [a,b] of pairs){
+              if(s.split(a).length!==2)throw Error(file)
+              s=s.replace(a,()=>b)
+            }
+            if(file.endsWith('.html')){
+              const tag='<script type="application/json" id="recipe-review-data">'
+              const i=s.indexOf(tag)+tag.length,j=s.indexOf('</script>',i)
+              const d=JSON.parse(s.slice(i,j))
+              d.recipe.turnstileSiteKey=key
+              s=s.slice(0,i)+JSON.stringify(d).replace(/</g,'\\u003c')+s.slice(j)
+              if(s.includes('id="review-form"')||!s.includes('id="review-quick"'))throw Error(file)
+            }
+            fs.writeFileSync(file,s)
+          }
+          change('style.css',css)
+          let n=0
+          for(const dir of fs.readdirSync('recipes')){
+            const p='recipes/'+dir+'/index.html'
+            if(fs.existsSync(p)&&fs.readFileSync(p,'utf8').includes('id="review-form-wrap"')){change(p,html);n++}
+          }
+          console.log(n)
+          if(n<690)throw Error('missing pages')
+          NODE
+          git add -u -- recipes style.css
+          git diff --cached --stat | tail -1
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'レシピの評価をワンタップで送信し、コメントはあとから追加できるように変更'
+          git push origin HEAD:refs/heads/web-quick-rating-20261230
