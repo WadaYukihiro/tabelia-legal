@@ -46,17 +46,6 @@
       "next": "tagliatelle-con-prosciutto-di-parma-e-piselli",
       "remaining": 70
     },
-    "polpette-al-sugo": {
-      "slug": "polpette-al-sugo",
-      "title": "リコッタとほうれん草のニューディ バターとセージ",
-      "grams": 50,
-      "servings": 4,
-      "product": "ambrosi-parmigiano24",
-      "ingredient": "3aaa1d14-8c67-49ff-b4eb-ee75da9dcc2a",
-      "pack": 150,
-      "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
-      "remaining": 100
-    },
     "pasta-al-pistacchio-di-bronte": {
       "slug": "pasta-al-pistacchio-di-bronte",
       "title": "リコッタとほうれん草のニューディ バターとセージ",
@@ -75,6 +64,17 @@
       "servings": 4,
       "product": "ambrosi-parmigiano24",
       "ingredient": "f216072b-29e3-4c2c-ac68-5fba5e7aadaf",
+      "pack": 150,
+      "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
+      "remaining": 100
+    },
+    "polpette-al-sugo": {
+      "slug": "polpette-al-sugo",
+      "title": "リコッタとほうれん草のニューディ バターとセージ",
+      "grams": 50,
+      "servings": 4,
+      "product": "ambrosi-parmigiano24",
+      "ingredient": "3aaa1d14-8c67-49ff-b4eb-ee75da9dcc2a",
       "pack": 150,
       "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
       "remaining": 100
@@ -200,6 +200,28 @@
       "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
       "remaining": 100
     },
+    "asparagi-alla-parmigiana": {
+      "slug": "asparagi-alla-parmigiana",
+      "title": "リコッタとほうれん草のニューディ バターとセージ",
+      "grams": 50,
+      "servings": 4,
+      "product": "ambrosi-parmigiano24",
+      "ingredient": "4c9ecb6f-adb6-411f-867c-452e60c99610",
+      "pack": 150,
+      "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
+      "remaining": 100
+    },
+    "passatelli-in-brodo": {
+      "slug": "passatelli-in-brodo",
+      "title": "ボローニャ風ラグーのタリアテッレ（ボロネーゼ）",
+      "grams": 100,
+      "servings": 4,
+      "product": "ambrosi-parmigiano24",
+      "ingredient": "9b4bfdc7-8700-4728-98cd-da957e8a4136",
+      "pack": 150,
+      "next": "tagliatelle-al-ragu-ragu-alla-bolognese",
+      "remaining": 50
+    },
     "flan-di-zucca-con-fonduta": {
       "slug": "flan-di-zucca-con-fonduta",
       "title": "トルテッリ・ディ・ズッカ・アッラ・マントヴァーナ（マントヴァ風かぼちゃのトルテッリ）",
@@ -221,28 +243,6 @@
       "pack": 150,
       "next": "tortelli-di-zucca-alla-mantovana",
       "remaining": 120
-    },
-    "passatelli-in-brodo": {
-      "slug": "passatelli-in-brodo",
-      "title": "ボローニャ風ラグーのタリアテッレ（ボロネーゼ）",
-      "grams": 100,
-      "servings": 4,
-      "product": "ambrosi-parmigiano24",
-      "ingredient": "9b4bfdc7-8700-4728-98cd-da957e8a4136",
-      "pack": 150,
-      "next": "tagliatelle-al-ragu-ragu-alla-bolognese",
-      "remaining": 50
-    },
-    "asparagi-alla-parmigiana": {
-      "slug": "asparagi-alla-parmigiana",
-      "title": "リコッタとほうれん草のニューディ バターとセージ",
-      "grams": 50,
-      "servings": 4,
-      "product": "ambrosi-parmigiano24",
-      "ingredient": "4c9ecb6f-adb6-411f-867c-452e60c99610",
-      "pack": 150,
-      "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
-      "remaining": 100
     },
     "fusilli-con-crema-di-peperoni-arrosto": {
       "slug": "fusilli-con-crema-di-peperoni-arrosto",
@@ -288,17 +288,6 @@
       "next": "tagliatelle-con-prosciutto-di-parma-e-piselli",
       "remaining": 70
     },
-    "ravioli-alla-caprese": {
-      "slug": "ravioli-alla-caprese",
-      "title": "パルマ産生ハムとグリーンピースのタリアテッレ",
-      "grams": 80,
-      "servings": 4,
-      "product": "ambrosi-parmigiano24",
-      "ingredient": "cf227371-24bc-4160-aafa-17896e8d46f5",
-      "pack": 150,
-      "next": "tagliatelle-con-prosciutto-di-parma-e-piselli",
-      "remaining": 70
-    },
     "farfalle-ai-piselli-e-prosciutto-cotto": {
       "slug": "farfalle-ai-piselli-e-prosciutto-cotto",
       "title": "サルシッチャとリコッタのパッケリ オーブン焼き",
@@ -309,6 +298,17 @@
       "pack": 150,
       "next": "paccheri-al-forno-con-salsiccia-e-ricotta",
       "remaining": 80
+    },
+    "ravioli-alla-caprese": {
+      "slug": "ravioli-alla-caprese",
+      "title": "パルマ産生ハムとグリーンピースのタリアテッレ",
+      "grams": 80,
+      "servings": 4,
+      "product": "ambrosi-parmigiano24",
+      "ingredient": "cf227371-24bc-4160-aafa-17896e8d46f5",
+      "pack": 150,
+      "next": "tagliatelle-con-prosciutto-di-parma-e-piselli",
+      "remaining": 70
     },
     "risi-e-bisi-alla-veneziana": {
       "slug": "risi-e-bisi-alla-veneziana",
