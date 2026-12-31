@@ -81,7 +81,7 @@
           <p>Questa è la ricetta standard, esattamente come si prepara nel luogo d’origine — il punteggio Authenticity Score più alto possibile. Sostituire un ingrediente cambia questo punteggio; l’app mostra esattamente come, ingrediente per ingrediente.</p>
         </div>
       </section>
-      <nav class="recipe-jump-nav" aria-label="Indice"><a href="#ingredients">Ingredienti</a><a href="#steps">Procedimento</a><a href="#story">Su questo piatto</a></nav>
+      <nav class="recipe-jump-nav" aria-label="Indice"><a href="#ingredients">Ingredienti</a><a href="#steps">Procedimento</a><a href="#story">Su questo piatto</a><a href="#reviews" class="recipe-jump-more">Recensioni</a></nav>
       <div class="recipe-body">
         <div class="recipe-rail"><section class="recipe-ingredients" id="ingredients" aria-labelledby="ingredients-title"><div class="ingredients-heading"><h2 id="ingredients-title">Ingredienti (4 porzioni)</h2><span class="ingredients-score" aria-live="polite"><span class="ingredients-score-ring" data-score-ring style="--score:100"><span data-authenticity-score>100</span></span>Authenticity</span></div><ul class="ingredient-list"><li><span class="ingredient-name">Lonza di maiale a fettine</span><span class="ingredient-qty">480 g</span><span class="ingredient-notes">Lasciare un poco di grasso e battere uniformemente a 4 mm.</span></li>
 <li><span class="ingredient-name">Farina 00</span><span class="ingredient-qty">30 g</span><span class="ingredient-notes">Infarinare leggermente la carne.</span></li>
@@ -176,7 +176,7 @@
         <div class="support-block">
             <p class="step-block-heading">Quando è pronto</p>
             <p class="support-text">È pronto quando la superficie è lucida e la carne resta tenera, senza eccesso di cottura al centro.</p>
-          </div></div></section></div>
+          </div></div><aside class="cooked-prompt"><p class="cooked-prompt-lead">Come ti è venuto il piatto?</p><a class="cooked-prompt-link" href="#reviews">Valuta la ricetta <span aria-hidden="true">→</span></a></aside></section></div>
       </div>
       <div class="recipe-share-end" data-section-sentinel="steps_end"><div class="recipe-share" data-recipe-share role="group" aria-label="Condividi la ricetta" data-share-title="Scaloppine di maiale al limone" data-share-url="https://tabelia.app/it/ricette/scaloppine-di-maiale-al-limone/" data-share-slug="scaloppine-di-maiale-al-limone" data-share-locale="it" data-share-copy-label="Copia il link" data-share-copied="Link copiato" data-share-failed="Seleziona e copia questo link"></div><script src="/recipe-share.js" defer></script></div>
       <section class="recipe-story recipe-story--place" id="story" aria-labelledby="story-title">
@@ -257,7 +257,55 @@
         </a>
         </div>
       </div>
-    </article>
+    <section class="reviews-section" id="reviews">
+        <p class="eyebrow">RECENSIONI</p>
+        <h2>Recensioni dei lettori</h2>
+
+        <div id="reviews-summary-mount"><div class="reviews-empty">Ancora nessuna recensione. Dai il primo voto a questa ricetta.</div></div>
+
+        <div class="reviews-list" id="reviews-list-mount">
+
+        </div>
+
+        <div class="review-form-wrap" id="review-form-wrap">
+          <h3 id="review-rating-label">Come ti è venuta questa ricetta?</h3>
+          <div class="review-quick-row">
+            <div class="review-quick" id="review-quick" role="radiogroup" aria-labelledby="review-rating-label">
+              <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1 / 5"></label>
+              <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2 / 5"></label>
+              <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3 / 5"></label>
+              <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4 / 5"></label>
+              <input type="radio" id="review-rating-5" name="rating" value="5"><label for="review-rating-5" aria-label="5 / 5"></label>
+            </div>
+            <span class="review-quick-value" id="review-quick-value" aria-hidden="true"></span>
+          </div>
+          <p class="review-form-error" id="review-quick-error" role="alert" hidden></p>
+          <div class="turnstile-slot" id="review-turnstile"></div>
+          <form id="review-comment-form" class="review-form review-comment-form" novalidate hidden>
+            <div class="review-form-field">
+              <label for="review-comment">Commento</label>
+              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="Come è andata? Hai cambiato qualcosa?"></textarea>
+            </div>
+            <div class="review-form-field" id="review-name-field" hidden>
+              <label for="review-name">Nome da mostrare (facoltativo)</label>
+              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="Anonimo">
+            </div>
+            <div class="review-honeypot" aria-hidden="true">
+              <label for="review-website">Website</label>
+              <input type="text" id="review-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <button type="submit" class="review-submit-button">Invia il commento</button>
+            <p class="review-form-error" id="review-form-error" role="alert" hidden></p>
+          </form>
+          <div class="review-form-thanks" id="review-comment-thanks" aria-live="polite" hidden>
+            <p>Grazie. Il commento sarà pubblicato dopo la verifica.</p>
+            <button type="button" class="review-comment-edit" id="review-comment-edit">Modifica il commento</button>
+          </div>
+        </div>
+
+        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"0d5cf639-d37c-48c2-8009-01e3cedbda66","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4","turnstileSiteKey":"0x4AAAAAAEAapSGiHW2O3lq_"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
+      </section>
+      </article>
   </main>
   <footer class="site-footer">
       <div class="footer-brand">
@@ -275,4 +323,6 @@
     </footer>
 </div><script src="/it/ricette/search.js" defer></script>
   <script type="application/json" id="recipe-save-config">{"toggleUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/toggle-recipe-save","countsUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-saves","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"}</script>
-  <script src="/recipe-save.js" defer></script></body></html>
+  <script src="/recipe-save.js" defer></script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="/recipes/reviews-it.js?v=2" defer></script>
+</body></html>
