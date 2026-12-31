@@ -6,8 +6,11 @@ const root = path.resolve(process.argv[2] || '.');
 const read = p => fs.readFileSync(path.join(root,p),'utf8');
 const write = (p,s) => fs.writeFileSync(path.join(root,p),s);
 const check = (ok,msg) => { if(!ok) throw Error(msg); };
-const locales = {ja:'recipes', en:'en/recipes', it:'it/ricette'};
+const locales = {gb:'uk/recipes',fr:'fr/recettes',es:'es/recetas',ja:'recipes', en:'en/recipes', it:'it/ricette'};
 const text = {
+  gb: ['Reviews','Rate this recipe','How did it turn out?'],
+  fr: ['Avis','Évaluer cette recette','Vous avez essayé cette recette ?'],
+  es: ['Opiniones','Valorar esta receta','¿Cómo te ha quedado?'],
   ja: ['評価','この料理を評価する','作ったら、仕上がりを教えてください。'],
   en: ['Reviews','Rate this recipe','How did it turn out?'],
   it: ['Recensioni','Valuta la ricetta','Come ti è venuto il piatto?']
@@ -34,14 +37,19 @@ const messages = [
  ['文字以上で書いてください。',' characters.',' caratteri.'],
  ['本日は既に投稿済みです。','You already rated this recipe today.','Hai già votato questa ricetta oggi.'],
 ];
+const translations = {
+  fr: ['Avis des lecteurs','AVIS','Aucun avis pour le moment. Donnez votre avis sur cette recette.','Comment avez-vous trouvé cette recette ?','Votre résultat ou vos adaptations','Nom affiché (facultatif)','Envoyer le commentaire','Merci. Votre commentaire sera publié après vérification.','Modifier le commentaire','Commentaire','Anonyme','Note ','Vérifiez votre connexion et réessayez.','Veuillez sélectionner une nouvelle note.','Envoi impossible. Réessayez plus tard.','Veuillez saisir au moins ',' caractères.','Vous avez déjà noté cette recette aujourd’hui.'],
+  es: ['Opiniones de los lectores','OPINIONES','Aún no hay opiniones. Sé la primera persona en valorar esta receta.','¿Qué te ha parecido esta receta?','Cómo te ha quedado o qué has cambiado','Nombre visible (opcional)','Enviar comentario','Gracias. Tu comentario se publicará tras la revisión.','Editar comentario','Comentario','Anónimo','Valoración ','Comprueba tu conexión e inténtalo de nuevo.','Vuelve a seleccionar una valoración.','No se pudo enviar. Inténtalo más tarde.','Escribe al menos ',' caracteres.','Ya has valorado esta receta hoy.']
+};
+[...labels,...messages].forEach((row,i)=>row.push(translations.fr[i],translations.es[i]));
 function translate(s,lang,table) {
   if(lang==='ja') return s;
-  for(const row of table) s=s.replaceAll(row[0],row[lang==='en'?1:2]);
+  for(const row of table) s=s.replaceAll(row[0],row[({en:1,gb:1,it:2,fr:3,es:4})[lang]]);
   return s;
 }
 function client(source,lang) {
-  const count = lang==='it'?[' voto',' voti']:[' rating',' ratings'];
-  const anon=lang==='en'?'Anonymous':'Anonimo';
+  const count = lang==='fr'?[' avis',' avis']:lang==='es'?[' valoración',' valoraciones']:lang==='it'?[' voto',' voti']:[' rating',' ratings'];
+  const anon=translate('匿名',lang,labels);
   const localized = source
     .replace("language: 'ja'", "language: '"+lang+"'")
     .replace('turnstileToken: token', "turnstileToken: token, locale: '"+lang+"'")
@@ -82,16 +90,36 @@ function insert(h,id,lang) {
   const prompt='<aside class="cooked-prompt"><p class="cooked-prompt-lead">'+lead+'</p><a class="cooked-prompt-link" href="#reviews">'+action+' <span aria-hidden="true">→</span></a></aside>';
   h=h.replace(/<nav class="recipe-jump-nav"[^>]*>[\s\S]*?<\/nav>/,m=>m.replace('</nav>','<a href="#reviews" class="recipe-jump-more">'+nav+'</a></nav>'));
   h=h.replace(/<section class="recipe-steps" id="steps">[\s\S]*?<\/section>(?=\s*<\/div>\s*<\/div>\s*<div class="recipe-share-end")/,m=>m.slice(0,-10)+prompt+'</section>');
+  if(!h.includes('class="cooked-prompt"')) h=h.replace(/<section class="recipe-steps" id="steps">[\s\S]*?<\/section>/,m=>m.slice(0,-10)+prompt+'</section>');
   const i=h.lastIndexOf('</article>');
   check(i>h.indexOf('class="recipe-share-end"'),'Missing recipe article');
   return (h.slice(0,i)+section+'\n      '+h.slice(i)).replace('</body>',()=>scripts+'\n</body>');
 }
+// Publish only the reviewed static web editions. Retain existing recipe bodies and live rating data.
+const archive=path.join(__dirname,'editions.json.br');
+const editionPages=JSON.parse(require('node:zlib').brotliDecompressSync(fs.readFileSync(archive)).toString());
+for(const [p,entry] of Object.entries(editionPages)){
+  check(/^[a-zA-Z0-9_.\/-]+$/.test(p)&&!p.startsWith('/')&&!p.includes('..')&&!p.startsWith('worker/'),p);
+  if(Array.isArray(entry)){
+    const current=read(p);
+    const h=current.replace(/<header class="site-header">[\s\S]*?<\/header>/,()=>entry[0])
+      .replace(/<link\b[^>]*hreflang="[^"]+"[^>]*>/g,'').replace('</head>',()=>entry[1]+'</head>');
+    check(h.includes(entry[0])&&h.includes('id="steps"'),p+' header');
+    write(p,h);
+  }else{
+    fs.mkdirSync(path.dirname(path.join(root,p)),{recursive:true});
+    write(p,entry);
+  }
+}
 const ids=new Set();
 // Use the same satisfaction scale for existing and newly generated recipes.
 const scales = {
-  ja: ['この料理の満足度は？','いまひとつ','大満足'],
-  en: ['How satisfied were you with this dish?','Not very','Very satisfied'],
-  it: ['Quanto ti è piaciuto il piatto?','Poco','Moltissimo']
+  gb: ['How satisfied were you with this dish?','Not very','Very satisfied','Select a number to publish your rating.'],
+  fr: ['Ce plat vous a plu ?','Très peu','Énormément','Sélectionnez un chiffre pour publier votre note.'],
+  es: ['¿Cuánto te ha gustado el plato?','Poco','Muchísimo','Elige un número para publicar tu valoración.'],
+  ja: ['この料理の満足度は？','いまひとつ','大満足','数字を押すと評価が公開されます。'],
+  en: ['How satisfied were you with this dish?','Not very','Very satisfied','Select a number to publish your rating.'],
+  it: ['Quanto ti è piaciuto il piatto?','Poco','Moltissimo','Scegli un numero per pubblicare il voto.']
 };
 const css = `
 #review-quick {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,15.15rem);row-gap:.4rem}
@@ -102,19 +130,24 @@ const css = `
   #review-quick:has(label:hover) label:hover,#review-quick:has(label:hover) label:has(~ label:hover) {background:#8f2f24;color:white}
 }
 #review-scale-ends {grid-column:1/-1;display:flex;justify-content:space-between;font-size:.8125rem}
+#review-scale-note {margin:.8rem 0 0;font-size:.8125rem}
 `;
 if(!fs.existsSync(path.join(root,'recipes/review-scale.css')) || read('recipes/review-scale.css')!==css) write('recipes/review-scale.css',css);
 function scale(html,lang,p) {
-  const [title,low,high]=scales[lang];
+  const [title,low,high,note]=scales[lang];
   const link='<link rel="stylesheet" href="/recipes/review-scale.css">';
   let h=html.replace(/(<h3 id="review-rating-label">)[^<]*(<\/h3>)/, '$1'+title+'$2');
   if(!h.includes(link)) h=h.replace('</head>',link+'</head>');
   if(!h.includes('id="review-scale-ends"')) {
-    h=h.replace('aria-labelledby="review-rating-label"', 'aria-labelledby="review-rating-label" aria-describedby="review-scale-ends"')
+    h=h.replace('aria-labelledby="review-rating-label"', 'aria-labelledby="review-rating-label" aria-describedby="review-scale-ends review-scale-note"')
       .replace(/(<label for="review-rating-([1-5])"[^>]*>)<\/label>/g,'$1$2</label>')
-      .replace(/(for="review-rating-5"[^>]*>5<\/label>)/,'$1<span id="review-scale-ends"><span>'+low+'</span> <span>'+high+'</span></span>');
+      .replace(/(for="review-rating-5"[^>]*>5<\/label>)/,'$1<span id="review-scale-ends"><span>'+low+'</span> <span>'+high+'</span></span>')
+      .replace('<p class="review-form-error" id="review-quick-error"', '<p id="review-scale-note">'+note+'</p><p class="review-form-error" id="review-quick-error"');
   }
-  check(h.includes(title)&&h.includes(link)&&!h.includes('id="review-scale-note"')&&h.includes('id="review-scale-ends"')&&[1,2,3,4,5].every(n=>h.includes('for="review-rating-'+n+'" aria-label="'+n+' / 5">'+n+'</label>')),p+' invalid scale');
+  h=h.replace(/<span id="review-scale-ends"><span>[^<]*<\/span> <span>[^<]*<\/span><\/span>/,
+    ()=>'<span id="review-scale-ends"><span>'+low+'</span> <span>'+high+'</span></span>')
+    .replace(/<p id="review-scale-note">[^<]*<\/p>/,()=>'<p id="review-scale-note">'+note+'</p>');
+  check(h.includes(title)&&h.includes(link)&&h.includes(note)&&h.includes('id="review-scale-ends"')&&[1,2,3,4,5].every(n=>h.includes('for="review-rating-'+n+'" aria-label="'+n+' / 5">'+n+'</label>')),p+' invalid scale');
   return h;
 }
 const source=read('recipes/reviews.js');
@@ -123,13 +156,16 @@ for(const [lang,dir] of Object.entries(locales)) {
   let added=0;
   if(lang!=='ja') {
     const file='recipes/reviews-'+lang+'.js';
-    const js=client(source,lang);
+    const js=client(source,lang==='gb'?'en':lang);
     if(!fs.existsSync(path.join(root,file))||read(file)!==js) write(file,js);
   }
   for(const p of files(dir)) {
     const before=read(p);
     if(!before.includes('id="steps"')&&!before.includes('"Recipe"'))continue;
-    const id=json(before,'recipe-interaction-data')?.recipe.id || before.match(/data-recipe-id="([^"]+)"/)?.[1];
+    const original=lang==='ja'?before:read('recipes/'+path.basename(path.dirname(p))+'/index.html');
+    const originalId=json(original,'recipe-interaction-data')?.recipe.id || json(original,'recipe-review-data')?.recipe.id;
+    const id=json(before,'recipe-interaction-data')?.recipe.id || before.match(/data-recipe-id="([^"]+)"/)?.[1] || originalId;
+    check(id===originalId,p+' mismatched source ID');
     check(/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(id)&&!seen.has(id),p+' invalid recipe ID');
     seen.add(id); ids.add(id);
     const h=scale(before.includes(start)?before:insert(before,id,lang),lang,p);
