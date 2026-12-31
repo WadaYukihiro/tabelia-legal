@@ -87,6 +87,38 @@ function insert(h,id,lang) {
   return (h.slice(0,i)+section+'\n      '+h.slice(i)).replace('</body>',()=>scripts+'\n</body>');
 }
 const ids=new Set();
+// Use the same satisfaction scale for existing and newly generated recipes.
+const scales = {
+  ja: ['この料理の満足度は？','いまひとつ','大満足','数字を押すと評価が公開されます。'],
+  en: ['How satisfied were you with this dish?','Not very','Very satisfied','Select a number to publish your rating.'],
+  it: ['Quanto ti è piaciuto il piatto?','Poco','Moltissimo','Scegli un numero per pubblicare il voto.']
+};
+const css = `
+#review-quick {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,15.15rem);row-gap:.4rem}
+#review-quick label {display:grid;place-items:center;width:100%;font-size:1.125rem;font-weight:700;color:inherit}
+#review-quick input:checked + label,#review-quick label:has(~ input:checked) {background:#8f2f24;color:white}
+@media (hover:hover) {
+  #review-quick:has(label:hover) label {background:#e9e0d3;color:inherit}
+  #review-quick:has(label:hover) label:hover,#review-quick:has(label:hover) label:has(~ label:hover) {background:#8f2f24;color:white}
+}
+#review-scale-ends {grid-column:1/-1;display:flex;justify-content:space-between;font-size:.8125rem}
+#review-scale-note {margin:.8rem 0 0;font-size:.8125rem}
+`;
+if(!fs.existsSync(path.join(root,'recipes/review-scale.css')) || read('recipes/review-scale.css')!==css) write('recipes/review-scale.css',css);
+function scale(html,lang,p) {
+  const [title,low,high,note]=scales[lang];
+  const link='<link rel="stylesheet" href="/recipes/review-scale.css">';
+  let h=html.replace(/(<h3 id="review-rating-label">)[^<]*(<\/h3>)/, '$1'+title+'$2');
+  if(!h.includes(link)) h=h.replace('</head>',link+'</head>');
+  if(!h.includes('id="review-scale-ends"')) {
+    h=h.replace('aria-labelledby="review-rating-label"', 'aria-labelledby="review-rating-label" aria-describedby="review-scale-ends review-scale-note"')
+      .replace(/(<label for="review-rating-([1-5])"[^>]*>)<\/label>/g,'$1$2</label>')
+      .replace(/(for="review-rating-5"[^>]*>5<\/label>)/,'$1<span id="review-scale-ends"><span>'+low+'</span> <span>'+high+'</span></span>')
+      .replace('<p class="review-form-error" id="review-quick-error"', '<p id="review-scale-note">'+note+'</p><p class="review-form-error" id="review-quick-error"');
+  }
+  check(h.includes(title)&&h.includes(link)&&h.includes(note)&&h.includes('id="review-scale-ends"')&&[1,2,3,4,5].every(n=>h.includes('for="review-rating-'+n+'" aria-label="'+n+' / 5">'+n+'</label>')),p+' invalid scale');
+  return h;
+}
 const source=read('recipes/reviews.js');
 for(const [lang,dir] of Object.entries(locales)) {
   const seen=new Set();
@@ -102,7 +134,7 @@ for(const [lang,dir] of Object.entries(locales)) {
     const id=json(before,'recipe-interaction-data')?.recipe.id || before.match(/data-recipe-id="([^"]+)"/)?.[1];
     check(/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(id)&&!seen.has(id),p+' invalid recipe ID');
     seen.add(id); ids.add(id);
-    const h=before.includes(start)?before:insert(before,id,lang);
+    const h=scale(before.includes(start)?before:insert(before,id,lang),lang,p);
     for(const token of [start,dataTag,'id="review-quick"','class="cooked-prompt"','class="recipe-jump-nav"','id="review-comment-form"','/turnstile/v0/api.js?render=explicit','/recipes/reviews'+(lang==='ja'?'':'-'+lang)+'.js?']) {
       check(h.split(token).length===2,p+' expected one '+token);
     }
