@@ -383,42 +383,42 @@
         </div>
 
         <div class="review-form-wrap" id="review-form-wrap">
-          <h3>この料理を作った感想を教えてください</h3>
-          <form id="review-form" class="review-form" novalidate>
-            <div class="review-form-field">
-              <label id="review-rating-label">評価</label>
-              <div class="review-rating-input" role="radiogroup" aria-labelledby="review-rating-label">
-                <input type="radio" id="review-rating-5" name="rating" value="5" required><label for="review-rating-5" aria-label="5">5</label>
-                <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4">4</label>
-                <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3">3</label>
-                <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2">2</label>
-                <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1">1</label>
-              </div>
+          <h3 id="review-rating-label">この料理を作った感想を教えてください</h3>
+          <div class="review-quick-row">
+            <div class="review-quick" id="review-quick" role="radiogroup" aria-labelledby="review-rating-label">
+              <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1 / 5"></label>
+              <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2 / 5"></label>
+              <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3 / 5"></label>
+              <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4 / 5"></label>
+              <input type="radio" id="review-rating-5" name="rating" value="5"><label for="review-rating-5" aria-label="5 / 5"></label>
             </div>
+            <span class="review-quick-value" id="review-quick-value" aria-hidden="true"></span>
+          </div>
+          <p class="review-form-error" id="review-quick-error" role="alert" hidden></p>
+          <div class="turnstile-slot" id="review-turnstile"></div>
+          <form id="review-comment-form" class="review-form review-comment-form" novalidate hidden>
             <div class="review-form-field">
-              <label for="review-comment">コメント（任意）</label>
-              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなどをお聞かせください"></textarea>
+              <label for="review-comment">コメント</label>
+              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなど"></textarea>
             </div>
-            <div class="review-form-field">
+            <div class="review-form-field" id="review-name-field" hidden>
               <label for="review-name">お名前（表示用・任意）</label>
-              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="例：匿名">
+              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="匿名">
             </div>
             <div class="review-honeypot" aria-hidden="true">
               <label for="review-website">Website</label>
               <input type="text" id="review-website" name="website" tabindex="-1" autocomplete="off">
             </div>
-            <!-- Turnstile のウィジェットは 300px 固定幅。320px 幅の端末ではフォーム内に収まらず
-                 ページ全体が横スクロールするため、ラッパーで幅を封じ込める（style.css の .turnstile-slot）。 -->
-            <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="0x4AAAAAAEAapSGiHW2O3lq_"></div></div>
-            <button type="submit" class="review-submit-button">評価を投稿する</button>
+            <button type="submit" class="review-submit-button">コメントを送る</button>
             <p class="review-form-error" id="review-form-error" role="alert" hidden></p>
           </form>
-          <div class="review-form-thanks" id="review-form-thanks" aria-live="polite" hidden>
-            <p>評価ありがとうございます。確認後に公開されます。</p>
+          <div class="review-form-thanks" id="review-comment-thanks" aria-live="polite" hidden>
+            <p>コメントを受け付けました。確認後に公開されます。</p>
+            <button type="button" class="review-comment-edit" id="review-comment-edit">書き直す</button>
           </div>
         </div>
 
-        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"a5ef0e30-94e2-4e5a-8b18-67577828fb83","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
+        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"a5ef0e30-94e2-4e5a-8b18-67577828fb83","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4","turnstileSiteKey":"0x4AAAAAAEAapSGiHW2O3lq_"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
       </section>
       </article>
     </main>
@@ -468,8 +468,8 @@
   <script type="application/json" id="recipe-interaction-data">{"recipe":{"id":"a5ef0e30-94e2-4e5a-8b18-67577828fb83","nameJa":"ほうれん草のクリーム煮","baseServings":4,"minServings":1,"maxServings":20,"timing":{"prepMinutes":15,"cookMinutes":45,"inactiveMinutes":null,"difficultyText":"★★☆☆☆","labels":{"total":"合計","difficulty":"難易度","servings":"分量","prep":"準備","cook":"調理","inactive":"待ち時間"}}},"ingredients":[{"id":"1538e961-a6a0-4573-bb2b-5c539cb2e64d","nameOriginal":"Épinards","nameJa":"ほうれん草","nameEn":"Spinach","quantity":1000,"unit":"g","role":"essential","scalingBehavior":null,"notes":"約5束。冬のちぢみほうれん草は葉が厚く、ゆで時間が長くなる","buy":null,"substitutionOptions":[]},{"id":"b937231f-7a81-4bd0-b558-d233b2eced10","nameOriginal":"Gros sel","nameJa":"塩","nameEn":"Salt","quantity":62,"unit":"g","role":"technique","scalingBehavior":null,"notes":"ゆで湯に60g、仕上げに2g","buy":{"amazon":"https://www.amazon.co.jp/s?k=%E5%A1%A9&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A1%25A9%2F"},"substitutionOptions":[]},{"id":"ba9369b4-6f27-43a8-ae47-d138dd52da4f","nameOriginal":"Beurre doux","nameJa":"無塩バター","nameEn":"Unsalted butter","quantity":125,"unit":"g","role":"essential","scalingBehavior":null,"notes":"煮るのに70g、仕上げに55g","buy":{"amazon":"https://www.amazon.co.jp/s?k=%E7%84%A1%E5%A1%A9%E3%83%90%E3%82%BF%E3%83%BC&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%2584%25A1%25E5%25A1%25A9%25E3%2583%2590%25E3%2582%25BF%25E3%2583%25BC%2F"},"substitutionOptions":[]},{"id":"99466245-cc6f-40df-9502-150b12c45f39","nameOriginal":"Crème","nameJa":"生クリーム（乳脂肪分35%以上）","nameEn":"Heavy cream","quantity":100,"unit":"ml","role":"essential","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E7%94%9F%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%A0&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%2594%259F%25E3%2582%25AF%25E3%2583%25AA%25E3%2583%25BC%25E3%2583%25A0%2F"},"substitutionOptions":[]}],"glossary":[{"id":"term-58","term":"アク","gloss":"煮汁の表面に浮く泡と濁り","description":"煮始めに表面へ浮いてくる灰色の泡や濁りのことです。肉の血やたんぱく質、野菜の渋みの成分で、取り除くと煮汁が澄み、雑味が消えます。おたまで表面をすくいます。","surfaces":["アク","あく","灰汁"]}],"steps":[{"stepNumber":1,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/a5ef0e30-94e2-4e5a-8b18-67577828fb83_step1_1791558131277.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/a5ef0e30-94e2-4e5a-8b18-67577828fb83_step1_1791558131277.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/a5ef0e30-94e2-4e5a-8b18-67577828fb83_step1_1791558131277.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"ほうれん草の根元を落とし、たっぷりの水で洗う\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"（洗う間に）大きな鍋に水4Lと塩60gを入れ、強火で沸かす。ほうれん草の根元を切り落とす。ボウルにたっぷりの水を張ってほうれん草を沈め、ふり洗いして泥を落とす。水を2〜3回替える。ボウルの底に泥が沈まなくなれば次へ。","title":"ほうれん草の根元を落とし、たっぷりの水で洗う","actionItems":["ほうれん草の根元を切り落とす。","ボウルにたっぷりの水を張ってほうれん草を沈め、ふり洗いして泥を落とす。水を2〜3回替える。"],"parallelItems":["（洗う間に）大きな鍋に水4Lと塩60gを入れ、強火で沸かす。"],"completionCriteria":["ボウルの底に泥が沈まなくなれば次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":15,"attentionLevel":"active","sectionTitle":null},{"stepNumber":2,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/a5ef0e30-94e2-4e5a-8b18-67577828fb83_step2_1791558131907.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/a5ef0e30-94e2-4e5a-8b18-67577828fb83_step2_1791558131907.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/a5ef0e30-94e2-4e5a-8b18-67577828fb83_step2_1791558131907.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"蓋をせずに塩湯で2分ゆで、冷水にとって固く絞る\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"沸いた塩湯にほうれん草の半量を入れ、蓋をせずに2分ゆでる。浮いたアクはすくい、葉を1枚取って指で押し、つぶれれば引き上げる。網じゃくしで引き上げ、たっぷりの冷水にとる。残りの半量も同じようにゆでる。冷水を1回替えて5分さらし、ひとつかみずつ固く絞る。ほうれん草が鮮やかな緑のまま冷え、握っても水がほとんど出なくなれば次へ。","title":"蓋をせずに塩湯で2分ゆで、冷水にとって固く絞る","actionItems":["沸いた塩湯にほうれん草の半量を入れ、蓋をせずに2分ゆでる。浮いたアクはすくい、葉を1枚取って指で押し、つぶれれば引き上げる。","網じゃくしで引き上げ、たっぷりの冷水にとる。残りの半量も同じようにゆでる。","冷水を1回替えて5分さらし、ひとつかみずつ固く絞る。"],"parallelItems":[],"completionCriteria":["ほうれん草が鮮やかな緑のまま冷え、握っても水がほとんど出なくなれば次へ。"],"cautionItems":["ゆでたあとすぐに冷やさないと、色が黄ばみ、味が落ちる。"],"tipItems":[],"durationMinutes":15,"attentionLevel":"active","sectionTitle":null},{"stepNumber":3,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/a5ef0e30-94e2-4e5a-8b18-67577828fb83_step3_1791558132675.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/a5ef0e30-94e2-4e5a-8b18-67577828fb83_step3_1791558132675.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/a5ef0e30-94e2-4e5a-8b18-67577828fb83_step3_1791558132675.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"絞ったほうれん草を細かく刻む\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"ほうれん草をまな板に広げ、包丁で縦横に細かく刻む。葉と茎が2〜3mm角にそろって刻まれていれば次へ。","title":"絞ったほうれん草を細かく刻む","actionItems":["ほうれん草をまな板に広げ、包丁で縦横に細かく刻む。"],"parallelItems":[],"completionCriteria":["葉と茎が2〜3mm角にそろって刻まれていれば次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":5,"attentionLevel":"active","sectionTitle":null},{"stepNumber":4,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/a5ef0e30-94e2-4e5a-8b18-67577828fb83_step4_1791558133460.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/a5ef0e30-94e2-4e5a-8b18-67577828fb83_step4_1791558133460.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/a5ef0e30-94e2-4e5a-8b18-67577828fb83_step4_1791558133460.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"バターで水分を飛ばし、弱火で15分煮る\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"厚手の鍋に無塩バター70gを強火で溶かし、ほうれん草を入れて木べらで混ぜながら2分炒め、水分を飛ばす。弱火にして、ときどき混ぜながら13分煮る。鍋底に水分がたまらず、ほうれん草がバターをまとってしっとりしていれば次へ。","title":"バターで水分を飛ばし、弱火で15分煮る","actionItems":["厚手の鍋に無塩バター70gを強火で溶かし、ほうれん草を入れて木べらで混ぜながら2分炒め、水分を飛ばす。","弱火にして、ときどき混ぜながら13分煮る。"],"parallelItems":[],"completionCriteria":["鍋底に水分がたまらず、ほうれん草がバターをまとってしっとりしていれば次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":15,"attentionLevel":"active","sectionTitle":null},{"stepNumber":5,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/a5ef0e30-94e2-4e5a-8b18-67577828fb83_step5_1791558134187.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/a5ef0e30-94e2-4e5a-8b18-67577828fb83_step5_1791558134187.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/a5ef0e30-94e2-4e5a-8b18-67577828fb83_step5_1791558134187.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"生クリームと残りのバターを加えて10分煮る\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"生クリーム100mlと無塩バター55gを加えて混ぜ、ごく弱火で10分煮る。塩2gで味を調える。クリームがほうれん草にからんで分離せず、木べらですくうとゆっくり落ちる固さになれば完成。","title":"生クリームと残りのバターを加えて10分煮る","actionItems":["生クリーム100mlと無塩バター55gを加えて混ぜ、ごく弱火で10分煮る。","塩2gで味を調える。"],"parallelItems":[],"completionCriteria":["クリームがほうれん草にからんで分離せず、木べらですくうとゆっくり落ちる固さになれば完成。"],"cautionItems":[],"tipItems":[],"durationMinutes":10,"attentionLevel":"active","sectionTitle":null}]}</script>
   <script src="/recipes/search.js" defer></script>
   <script src="/recipes/interactions.js" defer></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <script src="/recipes/reviews.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="/recipes/reviews.js?v=2" defer></script>
   <script type="application/json" id="recipe-save-config">{"toggleUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/toggle-recipe-save","countsUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-saves","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"}</script>
   <script src="/recipe-save.js" defer></script>
 </body>

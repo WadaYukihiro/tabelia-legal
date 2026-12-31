@@ -340,42 +340,42 @@
         </div>
 
         <div class="review-form-wrap" id="review-form-wrap">
-          <h3>この料理を作った感想を教えてください</h3>
-          <form id="review-form" class="review-form" novalidate>
-            <div class="review-form-field">
-              <label id="review-rating-label">評価</label>
-              <div class="review-rating-input" role="radiogroup" aria-labelledby="review-rating-label">
-                <input type="radio" id="review-rating-5" name="rating" value="5" required><label for="review-rating-5" aria-label="5">5</label>
-                <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4">4</label>
-                <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3">3</label>
-                <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2">2</label>
-                <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1">1</label>
-              </div>
+          <h3 id="review-rating-label">この料理を作った感想を教えてください</h3>
+          <div class="review-quick-row">
+            <div class="review-quick" id="review-quick" role="radiogroup" aria-labelledby="review-rating-label">
+              <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1 / 5"></label>
+              <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2 / 5"></label>
+              <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3 / 5"></label>
+              <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4 / 5"></label>
+              <input type="radio" id="review-rating-5" name="rating" value="5"><label for="review-rating-5" aria-label="5 / 5"></label>
             </div>
+            <span class="review-quick-value" id="review-quick-value" aria-hidden="true"></span>
+          </div>
+          <p class="review-form-error" id="review-quick-error" role="alert" hidden></p>
+          <div class="turnstile-slot" id="review-turnstile"></div>
+          <form id="review-comment-form" class="review-form review-comment-form" novalidate hidden>
             <div class="review-form-field">
-              <label for="review-comment">コメント（任意）</label>
-              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなどをお聞かせください"></textarea>
+              <label for="review-comment">コメント</label>
+              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなど"></textarea>
             </div>
-            <div class="review-form-field">
+            <div class="review-form-field" id="review-name-field" hidden>
               <label for="review-name">お名前（表示用・任意）</label>
-              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="例：匿名">
+              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="匿名">
             </div>
             <div class="review-honeypot" aria-hidden="true">
               <label for="review-website">Website</label>
               <input type="text" id="review-website" name="website" tabindex="-1" autocomplete="off">
             </div>
-            <!-- Turnstile のウィジェットは 300px 固定幅。320px 幅の端末ではフォーム内に収まらず
-                 ページ全体が横スクロールするため、ラッパーで幅を封じ込める（style.css の .turnstile-slot）。 -->
-            <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="0x4AAAAAAEAapSGiHW2O3lq_"></div></div>
-            <button type="submit" class="review-submit-button">評価を投稿する</button>
+            <button type="submit" class="review-submit-button">コメントを送る</button>
             <p class="review-form-error" id="review-form-error" role="alert" hidden></p>
           </form>
-          <div class="review-form-thanks" id="review-form-thanks" aria-live="polite" hidden>
-            <p>評価ありがとうございます。確認後に公開されます。</p>
+          <div class="review-form-thanks" id="review-comment-thanks" aria-live="polite" hidden>
+            <p>コメントを受け付けました。確認後に公開されます。</p>
+            <button type="button" class="review-comment-edit" id="review-comment-edit">書き直す</button>
           </div>
         </div>
 
-        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"ad25f5b3-d7d3-5d1c-9d0f-cdaef0a32b54","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
+        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"ad25f5b3-d7d3-5d1c-9d0f-cdaef0a32b54","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4","turnstileSiteKey":"0x4AAAAAAEAapSGiHW2O3lq_"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
       </section>
       </article>
     </main>
@@ -425,8 +425,8 @@
   <script type="application/json" id="recipe-interaction-data">{"recipe":{"id":"ad25f5b3-d7d3-5d1c-9d0f-cdaef0a32b54","nameJa":"いんげんとハモンの炒め","baseServings":4,"minServings":1,"maxServings":20,"timing":{"prepMinutes":10,"cookMinutes":15,"inactiveMinutes":null,"difficultyText":"★★☆☆☆","labels":{"total":"合計","difficulty":"難易度","servings":"分量","prep":"準備","cook":"調理","inactive":"待ち時間"}}},"ingredients":[{"id":"a2129ed1-12ab-4f1d-b176-7557419ec33c","nameOriginal":"Green beans","nameJa":"さやいんげん","nameEn":"Green beans","quantity":500,"unit":"g","role":"essential","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%81%95%E3%82%84%E3%81%84%E3%82%93%E3%81%92%E3%82%93&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%2595%25E3%2582%2584%25E3%2581%2584%25E3%2582%2593%25E3%2581%2592%25E3%2582%2593%2F"},"substitutionOptions":[]},{"id":"261a1c83-6f9c-4360-a639-c23bc95629ff","nameOriginal":"Jamón serrano","nameJa":"ハモン・セラーノ","nameEn":"Jamón serrano","quantity":100,"unit":"g","role":"essential","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%83%8F%E3%83%A2%E3%83%B3%E3%83%BB%E3%82%BB%E3%83%A9%E3%83%BC%E3%83%8E&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%258F%25E3%2583%25A2%25E3%2583%25B3%25E3%2583%25BB%25E3%2582%25BB%25E3%2583%25A9%25E3%2583%25BC%25E3%2583%258E%2F"},"substitutionOptions":[]},{"id":"bf2a45a0-01ff-47f7-bffe-c403e307dc02","nameOriginal":"Onion","nameJa":"玉ねぎ","nameEn":"Onion","quantity":100,"unit":"g","role":"flavor","scalingBehavior":null,"notes":null,"buy":null,"substitutionOptions":[]},{"id":"c58f001a-dadc-459b-b127-e47182fcbd01","nameOriginal":"Garlic","nameJa":"にんにく","nameEn":"Garlic","quantity":5,"unit":"g","role":"flavor","scalingBehavior":null,"notes":null,"buy":null,"substitutionOptions":[]},{"id":"9a48b4fa-388f-4167-84ef-ea89dda9c331","nameOriginal":"Olive oil","nameJa":"オリーブオイル","nameEn":"Olive oil","quantity":30,"unit":"ml","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%82%AA%E3%83%AA%E3%83%BC%E3%83%96%E3%82%AA%E3%82%A4%E3%83%AB&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25AA%25E3%2583%25AA%25E3%2583%25BC%25E3%2583%2596%25E3%2582%25AA%25E3%2582%25A4%25E3%2583%25AB%2F"},"substitutionOptions":[]},{"id":"623e55f0-a400-40ff-9362-527c477a074d","nameOriginal":"Salt","nameJa":"塩","nameEn":"Salt","quantity":3,"unit":"g","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E5%A1%A9&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A1%25A9%2F"},"substitutionOptions":[]}],"glossary":[],"steps":[{"stepNumber":1,"imageHtml":"","instruction":"いんげんを洗って両端と筋を除き、太いものは縦半分に切る。沸騰した湯に塩の半量を入れ、いんげんを約5分ゆでる。ざるに上げて水を切り、3〜4cm長さに切る。いんげんが鮮やかな緑色で、折れずに曲がれば次へ。","title":"いんげんを下ゆでする","actionItems":["いんげんを洗って両端と筋を除き、太いものは縦半分に切る。","沸騰した湯に塩の半量を入れ、いんげんを約5分ゆでる。","ざるに上げて水を切り、3〜4cm長さに切る。"],"parallelItems":[],"completionCriteria":["いんげんが鮮やかな緑色で、折れずに曲がれば次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":8,"attentionLevel":"active","sectionTitle":null},{"stepNumber":2,"imageHtml":"","instruction":"玉ねぎとにんにくの皮をむいて細かく刻み、ハモンを5mm角に切る。フライパンに油、玉ねぎ、にんにくを入れ、中弱火で柔らかく炒める。ハモンを加え、1分ほど炒める。玉ねぎが透き通り、ハモンの脂が溶け始めれば次へ。","title":"玉ねぎとハモンを炒める","actionItems":["玉ねぎとにんにくの皮をむいて細かく刻み、ハモンを5mm角に切る。","フライパンに油、玉ねぎ、にんにくを入れ、中弱火で柔らかく炒める。","ハモンを加え、1分ほど炒める。"],"parallelItems":[],"completionCriteria":["玉ねぎが透き通り、ハモンの脂が溶け始めれば次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":8,"attentionLevel":"active","sectionTitle":null},{"stepNumber":3,"imageHtml":"","instruction":"いんげんを加えて中火で5分ほど炒める。残りの塩を必要な分だけ加えて調え、器へ盛る。いんげんに香味油が絡み、底に水が残らなければ完成。","title":"いんげんを炒め合わせる","actionItems":["いんげんを加えて中火で5分ほど炒める。","残りの塩を必要な分だけ加えて調え、器へ盛る。"],"parallelItems":[],"completionCriteria":["いんげんに香味油が絡み、底に水が残らなければ完成。"],"cautionItems":[],"tipItems":[],"durationMinutes":5,"attentionLevel":"active","sectionTitle":null}]}</script>
   <script src="/recipes/search.js" defer></script>
   <script src="/recipes/interactions.js" defer></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <script src="/recipes/reviews.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="/recipes/reviews.js?v=2" defer></script>
   <script type="application/json" id="recipe-save-config">{"toggleUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/toggle-recipe-save","countsUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-saves","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"}</script>
   <script src="/recipe-save.js" defer></script>
 </body>

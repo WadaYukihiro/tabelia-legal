@@ -327,42 +327,42 @@
         </div>
 
         <div class="review-form-wrap" id="review-form-wrap">
-          <h3>この料理を作った感想を教えてください</h3>
-          <form id="review-form" class="review-form" novalidate>
-            <div class="review-form-field">
-              <label id="review-rating-label">評価</label>
-              <div class="review-rating-input" role="radiogroup" aria-labelledby="review-rating-label">
-                <input type="radio" id="review-rating-5" name="rating" value="5" required><label for="review-rating-5" aria-label="5">5</label>
-                <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4">4</label>
-                <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3">3</label>
-                <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2">2</label>
-                <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1">1</label>
-              </div>
+          <h3 id="review-rating-label">この料理を作った感想を教えてください</h3>
+          <div class="review-quick-row">
+            <div class="review-quick" id="review-quick" role="radiogroup" aria-labelledby="review-rating-label">
+              <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1 / 5"></label>
+              <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2 / 5"></label>
+              <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3 / 5"></label>
+              <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4 / 5"></label>
+              <input type="radio" id="review-rating-5" name="rating" value="5"><label for="review-rating-5" aria-label="5 / 5"></label>
             </div>
+            <span class="review-quick-value" id="review-quick-value" aria-hidden="true"></span>
+          </div>
+          <p class="review-form-error" id="review-quick-error" role="alert" hidden></p>
+          <div class="turnstile-slot" id="review-turnstile"></div>
+          <form id="review-comment-form" class="review-form review-comment-form" novalidate hidden>
             <div class="review-form-field">
-              <label for="review-comment">コメント（任意）</label>
-              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなどをお聞かせください"></textarea>
+              <label for="review-comment">コメント</label>
+              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなど"></textarea>
             </div>
-            <div class="review-form-field">
+            <div class="review-form-field" id="review-name-field" hidden>
               <label for="review-name">お名前（表示用・任意）</label>
-              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="例：匿名">
+              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="匿名">
             </div>
             <div class="review-honeypot" aria-hidden="true">
               <label for="review-website">Website</label>
               <input type="text" id="review-website" name="website" tabindex="-1" autocomplete="off">
             </div>
-            <!-- Turnstile のウィジェットは 300px 固定幅。320px 幅の端末ではフォーム内に収まらず
-                 ページ全体が横スクロールするため、ラッパーで幅を封じ込める（style.css の .turnstile-slot）。 -->
-            <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="0x4AAAAAAEAapSGiHW2O3lq_"></div></div>
-            <button type="submit" class="review-submit-button">評価を投稿する</button>
+            <button type="submit" class="review-submit-button">コメントを送る</button>
             <p class="review-form-error" id="review-form-error" role="alert" hidden></p>
           </form>
-          <div class="review-form-thanks" id="review-form-thanks" aria-live="polite" hidden>
-            <p>評価ありがとうございます。確認後に公開されます。</p>
+          <div class="review-form-thanks" id="review-comment-thanks" aria-live="polite" hidden>
+            <p>コメントを受け付けました。確認後に公開されます。</p>
+            <button type="button" class="review-comment-edit" id="review-comment-edit">書き直す</button>
           </div>
         </div>
 
-        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"19d9a5c2-efdd-4740-b24f-1ce1c4f98bce","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
+        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"19d9a5c2-efdd-4740-b24f-1ce1c4f98bce","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4","turnstileSiteKey":"0x4AAAAAAEAapSGiHW2O3lq_"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
       </section>
       </article>
     </main>
@@ -412,8 +412,8 @@
   <script type="application/json" id="recipe-interaction-data">{"recipe":{"id":"19d9a5c2-efdd-4740-b24f-1ce1c4f98bce","nameJa":"グリルマグロのサルモリーリョ仕立て","baseServings":2,"minServings":1,"maxServings":20,"timing":{"prepMinutes":8,"cookMinutes":4,"inactiveMinutes":null,"difficultyText":"★★★☆☆","labels":{"total":"合計","difficulty":"難易度","servings":"分量","prep":"準備","cook":"調理","inactive":"待ち時間"}}},"ingredients":[{"id":"ab9659ea-0a2b-47d8-b979-6aa3354fa14d","nameOriginal":"Tranci di tonno","nameJa":"生マグロ柵","nameEn":"Fresh tuna steaks","quantity":360,"unit":"g","role":"essential","scalingBehavior":null,"notes":"厚さ3cm。室温に10分置く","buy":{"amazon":"https://www.amazon.co.jp/s?k=%E7%94%9F%E3%83%9E%E3%82%B0%E3%83%AD%E6%9F%B5&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%2594%259F%25E3%2583%259E%25E3%2582%25B0%25E3%2583%25AD%25E6%259F%25B5%2F"},"substitutionOptions":[]},{"id":"70829f86-2050-4584-aca3-05831935a916","nameOriginal":"Limone","nameJa":"レモン","nameEn":"Lemon","quantity":1,"unit":"個","role":"essential","scalingBehavior":null,"notes":"果汁を絞る","buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%83%AC%E3%83%A2%E3%83%B3&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%25AC%25E3%2583%25A2%25E3%2583%25B3%2F"},"substitutionOptions":[]},{"id":"50fa0c6d-8ce2-4fa2-8819-2142697bc1de","nameOriginal":"Origano secco","nameJa":"乾燥オレガノ","nameEn":"Dried oregano","quantity":1,"unit":"小さじ","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E4%B9%BE%E7%87%A5%E3%82%AA%E3%83%AC%E3%82%AC%E3%83%8E&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E4%25B9%25BE%25E7%2587%25A5%25E3%2582%25AA%25E3%2583%25AC%25E3%2582%25AC%25E3%2583%258E%2F"},"substitutionOptions":[]},{"id":"18ffe9a5-9bc1-48ac-978a-6da938b9a7c2","nameOriginal":"Olio extravergine di oliva","nameJa":"エキストラバージンオリーブオイル","nameEn":"Extra virgin olive oil","quantity":55,"unit":"ml","role":"essential","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%82%A8%E3%82%AD%E3%82%B9%E3%83%88%E3%83%A9%E3%83%90%E3%83%BC%E3%82%B8%E3%83%B3%E3%82%AA%E3%83%AA%E3%83%BC%E3%83%96%E3%82%AA%E3%82%A4%E3%83%AB&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25A8%25E3%2582%25AD%25E3%2582%25B9%25E3%2583%2588%25E3%2583%25A9%25E3%2583%2590%25E3%2583%25BC%25E3%2582%25B8%25E3%2583%25B3%25E3%2582%25AA%25E3%2583%25AA%25E3%2583%25BC%25E3%2583%2596%25E3%2582%25AA%25E3%2582%25A4%25E3%2583%25AB%2F"},"substitutionOptions":[]},{"id":"ca063bb7-1ee5-4222-8286-c873d087dc07","nameOriginal":"Sale","nameJa":"塩","nameEn":"Salt","quantity":5,"unit":"g","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E5%A1%A9&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A1%25A9%2F"},"substitutionOptions":[]},{"id":"02b3e451-0dc3-4b04-be8a-fc3d53f129d3","nameOriginal":"Pepe nero","nameJa":"黒こしょう","nameEn":"Black pepper","quantity":1,"unit":"少々","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E9%BB%92%E3%81%93%E3%81%97%E3%82%87%E3%81%86&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E9%25BB%2592%25E3%2581%2593%25E3%2581%2597%25E3%2582%2587%25E3%2581%2586%2F"},"substitutionOptions":[]}],"glossary":[{"id":"term-52","term":"乳化","gloss":"油と水分をなじませてとろみを出すこと","description":"本来は混ざらない油と水分を、かき混ぜることで細かい粒にして一体化させることです。パスタソースでは、茹で汁の澱粉が油を包み、白くとろりとした状態になります。ソースが麺に絡んで皿に油が残らなければ乳化できています。","surfaces":["乳化"]}],"steps":[{"stepNumber":1,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/19d9a5c2-efdd-4740-b24f-1ce1c4f98bce_step1_1791555048173.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/19d9a5c2-efdd-4740-b24f-1ce1c4f98bce_step1_1791555048173.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/19d9a5c2-efdd-4740-b24f-1ce1c4f98bce_step1_1791555048173.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"マグロを準備する\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"生マグロ柵360gを厚さ3cmに整え、室温に10分置く。","title":"マグロを準備する","actionItems":["生マグロ柵360gを厚さ3cmに整え、室温に10分置く。"],"parallelItems":[],"completionCriteria":[],"cautionItems":[],"tipItems":[],"durationMinutes":10,"attentionLevel":"waiting","sectionTitle":null},{"stepNumber":2,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/19d9a5c2-efdd-4740-b24f-1ce1c4f98bce_step2_1791555048667.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/19d9a5c2-efdd-4740-b24f-1ce1c4f98bce_step2_1791555048667.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/19d9a5c2-efdd-4740-b24f-1ce1c4f98bce_step2_1791555048667.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"サルモリーリョを作る\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"（マグロが室温に戻る間に）レモン1個の果汁を絞る。小ボウルにレモン果汁、乾燥オレガノ小さじ1、エキストラバージンオリーブオイル40ml、塩2g、黒こしょうを合わせてよく混ぜ、サルモリーリョが軽く乳化したら次へ。","title":"サルモリーリョを作る","actionItems":["小ボウルにレモン果汁、乾燥オレガノ小さじ1、エキストラバージンオリーブオイル40ml、塩2g、黒こしょうを合わせてよく混ぜ、サルモリーリョが軽く乳化したら次へ。"],"parallelItems":["（マグロが室温に戻る間に）レモン1個の果汁を絞る。"],"completionCriteria":[],"cautionItems":[],"tipItems":[],"durationMinutes":5,"attentionLevel":"active","sectionTitle":null},{"stepNumber":3,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/19d9a5c2-efdd-4740-b24f-1ce1c4f98bce_step3_1791555049081.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/19d9a5c2-efdd-4740-b24f-1ce1c4f98bce_step3_1791555049081.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/19d9a5c2-efdd-4740-b24f-1ce1c4f98bce_step3_1791555049081.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"表面だけ焼く\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"ボウルで生マグロ柵にエキストラバージンオリーブオイル15mlと塩3gをなじませる。強く熱した鉄板で各面45〜60秒ずつ焼く。表面に焼き色がつき、中心が赤く柔らかい弾力を保っていたら取り出す。","title":"表面だけ焼く","actionItems":["ボウルで生マグロ柵にエキストラバージンオリーブオイル15mlと塩3gをなじませる。","強く熱した鉄板で各面45〜60秒ずつ焼く。","表面に焼き色がつき、中心が赤く柔らかい弾力を保っていたら取り出す。"],"parallelItems":[],"completionCriteria":["各面に香ばしい焼き色がつき、指で押すと中心が生の柔らかい弾力を保っていれば次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":4,"attentionLevel":"active","sectionTitle":null},{"stepNumber":4,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/19d9a5c2-efdd-4740-b24f-1ce1c4f98bce_step4_1791555049509.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/19d9a5c2-efdd-4740-b24f-1ce1c4f98bce_step4_1791555049509.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/19d9a5c2-efdd-4740-b24f-1ce1c4f98bce_step4_1791555049509.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"仕上げる\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"焼いた生マグロ柵を厚めに切り、サルモリーリョをかける。切り口の中心がしっとり赤く残っていれば完成。","title":"仕上げる","actionItems":["焼いた生マグロ柵を厚めに切り、サルモリーリョをかける。","切り口の中心がしっとり赤く残っていれば完成。"],"parallelItems":[],"completionCriteria":[],"cautionItems":[],"tipItems":[],"durationMinutes":3,"attentionLevel":"active","sectionTitle":null}]}</script>
   <script src="/recipes/search.js" defer></script>
   <script src="/recipes/interactions.js" defer></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <script src="/recipes/reviews.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="/recipes/reviews.js?v=2" defer></script>
   <script type="application/json" id="recipe-save-config">{"toggleUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/toggle-recipe-save","countsUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-saves","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"}</script>
   <script src="/recipe-save.js" defer></script>
 </body>

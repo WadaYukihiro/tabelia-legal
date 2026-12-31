@@ -336,42 +336,42 @@
         </div>
 
         <div class="review-form-wrap" id="review-form-wrap">
-          <h3>この料理を作った感想を教えてください</h3>
-          <form id="review-form" class="review-form" novalidate>
-            <div class="review-form-field">
-              <label id="review-rating-label">評価</label>
-              <div class="review-rating-input" role="radiogroup" aria-labelledby="review-rating-label">
-                <input type="radio" id="review-rating-5" name="rating" value="5" required><label for="review-rating-5" aria-label="5">5</label>
-                <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4">4</label>
-                <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3">3</label>
-                <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2">2</label>
-                <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1">1</label>
-              </div>
+          <h3 id="review-rating-label">この料理を作った感想を教えてください</h3>
+          <div class="review-quick-row">
+            <div class="review-quick" id="review-quick" role="radiogroup" aria-labelledby="review-rating-label">
+              <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1 / 5"></label>
+              <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2 / 5"></label>
+              <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3 / 5"></label>
+              <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4 / 5"></label>
+              <input type="radio" id="review-rating-5" name="rating" value="5"><label for="review-rating-5" aria-label="5 / 5"></label>
             </div>
+            <span class="review-quick-value" id="review-quick-value" aria-hidden="true"></span>
+          </div>
+          <p class="review-form-error" id="review-quick-error" role="alert" hidden></p>
+          <div class="turnstile-slot" id="review-turnstile"></div>
+          <form id="review-comment-form" class="review-form review-comment-form" novalidate hidden>
             <div class="review-form-field">
-              <label for="review-comment">コメント（任意）</label>
-              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなどをお聞かせください"></textarea>
+              <label for="review-comment">コメント</label>
+              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなど"></textarea>
             </div>
-            <div class="review-form-field">
+            <div class="review-form-field" id="review-name-field" hidden>
               <label for="review-name">お名前（表示用・任意）</label>
-              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="例：匿名">
+              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="匿名">
             </div>
             <div class="review-honeypot" aria-hidden="true">
               <label for="review-website">Website</label>
               <input type="text" id="review-website" name="website" tabindex="-1" autocomplete="off">
             </div>
-            <!-- Turnstile のウィジェットは 300px 固定幅。320px 幅の端末ではフォーム内に収まらず
-                 ページ全体が横スクロールするため、ラッパーで幅を封じ込める（style.css の .turnstile-slot）。 -->
-            <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="0x4AAAAAAEAapSGiHW2O3lq_"></div></div>
-            <button type="submit" class="review-submit-button">評価を投稿する</button>
+            <button type="submit" class="review-submit-button">コメントを送る</button>
             <p class="review-form-error" id="review-form-error" role="alert" hidden></p>
           </form>
-          <div class="review-form-thanks" id="review-form-thanks" aria-live="polite" hidden>
-            <p>評価ありがとうございます。確認後に公開されます。</p>
+          <div class="review-form-thanks" id="review-comment-thanks" aria-live="polite" hidden>
+            <p>コメントを受け付けました。確認後に公開されます。</p>
+            <button type="button" class="review-comment-edit" id="review-comment-edit">書き直す</button>
           </div>
         </div>
 
-        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"0b8acb53-9843-53f1-bcda-888459cf1d38","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
+        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"0b8acb53-9843-53f1-bcda-888459cf1d38","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4","turnstileSiteKey":"0x4AAAAAAEAapSGiHW2O3lq_"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
       </section>
       </article>
     </main>
@@ -421,8 +421,8 @@
   <script type="application/json" id="recipe-interaction-data">{"recipe":{"id":"0b8acb53-9843-53f1-bcda-888459cf1d38","nameJa":"パタタス・レボルコナス","baseServings":4,"minServings":1,"maxServings":20,"timing":{"prepMinutes":10,"cookMinutes":35,"inactiveMinutes":null,"difficultyText":"★★☆☆☆","labels":{"total":"合計","difficulty":"難易度","servings":"分量","prep":"準備","cook":"調理","inactive":"待ち時間"}}},"ingredients":[{"id":"4027cd9d-2dfc-421d-ae97-4b2c7513f9d6","nameOriginal":"Danshaku potatoes","nameJa":"じゃがいも（男爵）","nameEn":"Danshaku potatoes","quantity":800,"unit":"g","role":"essential","scalingBehavior":null,"notes":null,"buy":null,"substitutionOptions":[]},{"id":"68748737-b4f3-46e4-8465-62eed6fbb2fb","nameOriginal":"Sweet paprika powder","nameJa":"甘口パプリカパウダー","nameEn":"Sweet paprika powder","quantity":7,"unit":"g","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E7%94%98%E5%8F%A3%E3%83%91%E3%83%97%E3%83%AA%E3%82%AB%E3%83%91%E3%82%A6%E3%83%80%E3%83%BC&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%2594%2598%25E5%258F%25A3%25E3%2583%2591%25E3%2583%2597%25E3%2583%25AA%25E3%2582%25AB%25E3%2583%2591%25E3%2582%25A6%25E3%2583%2580%25E3%2583%25BC%2F"},"substitutionOptions":[]},{"id":"3cf3b39e-2585-4c46-ba68-a62cdb378896","nameOriginal":"Extra virgin olive oil","nameJa":"エキストラバージンオリーブオイル","nameEn":"Extra virgin olive oil","quantity":50,"unit":"ml","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%82%A8%E3%82%AD%E3%82%B9%E3%83%88%E3%83%A9%E3%83%90%E3%83%BC%E3%82%B8%E3%83%B3%E3%82%AA%E3%83%AA%E3%83%BC%E3%83%96%E3%82%AA%E3%82%A4%E3%83%AB&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25A8%25E3%2582%25AD%25E3%2582%25B9%25E3%2583%2588%25E3%2583%25A9%25E3%2583%2590%25E3%2583%25BC%25E3%2582%25B8%25E3%2583%25B3%25E3%2582%25AA%25E3%2583%25AA%25E3%2583%25BC%25E3%2583%2596%25E3%2582%25AA%25E3%2582%25A4%25E3%2583%25AB%2F"},"substitutionOptions":[]},{"id":"df51df0e-90bc-4dff-9873-10c5fef4eb50","nameOriginal":"Bay leaf","nameJa":"ローリエ（乾燥）","nameEn":"Bay leaf","quantity":2,"unit":"枚","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%83%AD%E3%83%BC%E3%83%AA%E3%82%A8%20%E4%B9%BE%E7%87%A5&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%25AD%25E3%2583%25BC%25E3%2583%25AA%25E3%2582%25A8%2520%25E4%25B9%25BE%25E7%2587%25A5%2F"},"substitutionOptions":[]},{"id":"ff64af25-a8a4-4fb0-95cd-c14364cf4892","nameOriginal":"Plain ready-to-eat fried pork skin","nameJa":"豚皮の揚げ物","nameEn":"Plain ready-to-eat fried pork skin","quantity":80,"unit":"g","role":"essential","scalingBehavior":null,"notes":"そのまま食べられる豚皮の揚げ物。確認した日本の入手例は、豚皮と豚背脂だけを使う無塩のアンダカシー。","buy":{"amazon":"https://www.amazon.co.jp/s?k=%E8%B1%9A%E7%9A%AE%E3%81%AE%E6%8F%9A%E3%81%92%E7%89%A9&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E8%25B1%259A%25E7%259A%25AE%25E3%2581%25AE%25E6%258F%259A%25E3%2581%2592%25E7%2589%25A9%2F"},"substitutionOptions":[]},{"id":"f803d87a-4219-4ea9-af4d-07567ef997c3","nameOriginal":"Fine table salt","nameJa":"塩","nameEn":"Fine table salt","quantity":5,"unit":"g","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E5%A1%A9&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A1%25A9%2F"},"substitutionOptions":[]}],"glossary":[],"steps":[{"stepNumber":1,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/0b8acb53-9843-53f1-bcda-888459cf1d38_step1_1793357704398.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/0b8acb53-9843-53f1-bcda-888459cf1d38_step1_1793357704398.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/0b8acb53-9843-53f1-bcda-888459cf1d38_step1_1793357704398.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"じゃがいもを柔らかくゆでる\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"じゃがいもの皮をむいて洗い、3cm角に切る。鍋でかぶる湯を沸かし、塩の半量とローリエ、いもを加えて約30分ゆでる。ゆで汁100mlを取ってからざるへ上げ、ローリエを除く。いもの中心に串が抵抗なく通れば次へ。","title":"じゃがいもを柔らかくゆでる","actionItems":["じゃがいもの皮をむいて洗い、3cm角に切る。","鍋でかぶる湯を沸かし、塩の半量とローリエ、いもを加えて約30分ゆでる。","ゆで汁100mlを取ってからざるへ上げ、ローリエを除く。"],"parallelItems":[],"completionCriteria":["いもの中心に串が抵抗なく通れば次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":30,"attentionLevel":"active","sectionTitle":null},{"stepNumber":2,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/0b8acb53-9843-53f1-bcda-888459cf1d38_step2_1793357707033.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/0b8acb53-9843-53f1-bcda-888459cf1d38_step2_1793357707033.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/0b8acb53-9843-53f1-bcda-888459cf1d38_step2_1793357707033.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"パプリカの油をいもに混ぜる\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"小さなフライパンで油を弱火にかけ、油がさらりと流れる程度に温まったら火から外し、パプリカパウダーを混ぜる。1分ほど置いていもにかけ、ゆで汁を少量ずつ加えながらフォークで粗く潰す。残りの塩で味を調える。赤く色付いたいもに、小さな塊が少し残れば次へ。","title":"パプリカの油をいもに混ぜる","actionItems":["小さなフライパンで油を弱火にかけ、油がさらりと流れる程度に温まったら火から外し、パプリカパウダーを混ぜる。","1分ほど置いていもにかけ、ゆで汁を少量ずつ加えながらフォークで粗く潰す。","残りの塩で味を調える。"],"parallelItems":[],"completionCriteria":["赤く色付いたいもに、小さな塊が少し残れば次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":5,"attentionLevel":"active","sectionTitle":null},{"stepNumber":3,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/0b8acb53-9843-53f1-bcda-888459cf1d38_step3_1793357709194.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/0b8acb53-9843-53f1-bcda-888459cf1d38_step3_1793357709194.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/0b8acb53-9843-53f1-bcda-888459cf1d38_step3_1793357709194.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"豚皮の揚げ物を添える\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"いもを器へ盛り、豚皮の揚げ物をのせ、すぐに出す。いもに豚皮の揚げ物がのっていれば完成。","title":"豚皮の揚げ物を添える","actionItems":["いもを器へ盛り、豚皮の揚げ物をのせ、すぐに出す。"],"parallelItems":[],"completionCriteria":["いもに豚皮の揚げ物がのっていれば完成。"],"cautionItems":[],"tipItems":[],"durationMinutes":2,"attentionLevel":"active","sectionTitle":null}]}</script>
   <script src="/recipes/search.js" defer></script>
   <script src="/recipes/interactions.js" defer></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <script src="/recipes/reviews.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="/recipes/reviews.js?v=2" defer></script>
   <script type="application/json" id="recipe-save-config">{"toggleUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/toggle-recipe-save","countsUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-saves","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"}</script>
   <script src="/recipe-save.js" defer></script>
 </body>

@@ -366,42 +366,42 @@
         </div>
 
         <div class="review-form-wrap" id="review-form-wrap">
-          <h3>この料理を作った感想を教えてください</h3>
-          <form id="review-form" class="review-form" novalidate>
-            <div class="review-form-field">
-              <label id="review-rating-label">評価</label>
-              <div class="review-rating-input" role="radiogroup" aria-labelledby="review-rating-label">
-                <input type="radio" id="review-rating-5" name="rating" value="5" required><label for="review-rating-5" aria-label="5">5</label>
-                <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4">4</label>
-                <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3">3</label>
-                <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2">2</label>
-                <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1">1</label>
-              </div>
+          <h3 id="review-rating-label">この料理を作った感想を教えてください</h3>
+          <div class="review-quick-row">
+            <div class="review-quick" id="review-quick" role="radiogroup" aria-labelledby="review-rating-label">
+              <input type="radio" id="review-rating-1" name="rating" value="1"><label for="review-rating-1" aria-label="1 / 5"></label>
+              <input type="radio" id="review-rating-2" name="rating" value="2"><label for="review-rating-2" aria-label="2 / 5"></label>
+              <input type="radio" id="review-rating-3" name="rating" value="3"><label for="review-rating-3" aria-label="3 / 5"></label>
+              <input type="radio" id="review-rating-4" name="rating" value="4"><label for="review-rating-4" aria-label="4 / 5"></label>
+              <input type="radio" id="review-rating-5" name="rating" value="5"><label for="review-rating-5" aria-label="5 / 5"></label>
             </div>
+            <span class="review-quick-value" id="review-quick-value" aria-hidden="true"></span>
+          </div>
+          <p class="review-form-error" id="review-quick-error" role="alert" hidden></p>
+          <div class="turnstile-slot" id="review-turnstile"></div>
+          <form id="review-comment-form" class="review-form review-comment-form" novalidate hidden>
             <div class="review-form-field">
-              <label for="review-comment">コメント（任意）</label>
-              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなどをお聞かせください"></textarea>
+              <label for="review-comment">コメント</label>
+              <textarea id="review-comment" name="comment" maxlength="1000" placeholder="作ってみた感想やアレンジなど"></textarea>
             </div>
-            <div class="review-form-field">
+            <div class="review-form-field" id="review-name-field" hidden>
               <label for="review-name">お名前（表示用・任意）</label>
-              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="例：匿名">
+              <input type="text" id="review-name" name="displayName" maxlength="40" placeholder="匿名">
             </div>
             <div class="review-honeypot" aria-hidden="true">
               <label for="review-website">Website</label>
               <input type="text" id="review-website" name="website" tabindex="-1" autocomplete="off">
             </div>
-            <!-- Turnstile のウィジェットは 300px 固定幅。320px 幅の端末ではフォーム内に収まらず
-                 ページ全体が横スクロールするため、ラッパーで幅を封じ込める（style.css の .turnstile-slot）。 -->
-            <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="0x4AAAAAAEAapSGiHW2O3lq_"></div></div>
-            <button type="submit" class="review-submit-button">評価を投稿する</button>
+            <button type="submit" class="review-submit-button">コメントを送る</button>
             <p class="review-form-error" id="review-form-error" role="alert" hidden></p>
           </form>
-          <div class="review-form-thanks" id="review-form-thanks" aria-live="polite" hidden>
-            <p>評価ありがとうございます。確認後に公開されます。</p>
+          <div class="review-form-thanks" id="review-comment-thanks" aria-live="polite" hidden>
+            <p>コメントを受け付けました。確認後に公開されます。</p>
+            <button type="button" class="review-comment-edit" id="review-comment-edit">書き直す</button>
           </div>
         </div>
 
-        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"5fa9d067-f9ac-4b2e-95c8-77522dc7753d","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
+        <script type="application/json" id="recipe-review-data">{"recipe":{"id":"5fa9d067-f9ac-4b2e-95c8-77522dc7753d","submitReviewUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/submit-recipe-review","getRatingUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-rating","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4","turnstileSiteKey":"0x4AAAAAAEAapSGiHW2O3lq_"},"aggregate":{"averageRating":0,"reviewCount":0,"ratingDistribution":{"1":0,"2":0,"3":0,"4":0,"5":0}},"reviews":[]}</script>
       </section>
       </article>
     </main>
@@ -451,8 +451,8 @@
   <script type="application/json" id="recipe-interaction-data">{"recipe":{"id":"5fa9d067-f9ac-4b2e-95c8-77522dc7753d","nameJa":"ナヴェ・グラッセ（かぶのグラッセ）","baseServings":2,"minServings":1,"maxServings":20,"timing":{"prepMinutes":10,"cookMinutes":25,"inactiveMinutes":null,"difficultyText":"★★☆☆☆","labels":{"total":"合計","difficulty":"難易度","servings":"分量","prep":"準備","cook":"調理","inactive":"待ち時間"}}},"ingredients":[{"id":"df45bccc-00bb-4301-bcdf-c684cd32ebb3","nameOriginal":"Navets","nameJa":"かぶ（皮をむいた正味）","nameEn":"Turnips","quantity":300,"unit":"g","role":"essential","scalingBehavior":null,"notes":null,"buy":null,"substitutionOptions":[{"id":"815787b0-8788-4afe-a75d-a9e885c12f12","standardIngredientId":"df45bccc-00bb-4301-bcdf-c684cd32ebb3","nameJa":"大根","nameEn":"Daikon","buy":null,"authenticityImpact":-20,"flavorImpact":"かぶの甘みと緻密さが変わり、みずみずしい口当たりになります。","textureImpact":null,"procedureChanges":["正味300gをかぶと同程度の一口大に切り、串が通るまで煮る。"],"affectedStepNumbers":[1,2],"notes":null,"variantType":"substitute","ingredientPatches":[],"stepPatches":[{"action":"append_note","tipItems":["正味300gをかぶと同程度の一口大に切り、串が通るまで煮る。"],"stepNumber":1,"changeReason":"大根に合わせた手順補足"}]}]},{"id":"cbcd7e5b-dd02-450d-8763-c21a336fa215","nameOriginal":"Beurre doux","nameJa":"無塩バター","nameEn":"Unsalted butter","quantity":20,"unit":"g","role":"technique","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E7%84%A1%E5%A1%A9%E3%83%90%E3%82%BF%E3%83%BC&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%2584%25A1%25E5%25A1%25A9%25E3%2583%2590%25E3%2582%25BF%25E3%2583%25BC%2F"},"substitutionOptions":[]},{"id":"ffecfec2-fd50-4e79-a698-b17514a54412","nameOriginal":"Sucre","nameJa":"グラニュー糖","nameEn":"Caster sugar","quantity":6,"unit":"g","role":"technique","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E3%82%B0%E3%83%A9%E3%83%8B%E3%83%A5%E3%83%BC%E7%B3%96&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25B0%25E3%2583%25A9%25E3%2583%258B%25E3%2583%25A5%25E3%2583%25BC%25E7%25B3%2596%2F"},"substitutionOptions":[]},{"id":"ddb3f8ee-d99f-4e0f-88ff-2fc27d57e608","nameOriginal":"Eau","nameJa":"水","nameEn":"Water","quantity":200,"unit":"ml","role":"essential","scalingBehavior":null,"notes":"18cmの厚手鍋を使用","buy":{"amazon":"https://www.amazon.co.jp/s?k=%E6%B0%B4&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E6%25B0%25B4%2F"},"substitutionOptions":[]},{"id":"1269a286-edce-4037-a97f-90741d95c69b","nameOriginal":"Sel","nameJa":"塩","nameEn":"Salt","quantity":2,"unit":"g","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E5%A1%A9&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A1%25A9%2F"},"substitutionOptions":[]},{"id":"76a32739-1c22-4fac-a829-a782b8d89326","nameOriginal":"Poivre blanc","nameJa":"白こしょう","nameEn":"White pepper","quantity":0.1,"unit":"g","role":"flavor","scalingBehavior":null,"notes":null,"buy":{"amazon":"https://www.amazon.co.jp/s?k=%E7%99%BD%E3%81%93%E3%81%97%E3%82%87%E3%81%86&tag=tabelia1123-22","rakuten":"https://hb.afl.rakuten.co.jp/hgc/54ba49bc.2624912a.54ba49bd.915ec7d4/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%2599%25BD%25E3%2581%2593%25E3%2581%2597%25E3%2582%2587%25E3%2581%2586%2F"},"substitutionOptions":[]}],"glossary":[],"steps":[{"stepNumber":1,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/5fa9d067-f9ac-4b2e-95c8-77522dc7753d_step1_1791558124077.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/5fa9d067-f9ac-4b2e-95c8-77522dc7753d_step1_1791558124077.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/5fa9d067-f9ac-4b2e-95c8-77522dc7753d_step1_1791558124077.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"かぶの大きさをそろえる\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"かぶの葉元と根先を落とし、筋のある皮を厚めにむいて正味300gを量る。大きいかぶは厚さ約3cmのくし形に切り、小さいものは縦半分に切る。かぶの厚さがほぼそろい、外側の硬い筋が残っていなければ次へ。","title":"かぶの大きさをそろえる","actionItems":["かぶの葉元と根先を落とし、筋のある皮を厚めにむいて正味300gを量る。","大きいかぶは厚さ約3cmのくし形に切り、小さいものは縦半分に切る。"],"parallelItems":[],"completionCriteria":["かぶの厚さがほぼそろい、外側の硬い筋が残っていなければ次へ。"],"cautionItems":[],"tipItems":[],"durationMinutes":10,"attentionLevel":"active","sectionTitle":null},{"stepNumber":2,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/5fa9d067-f9ac-4b2e-95c8-77522dc7753d_step2_1791558124659.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/5fa9d067-f9ac-4b2e-95c8-77522dc7753d_step2_1791558124659.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/5fa9d067-f9ac-4b2e-95c8-77522dc7753d_step2_1791558124659.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"かぶを紙蓋で静かに煮る\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"18cmの厚手鍋にかぶを重ならないように並べ、水200ml、無塩バター20g、グラニュー糖6g、塩2gを加える。中央に小さな穴を開けたオーブンペーパーを食材に沿わせてかぶせ、中火にかける。沸いたら弱火にし、15〜20分静かに煮る。10分経ったところで上下を返す。竹串がかぶの中心まで抵抗少なく入り、鍋底に少量の煮汁が残っていれば次へ。","title":"かぶを紙蓋で静かに煮る","actionItems":["18cmの厚手鍋にかぶを重ならないように並べ、水200ml、無塩バター20g、グラニュー糖6g、塩2gを加える。","中央に小さな穴を開けたオーブンペーパーを食材に沿わせてかぶせ、中火にかける。","沸いたら弱火にし、15〜20分静かに煮る。10分経ったところで上下を返す。"],"parallelItems":[],"completionCriteria":["竹串がかぶの中心まで抵抗少なく入り、鍋底に少量の煮汁が残っていれば次へ。"],"cautionItems":["強く沸騰させるとかぶが欠けやすい。"],"tipItems":[],"durationMinutes":20,"attentionLevel":"passive","sectionTitle":null},{"stepNumber":3,"imageHtml":"\u003cfigure class=\"step-image\">\u003cimg src=\"https://tabelia.app/img/recipe-images/5fa9d067-f9ac-4b2e-95c8-77522dc7753d_step3_1791558125188.png?width=720&amp;resize=contain&amp;quality=72\" srcset=\"https://tabelia.app/img/recipe-images/5fa9d067-f9ac-4b2e-95c8-77522dc7753d_step3_1791558125188.png?width=720&amp;resize=contain&amp;quality=72 1x, https://tabelia.app/img/recipe-images/5fa9d067-f9ac-4b2e-95c8-77522dc7753d_step3_1791558125188.png?width=1440&amp;resize=contain&amp;quality=72 2x\" alt=\"煮汁のつやをかぶにまとわせる\" width=\"1536\" height=\"1024\" loading=\"lazy\" decoding=\"async\">\u003c/figure>","instruction":"紙蓋を取り、弱めの中火で鍋をゆすりながら煮汁を煮詰める。鍋底の水分が少なくなったら弱火にし、かぶを静かに返してバターのつやを全体にまとわせる。白こしょう0.1gを振り、温めた小さな器にかぶと残った煮汁を移す。かぶが淡い色のまま光沢を帯び、器に水のような汁がたまらなければ完成。","title":"煮汁のつやをかぶにまとわせる","actionItems":["紙蓋を取り、弱めの中火で鍋をゆすりながら煮汁を煮詰める。","鍋底の水分が少なくなったら弱火にし、かぶを静かに返してバターのつやを全体にまとわせる。","白こしょう0.1gを振り、温めた小さな器にかぶと残った煮汁を移す。"],"parallelItems":[],"completionCriteria":["かぶが淡い色のまま光沢を帯び、器に水のような汁がたまらなければ完成。"],"cautionItems":[],"tipItems":[],"durationMinutes":5,"attentionLevel":"active","sectionTitle":null}]}</script>
   <script src="/recipes/search.js" defer></script>
   <script src="/recipes/interactions.js" defer></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <script src="/recipes/reviews.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="/recipes/reviews.js?v=2" defer></script>
   <script type="application/json" id="recipe-save-config">{"toggleUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/toggle-recipe-save","countsUrl":"https://zyvkuzjemabnvbxwzxll.supabase.co/functions/v1/get-recipe-saves","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dmt1emplbWFibnZieHd6eGxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NjkyOTgsImV4cCI6MjA5NTU0NTI5OH0.Iy5MCku0rd04By8wZa-cW1C8DZNBedDfWj_hq34nfd4"}</script>
   <script src="/recipe-save.js" defer></script>
 </body>

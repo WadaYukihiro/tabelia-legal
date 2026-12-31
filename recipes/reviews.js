@@ -119,28 +119,59 @@
   }
   refreshReviews();
 
-  // ── 投稿フォーム ────────────────────────────────────────────────
-  var form = document.getElementById('review-form');
-  if (!form) return;
-  var errorEl = document.getElementById('review-form-error');
-  var thanksEl = document.getElementById('review-form-thanks');
-  var submitButton = form.querySelector('.review-submit-button');
+  // ── 評価の投稿（2026-12-30「押せば送信・コメントはあとから」）────────────
+  // 1. 四角を押した瞬間に評価を送る（投稿ボタンなし）。最初の送信だけ Turnstile を通し、
+  //    サーバーが返す編集用の鍵（editToken）をこのブラウザに保存する
+  // 2. 押し直したら、同じ投稿の評価を鍵で付け直す（新しい投稿は作らない）
+  // 3. 評価を送ったらコメント欄を出す。名前欄はコメントを書き始めてから出す
+  // HTML は scripts/lib/web-review-form.ts、サーバーは supabase/functions/submit-recipe-review。
+  var quick = document.getElementById('review-quick');
+  if (!quick) return;
+  var valueEl = document.getElementById('review-quick-value');
+  var quickErrorEl = document.getElementById('review-quick-error');
+  var turnstileSlot = document.getElementById('review-turnstile');
+  var commentForm = document.getElementById('review-comment-form');
+  var commentEl = document.getElementById('review-comment');
+  var nameField = document.getElementById('review-name-field');
+  var nameEl = document.getElementById('review-name');
+  var commentErrorEl = document.getElementById('review-form-error');
+  var thanksEl = document.getElementById('review-comment-thanks');
+  var editButton = document.getElementById('review-comment-edit');
+  var commentButton = commentForm ? commentForm.querySelector('.review-submit-button') : null;
 
-  function showError(message) {
-    if (!errorEl) return;
-    errorEl.textContent = message;
-    errorEl.hidden = false;
+  var STORAGE_KEY = 'tabelia-review:' + data.recipe.id;
+  var COMMENT_MIN_LENGTH = 10;
+  var SEND_DELAY_MS = 350; // 矢印キーで続けて動かしたときに、途中の値を送らない
+
+  function loadState() {
+    try {
+      var stored = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || 'null');
+      if (stored && typeof stored.reviewId === 'string' && typeof stored.editToken === 'string') return stored;
+    } catch (_) { /* 保存できない環境では、このページを開いている間だけ覚える */ }
+    return null;
+  }
+  function saveState() {
+    try {
+      if (state) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      else window.localStorage.removeItem(STORAGE_KEY);
+    } catch (_) { /* 同上 */ }
   }
 
-  function showThanks(status) {
-    form.hidden = true;
-    if (thanksEl) {
-      thanksEl.querySelector('p').textContent = status === 'approved'
-        ? '評価ありがとうございます。公開しました。'
-        : '評価ありがとうございます。確認後に公開されます。';
-      thanksEl.hidden = false;
-    }
-    if (status === 'approved') refreshReviews();
+  var state = loadState(); // { reviewId, editToken, rating, comment, name, commentSent }
+  var pendingRating = null;
+  var sending = false;
+  var sendTimer = null;
+
+  function showMessage(el, message) {
+    if (!el) return;
+    el.textContent = message || '';
+    el.hidden = !message;
+  }
+
+  function setChecked(rating) {
+    var inputs = quick.querySelectorAll('input[name="rating"]');
+    for (var i = 0; i < inputs.length; i++) inputs[i].checked = Number(inputs[i].value) === rating;
+    if (valueEl) valueEl.textContent = rating ? rating + ' / 5' : '';
   }
 
   function getReviewerId() {
@@ -156,40 +187,8 @@
     }
   }
 
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-    if (errorEl) errorEl.hidden = true;
-
-    var formData = new FormData(form);
-
-    // honeypot: 入力があればボットとみなし、サーバーには送らずに成功したフリをする（ボットに学習させない）。
-    if (formData.get('website')) {
-      showThanks();
-      return;
-    }
-
-    var rating = Number(formData.get('rating'));
-    if (!rating || rating < 1 || rating > 5) {
-      showError('評価を選択してください。');
-      return;
-    }
-    var turnstileToken = formData.get('cf-turnstile-response');
-    if (!turnstileToken) {
-      showError('認証を確認しています。少し待ってからもう一度お試しください。');
-      return;
-    }
-
-    var payload = {
-      recipeId: data.recipe.id,
-      rating: rating,
-      commentBody: String(formData.get('comment') || '').trim() || null,
-      authorDisplayName: String(formData.get('displayName') || '').trim() || null,
-      reviewerId: getReviewerId(),
-      turnstileToken: turnstileToken,
-    };
-
-    if (submitButton) submitButton.disabled = true;
-    fetch(data.recipe.submitReviewUrl, {
+  function post(payload) {
+    return fetch(data.recipe.submitReviewUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -197,19 +196,219 @@
         Authorization: 'Bearer ' + data.recipe.supabaseAnonKey,
       },
       body: JSON.stringify(payload),
-    })
-      .then(function (res) {
-        if (res.ok) {
-          return res.json().then(function (body) { showThanks(body.status); });
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (body) {
+        return { ok: res.ok, code: res.status, body: body || {} };
+      });
+    });
+  }
+
+  // ── Turnstile（見せない確認）──────────────────────────────────────
+  // execution: execute で、最初の送信のときだけ確認を走らせる。ふつうは何も表示されず、
+  // 確認が必要な訪問者にだけ枠が出る（appearance: interaction-only）。
+  var turnstileWidget = null;
+  var turnstileWaiters = null;
+
+  function whenTurnstileReady(callback, waited) {
+    if (window.turnstile && typeof window.turnstile.render === 'function') return callback(true);
+    if ((waited || 0) > 15000) return callback(false);
+    setTimeout(function () { whenTurnstileReady(callback, (waited || 0) + 100); }, 100);
+  }
+
+  function settleTurnstile(error, token) {
+    var waiters = turnstileWaiters;
+    turnstileWaiters = null;
+    if (turnstileSlot) turnstileSlot.classList.remove('is-interactive');
+    if (!waiters) return;
+    for (var i = 0; i < waiters.length; i++) {
+      if (error) waiters[i].reject(error); else waiters[i].resolve(token);
+    }
+  }
+
+  function getTurnstileToken() {
+    return new Promise(function (resolve, reject) {
+      if (turnstileWaiters) { turnstileWaiters.push({ resolve: resolve, reject: reject }); return; }
+      turnstileWaiters = [{ resolve: resolve, reject: reject }];
+      whenTurnstileReady(function (ready) {
+        if (!ready || !turnstileSlot || !data.recipe.turnstileSiteKey) {
+          settleTurnstile(new Error('turnstile_unavailable'));
+          return;
         }
-        return res.json().catch(function () { return null; }).then(function (body) {
-          if (submitButton) submitButton.disabled = false;
-          showError((body && body.message) || '送信に失敗しました。しばらくしてからもう一度お試しください。');
-        });
+        try {
+          if (turnstileWidget === null) {
+            turnstileWidget = window.turnstile.render(turnstileSlot, {
+              sitekey: data.recipe.turnstileSiteKey,
+              execution: 'execute',
+              appearance: 'interaction-only',
+              language: 'ja',
+              callback: function (token) { settleTurnstile(null, token); },
+              'error-callback': function () { settleTurnstile(new Error('turnstile_failed')); },
+              'timeout-callback': function () { settleTurnstile(new Error('turnstile_failed')); },
+              'before-interactive-callback': function () { turnstileSlot.classList.add('is-interactive'); },
+              'after-interactive-callback': function () { turnstileSlot.classList.remove('is-interactive'); },
+            });
+          } else {
+            window.turnstile.reset(turnstileWidget);
+          }
+          window.turnstile.execute(turnstileSlot);
+        } catch (_) {
+          settleTurnstile(new Error('turnstile_failed'));
+        }
+      });
+    });
+  }
+
+  // ── 評価の送信 ──────────────────────────────────────────────────
+  function sendRating() {
+    if (sending || pendingRating === null) return;
+    if (state && state.rating === pendingRating) { pendingRating = null; return; }
+    var rating = pendingRating;
+    pendingRating = null;
+    sending = true;
+    quick.setAttribute('aria-busy', 'true');
+    showMessage(quickErrorEl, '');
+
+    var request = state
+      ? post({ recipeId: data.recipe.id, reviewId: state.reviewId, editToken: state.editToken, rating: rating })
+      : getTurnstileToken().then(function (token) {
+        return post({ recipeId: data.recipe.id, rating: rating, reviewerId: getReviewerId(), turnstileToken: token });
+      });
+
+    request
+      .then(function (result) {
+        if (result.ok && (state || (result.body.reviewId && result.body.editToken))) {
+          if (!state) state = { reviewId: result.body.reviewId, editToken: result.body.editToken };
+          state.rating = rating;
+          saveState();
+          showCommentArea();
+          refreshReviews();
+          return;
+        }
+        if (result.code === 403 && state) {
+          // 鍵が使えなくなった（別の端末で消された・保存が壊れた）。新しい投稿として送り直す
+          state = null;
+          saveState();
+          if (pendingRating === null) pendingRating = rating;
+          return;
+        }
+        setChecked(state ? state.rating : null);
+        showMessage(quickErrorEl, result.body.message || '送信に失敗しました。しばらくしてからもう一度お試しください。');
       })
       .catch(function () {
-        if (submitButton) submitButton.disabled = false;
-        showError('送信に失敗しました。通信環境をご確認のうえ、もう一度お試しください。');
+        setChecked(state ? state.rating : null);
+        showMessage(quickErrorEl, '送信に失敗しました。通信環境をご確認のうえ、もう一度お試しください。');
+      })
+      .then(function () {
+        sending = false;
+        quick.removeAttribute('aria-busy');
+        if (pendingRating !== null) sendRating();
       });
+  }
+
+  quick.addEventListener('change', function (event) {
+    var target = event.target;
+    if (!target || target.name !== 'rating') return;
+    var rating = Number(target.value);
+    if (!rating) return;
+    setChecked(rating);
+    pendingRating = rating;
+    if (sendTimer) clearTimeout(sendTimer);
+    sendTimer = setTimeout(sendRating, SEND_DELAY_MS);
   });
+
+  // ── コメント ────────────────────────────────────────────────────
+  function showNameField() {
+    if (nameField && commentEl && commentEl.value.trim()) nameField.hidden = false;
+  }
+
+  function showCommentArea() {
+    if (!commentForm || !state) return;
+    if (state.commentSent) {
+      commentForm.hidden = true;
+      if (thanksEl) thanksEl.hidden = false;
+      return;
+    }
+    if (thanksEl) thanksEl.hidden = true;
+    commentForm.hidden = false;
+  }
+
+  if (commentEl) commentEl.addEventListener('input', showNameField);
+
+  if (editButton) {
+    editButton.addEventListener('click', function () {
+      if (!state) return;
+      state.commentSent = false;
+      saveState();
+      if (commentEl) commentEl.value = state.comment || '';
+      if (nameEl) nameEl.value = state.name || '';
+      showNameField();
+      showCommentArea();
+      if (commentEl) commentEl.focus();
+    });
+  }
+
+  if (commentForm) {
+    commentForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!state) return;
+      showMessage(commentErrorEl, '');
+      var formData = new FormData(commentForm);
+      var comment = String(formData.get('comment') || '').trim();
+      var name = String(formData.get('displayName') || '').trim();
+
+      // honeypot: 入力があればボットとみなし、送らずに受け付けたように見せる（ボットに学習させない）
+      if (formData.get('website')) {
+        state.commentSent = true;
+        showCommentArea();
+        return;
+      }
+      if (comment.length < COMMENT_MIN_LENGTH) {
+        showMessage(commentErrorEl, 'コメントは' + COMMENT_MIN_LENGTH + '文字以上で書いてください。');
+        return;
+      }
+
+      if (commentButton) commentButton.disabled = true;
+      post({
+        recipeId: data.recipe.id,
+        reviewId: state.reviewId,
+        editToken: state.editToken,
+        commentBody: comment,
+        authorDisplayName: name || null,
+      })
+        .then(function (result) {
+          if (result.ok) {
+            state.comment = comment;
+            state.name = name;
+            state.commentSent = true;
+            saveState();
+            showCommentArea();
+            return;
+          }
+          if (result.code === 403) {
+            state = null;
+            saveState();
+            setChecked(null);
+            commentForm.hidden = true;
+            showMessage(quickErrorEl, 'もう一度評価を選んでください。');
+            return;
+          }
+          showMessage(commentErrorEl, result.body.message || '送信に失敗しました。しばらくしてからもう一度お試しください。');
+        })
+        .catch(function () {
+          showMessage(commentErrorEl, '送信に失敗しました。通信環境をご確認のうえ、もう一度お試しください。');
+        })
+        .then(function () {
+          if (commentButton) commentButton.disabled = false;
+        });
+    });
+  }
+
+  // 前に評価したことがあれば、その状態で出す
+  if (state) {
+    setChecked(state.rating || null);
+    if (commentEl) commentEl.value = state.comment || '';
+    if (nameEl) nameEl.value = state.name || '';
+    showNameField();
+    showCommentArea();
+  }
 })();
