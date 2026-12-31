@@ -1,0 +1,36 @@
+name: Verify all recipe ratings
+on:
+  push:
+    branches: [prepare-all-reviews-1231]
+    paths: [.github/workflows/all-reviews.yml]
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            recipes
+            en/recipes
+            it/ricette
+            worker
+      - name: Add missing reviews and check every recipe
+        run: |
+          set -eu
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          test ! -e worker/review-pages.cjs
+          git show "$GITHUB_SHA:review-pages.cjs" > worker/review-pages.cjs
+          if grep -q '^\[build\]' wrangler.toml; then exit 1; fi
+          printf '\n[build]\ncommand = "node worker/review-pages.cjs"\n' >> wrangler.toml
+          node worker/review-pages.cjs
+          node --check recipes/reviews-en.js
+          node --check recipes/reviews-it.js
+          git add worker/review-pages.cjs wrangler.toml recipes en/recipes it/ricette
+          node worker/review-pages.cjs
+          git diff --exit-code --stat
+          git diff --cached --stat | tail -1
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m '日本料理と英語・イタリア語版を含む全レシピに評価欄を設置し、公開時に全件検査する'
+          git push origin HEAD:refs/heads/all-recipe-reviews-1231
