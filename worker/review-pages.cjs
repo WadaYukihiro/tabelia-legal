@@ -98,6 +98,38 @@ function insert(h,id,lang) {
 // Publish only the reviewed static web editions. Retain existing recipe bodies and live rating data.
 const archive=path.join(__dirname,'editions.json.br');
 const editionPages=JSON.parse(require('node:zlib').brotliDecompressSync(fs.readFileSync(archive)).toString());
+// Keep Japanese releases newer than the overseas archive, including new images and recipes.
+const pickerJP=/<details class="language-switcher">[\s\S]*?<\/details>/;
+const sharedMenu=editionPages['recipes/index.html'].match(pickerJP)[0];
+function withPicker(html,menu){
+  let h=pickerJP.test(html)?html.replace(pickerJP,()=>menu):html.replace(/<a class="header-search header-search-link"[^>]*>[\s\S]*?<\/a>/,a=>a+menu);
+  if(!h.includes('src="/language-switcher.js"'))h=h.replace('</body>','<script src="/language-switcher.js" defer></script></body>');
+  return h;
+}
+for(const [file,html] of Object.entries(editionPages)){
+  if(typeof html!=='string'||!/^((recipes|articles|features)\/.*)?index\.html$/.test(file)||!fs.existsSync(path.join(root,file)))continue;
+  const menu=html.match(pickerJP)?.[0];
+  if(!menu)continue;
+  const alt=html.match(/<link\b[^>]*hreflang="[^"]+"[^>]*>/g);
+  let current=withPicker(read(file),menu);
+  if(alt)current=current.replace(/<link\b[^>]*hreflang="[^"]+"[^>]*>/g,'').replace('</head>',()=>alt.join('\n')+'</head>');
+  editionPages[file]=current;
+}
+for(const {slug} of JSON.parse(read('recipes/search-index.json'))){
+  const file='recipes/'+slug+'/index.html';
+  if(!editionPages[file] && !pickerJP.test(read(file)))write(file,withPicker(read(file),sharedMenu));
+}
+const locs=xml=>new Map([...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g)].map(x=>[x[1],x[0]]));
+const sitemap=editionPages['sitemap.xml'],urls=locs(sitemap);
+for(const [url,node] of locs(read('sitemap.xml'))){
+  const prev=urls.get(url);
+  if(!prev)urls.set(url,node);
+  else if(!/^https:\/\/tabelia.app\/(en|uk|fr|es|it)\//.test(url)){
+    const alt=prev.match(/<xhtml:link[^>]*>/g);
+    urls.set(url,alt?node.replace(/<xhtml:link[^>]*>/g,'').replace('</url>',()=>alt.join('')+'</url>'):node);
+  }
+}
+editionPages['sitemap.xml']=sitemap.slice(0,sitemap.indexOf('<url>'))+[...urls.values()].join('\n  ')+'\n</urlset>\n';
 for(const [p,entry] of Object.entries(editionPages)){
   check(/^[a-zA-Z0-9_.\/-]+$/.test(p)&&!p.startsWith('/')&&!p.includes('..')&&!p.startsWith('worker/'),p);
   if(Array.isArray(entry)){
@@ -1539,4 +1571,117 @@ console.log('Distinct recipes:',ids.size);
     }
   });
   require_start();
+})();
+
+;"use strict";
+(() => {
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __require = /* @__PURE__ */ ((x) => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x, {
+    get: (a, b) => (typeof require !== "undefined" ? require : a)[b]
+  }) : x)(function(x) {
+    if (typeof require !== "undefined") return require.apply(this, arguments);
+    throw Error('Dynamic require of "' + x + '" is not supported');
+  });
+  var __commonJS = (cb, mod) => function __require2() {
+    try {
+      return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+    } catch (e) {
+      throw mod = 0, e;
+    }
+  };
+
+  // ../../scripts/lib/edition-trending.cjs
+  var require_edition_trending = __commonJS({
+    "../../scripts/lib/edition-trending.cjs"(exports, module) {
+      "use strict";
+      var fs = __require("node:fs");
+      var path = __require("node:path");
+      var paths = { ja: "recipes", en: "en/recipes", it: "it/ricette", uk: "uk/recipes", fr: "fr/recettes", es: "es/recetas" };
+      var titles = { ja: "\u3088\u304F\u898B\u3089\u308C\u305F\u30EC\u30B7\u30D4", en: "Most viewed recipes", it: "Le ricette pi\xF9 viste", uk: "Most viewed recipes", fr: "Les recettes les plus consult\xE9es", es: "Las recetas m\xE1s vistas" };
+      function select(rows, index, published) {
+        const groups = {};
+        for (const [market, prefix] of Object.entries(paths)) {
+          const bySlug = /* @__PURE__ */ new Map();
+          for (const row of rows) {
+            const url = row.dimensionValues[0].value;
+            if (!url.startsWith("/" + prefix + "/")) continue;
+            const slug = url.slice(prefix.length + 2).replace(/\/$/, "");
+            if (!index.has(slug) || !published(market, slug)) continue;
+            const [views, users] = row.metricValues.map((x) => Number(x.value));
+            if (!Number.isFinite(views + users)) throw Error("Invalid GA4 metrics");
+            const item = bySlug.get(slug) || { slug, views: 0, users: 0 };
+            item.views += views;
+            item.users += users;
+            bySlug.set(slug, item);
+          }
+          const sorted = [...bySlug.values()].filter((x) => x.views >= 5).sort((a, b) => b.views - a.views || b.users - a.users || a.slug.localeCompare(b.slug));
+          groups[market] = {};
+          for (const key of ["all", "italian", "french", "spanish", "japanese"]) {
+            const picks = sorted.filter((x) => key === "all" || index.get(x.slug) === key).slice(0, 3);
+            if (picks.length === 3) groups[market][key] = picks.map((x) => x.slug);
+          }
+        }
+        return groups;
+      }
+      function render(root, report) {
+        const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+        const idx = new Map(JSON.parse(read("recipes/search-index.json")).map((r) => [r.slug, r]));
+        const start = new Date(report.start), end = new Date(report.end);
+        if (end - start !== 6 * 864e5) throw Error("Expected seven days");
+        const style = "<style>.weekly-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.weekly-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;height:auto}.weekly-grid a{min-width:0;overflow-wrap:anywhere}@media(max-width:640px){.weekly-grid{grid-template-columns:1fr}.weekly-grid a.recipe-card{display:grid;grid-template-columns:6rem 1fr;align-items:center;gap:1rem}}</style>";
+        let count = 0;
+        function add(file, anchor, sections) {
+          if (!sections) return;
+          const html = read(file);
+          if (!html.includes(anchor)) throw Error("Missing ranking anchor " + file);
+          fs.writeFileSync(path.join(root, file), html.replace("</head>", style + "</head>").replace(anchor, () => sections + anchor));
+        }
+        for (const [m, prefix] of Object.entries(paths)) {
+          const date = new Intl.DateTimeFormat(m === "uk" ? "en-GB" : m, { month: "short", day: "numeric", timeZone: "UTC" }).formatRange(start, end);
+          const catalog = prefix + "/index.html";
+          const local = new Map([...read(catalog).matchAll(/<a class="recipe-card" href="[^"]+"[^>]* data-catalog-item="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((x) => [x[1], x[2]]));
+          let list = "";
+          for (const [key, slugs] of Object.entries(report.groups[m])) {
+            if (slugs.length !== 3 || new Set(slugs).size !== 3) throw Error("Invalid weekly ranking");
+            const cards = slugs.map((slug) => {
+              const item = idx.get(slug);
+              if (!item || key !== "all" && item.cuisineCode.toLowerCase() !== key) throw Error("Wrong cuisine " + slug);
+              const href = "/" + prefix + "/" + slug + "/";
+              if (!fs.existsSync(path.join(root, href, "index.html"))) throw Error("Unpublished " + href);
+              const escape = (s) => s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+              const content = m === "ja" ? '<img loading="lazy" src="' + escape(item.hero) + '" alt=""><span class="recipe-card-title">' + escape(item.nameJa || item.title) + "</span>" : local.get(slug);
+              if (!content) throw Error("No card " + href);
+              return '<a class="recipe-card" href="' + href + '">' + content + "</a>";
+            }).join("");
+            const block = (attrs) => '<section class="hub-section home-section" data-weekly="' + key + '" ' + attrs + '><div class="hub-section-heading"><div><p class="eyebrow">TRENDING NOW</p><h2>' + titles[m] + "</h2></div><p>" + date + '</p></div><div class="recipe-grid weekly-grid">' + cards + "</div></section>";
+            if (key === "all") add((m === "ja" ? "" : m + "/") + "index.html", '<section class="home-section" aria-labelledby="home-recipes-title">', block(""));
+            if (m === "ja" && key !== "all") {
+              const file = "recipes/" + key + "/index.html";
+              const current = read(file);
+              if (current.includes('id="hub-trending"')) {
+                if (Date.now() < +end + 8 * 864e5) {
+                  let i = 0;
+                  const next = current.replace(/<section class="hub-section" id="hub-trending">[\s\S]*?<\/section>/, (section) => section.replace(/<a class="recipe-card"[\s\S]*?<\/a>/g, () => cards.match(/<a class="recipe-card"[\s\S]*?<\/a>/g)[i++]));
+                  if (i !== 3) throw Error("Invalid Japanese ranking template");
+                  fs.writeFileSync(path.join(root, file), next);
+                }
+              } else add(file, '<section class="hub-section" id="hub-notes">', block(""));
+            } else list += block(m === "ja" ? "" : key === "all" ? "data-overview" : 'data-category="' + key + '" hidden');
+            count++;
+          }
+          add(catalog, m === "ja" ? '<section class="hub-section hub-feature-section" id="hub-saved"' : '<section class="hub-section" data-category="italian" hidden>', list);
+        }
+        console.log("Weekly ranking groups", count);
+      }
+      module.exports = { paths, select, render };
+    }
+  });
+
+  // weekly.cjs
+  var require_weekly = __commonJS({
+    "weekly.cjs"() {
+      require_edition_trending().render(process.argv[2] || ".", JSON.parse(__require("fs").readFileSync(__require("path").join(__dirname, "weekly.json"), "utf8")));
+    }
+  });
+  require_weekly();
 })();
