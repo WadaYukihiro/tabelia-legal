@@ -14,3 +14,6 @@ binding = "ASSETS"
 run_worker_first = ["/img/*", "/kit-recipes/*"]
 # 存在しないURLでは /404.html を404ステータスで返す（レシピslug変更時の旧URL等）
 not_found_handling = "404-page"
+
+[build]
+command = "node worker/review-pages.cjs"

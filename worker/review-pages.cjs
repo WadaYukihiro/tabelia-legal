@@ -1,0 +1,117 @@
+// Fill gaps after a full or partial site generation. Keep the generated Japanese
+// form as the template, and never reuse a recipe's ratings, author or comments.
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(process.argv[2] || '.');
+const read = p => fs.readFileSync(path.join(root,p),'utf8');
+const write = (p,s) => fs.writeFileSync(path.join(root,p),s);
+const check = (ok,msg) => { if(!ok) throw Error(msg); };
+const locales = {ja:'recipes', en:'en/recipes', it:'it/ricette'};
+const text = {
+  ja: ['評価','この料理を評価する','作ったら、仕上がりを教えてください。'],
+  en: ['Reviews','Rate this recipe','How did it turn out?'],
+  it: ['Recensioni','Valuta la ricetta','Come ti è venuto il piatto?']
+};
+const labels = [
+ ['ユーザーレビュー','Reader reviews','Recensioni dei lettori'],
+ ['READER REVIEWS','REVIEWS','RECENSIONI'],
+ ['まだレビューはありません。作ったら、最初のレビューを書いてみませんか。','No reviews yet. Be the first to rate this recipe.','Ancora nessuna recensione. Dai il primo voto a questa ricetta.'],
+ ['この料理を作った感想を教えてください','How did this recipe turn out?','Come ti è venuta questa ricetta?'],
+ ['作ってみた感想やアレンジなど','How it turned out or what you changed','Come è andata? Hai cambiato qualcosa?'],
+ ['お名前（表示用・任意）','Display name (optional)','Nome da mostrare (facoltativo)'],
+ ['コメントを送る','Submit comment','Invia il commento'],
+ ['コメントを受け付けました。確認後に公開されます。','Thank you. Your comment will appear after review.','Grazie. Il commento sarà pubblicato dopo la verifica.'],
+ ['書き直す','Edit comment','Modifica il commento'],
+ ['コメント','Comment','Commento'],
+ ['匿名','Anonymous','Anonimo']
+];
+const messages = [
+ ['評価 ','Rating ','Voto '],
+ ['送信に失敗しました。通信環境をご確認のうえ、もう一度お試しください。','Check your connection and try again.','Controlla la connessione e riprova.'],
+ ['もう一度評価を選んでください。','Please select a rating again.','Seleziona di nuovo un voto.'],
+ ['送信に失敗しました。しばらくしてからもう一度お試しください。','Unable to submit. Please try again later.','Invio non riuscito. Riprova più tardi.'],
+ ['コメントは','Please enter at least ','Scrivi almeno '],
+ ['文字以上で書いてください。',' characters.',' caratteri.'],
+ ['本日は既に投稿済みです。','You already rated this recipe today.','Hai già votato questa ricetta oggi.'],
+];
+function translate(s,lang,table) {
+  if(lang==='ja') return s;
+  for(const row of table) s=s.replaceAll(row[0],row[lang==='en'?1:2]);
+  return s;
+}
+function client(source,lang) {
+  const count = lang==='it'?[' voto',' voti']:[' rating',' ratings'];
+  const anon=lang==='en'?'Anonymous':'Anonimo';
+  const localized = source
+    .replace("language: 'ja'", "language: '"+lang+"'")
+    .replace('turnstileToken: token', "turnstileToken: token, locale: '"+lang+"'")
+    .replace("review.authorDisplayName || '匿名'", "(!review.authorDisplayName || review.authorDisplayName === '匿名') ? '"+anon+"' : review.authorDisplayName")
+    .replace("count + '件の評価</span>'", "count + (count === 1 ? '"+count[0]+"' : '"+count[1]+"') + '</span>'")
+    .replaceAll("result.body.message || ", "result.code === 409 ? '本日は既に投稿済みです。' : ");
+  const out=translate(translate(localized,lang,messages),lang,[labels[2]]);
+  check(out.includes("locale: '"+lang+"'") && out.includes("language: '"+lang+"'") && !out.includes('result.body.message') && !out.includes('件の評価</span>'), 'Unexpected reviews.js format');
+  return out;
+}
+function files(dir) {
+  return fs.readdirSync(path.join(root,dir),{withFileTypes:true}).filter(e=>e.isDirectory())
+    .map(e=>dir+'/'+e.name+'/index.html').filter(p=>fs.existsSync(path.join(root,p)));
+}
+const json = (html,key) => {
+  const tag='<script type="application/json" id="'+key+'">';
+  const i=html.indexOf(tag);
+  return i<0 ? null : JSON.parse(html.slice(i+tag.length, html.indexOf('</script>',i)));
+};
+const start='<section class="reviews-section" id="reviews">';
+const dataTag='<script type="application/json" id="recipe-review-data">';
+const template=files('recipes').find(p=>{
+  const s=read(p);
+  return s.includes(start)&&s.includes('id="review-quick"')&&json(s,'recipe-review-data')?.aggregate.reviewCount===0;
+});
+check(template,'Missing empty review template');
+const sample=read(template);
+const block=sample.slice(sample.indexOf(start),sample.indexOf(dataTag));
+const config=json(sample,'recipe-review-data').recipe;
+check(!block.includes('class="review-card"')&&config.turnstileSiteKey&&config.supabaseAnonKey&&config.getRatingUrl.endsWith('/get-recipe-rating')&&config.submitReviewUrl.endsWith('/submit-recipe-review'),'Unexpected template');
+const scriptTags=sample.match(/<script src="https:\/\/challenges\.cloudflare\.com\/turnstile\/v0\/api\.js\?render=explicit" async defer><\/script>\s*<script src="\/recipes\/reviews\.js\?v=\d+" defer><\/script>/)?.[0];
+check(scriptTags,'Missing review scripts');
+function insert(h,id,lang) {
+  const [nav,action,lead]=text[lang];
+  const data={recipe:{id,submitReviewUrl:config.submitReviewUrl,getRatingUrl:config.getRatingUrl,supabaseAnonKey:config.supabaseAnonKey,turnstileSiteKey:config.turnstileSiteKey},aggregate:{averageRating:0,reviewCount:0,ratingDistribution:{1:0,2:0,3:0,4:0,5:0}},reviews:[]};
+  const section=translate(block,lang,labels)+dataTag+JSON.stringify(data).replace(/</g,'\\u003c')+'</script>\n      </section>';
+  const scripts=lang==='ja'?scriptTags:scriptTags.replace('/recipes/reviews.js','/recipes/reviews-'+lang+'.js');
+  const prompt='<aside class="cooked-prompt"><p class="cooked-prompt-lead">'+lead+'</p><a class="cooked-prompt-link" href="#reviews">'+action+' <span aria-hidden="true">→</span></a></aside>';
+  h=h.replace(/<nav class="recipe-jump-nav"[^>]*>[\s\S]*?<\/nav>/,m=>m.replace('</nav>','<a href="#reviews" class="recipe-jump-more">'+nav+'</a></nav>'));
+  h=h.replace(/<section class="recipe-steps" id="steps">[\s\S]*?<\/section>(?=\s*<\/div>\s*<\/div>\s*<div class="recipe-share-end")/,m=>m.slice(0,-10)+prompt+'</section>');
+  const i=h.lastIndexOf('</article>');
+  check(i>h.indexOf('class="recipe-share-end"'),'Missing recipe article');
+  return (h.slice(0,i)+section+'\n      '+h.slice(i)).replace('</body>',()=>scripts+'\n</body>');
+}
+const ids=new Set();
+const source=read('recipes/reviews.js');
+for(const [lang,dir] of Object.entries(locales)) {
+  const seen=new Set();
+  let added=0;
+  if(lang!=='ja') {
+    const file='recipes/reviews-'+lang+'.js';
+    const js=client(source,lang);
+    if(!fs.existsSync(path.join(root,file))||read(file)!==js) write(file,js);
+  }
+  for(const p of files(dir)) {
+    const before=read(p);
+    if(!before.includes('id="steps"')&&!before.includes('"Recipe"'))continue;
+    const id=json(before,'recipe-interaction-data')?.recipe.id || before.match(/data-recipe-id="([^"]+)"/)?.[1];
+    check(/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(id)&&!seen.has(id),p+' invalid recipe ID');
+    seen.add(id); ids.add(id);
+    const h=before.includes(start)?before:insert(before,id,lang);
+    for(const token of [start,dataTag,'id="review-quick"','class="cooked-prompt"','class="recipe-jump-nav"','id="review-comment-form"','/turnstile/v0/api.js?render=explicit','/recipes/reviews'+(lang==='ja'?'':'-'+lang)+'.js?']) {
+      check(h.split(token).length===2,p+' expected one '+token);
+    }
+    const data=json(h,'recipe-review-data');
+    check(data.recipe.id===id && ['turnstileSiteKey','getRatingUrl','submitReviewUrl','supabaseAnonKey'].every(k=>data.recipe[k]===config[k]),p+' mismatched configuration');
+    check(h.split('href="#reviews"').length===3 && h.split('name="rating"').length===6 && !h.includes('id="review-form"'),p+' rating controls');
+    if(before!==h) {write(p,h);added++}
+  }
+  check(seen.size>0,dir+' empty');
+  console.log(lang,seen.size,'verified,',added,'added');
+}
+console.log('Distinct recipes:',ids.size);
