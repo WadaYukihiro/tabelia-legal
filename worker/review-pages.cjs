@@ -1628,7 +1628,7 @@ console.log('Distinct recipes:',ids.size);
         const idx = new Map(JSON.parse(read("recipes/search-index.json")).map((r) => [r.slug, r]));
         const start = new Date(report.start), end = new Date(report.end);
         if (end - start !== 6 * 864e5) throw Error("Expected seven days");
-        const style = "<style>.weekly-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.weekly-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;height:auto}.weekly-grid a{min-width:0;overflow-wrap:anywhere}@media(max-width:640px){.weekly-grid{grid-template-columns:1fr}.weekly-grid a.recipe-card{display:grid;grid-template-columns:6rem 1fr;align-items:center;gap:1rem}}</style>";
+        const style = "<style>[data-weekly] .recipe-grid.trending-grid{grid-template-columns:repeat(3,minmax(0,1fr))}[data-weekly] .recipe-card-title{overflow-wrap:anywhere}@media(max-width:600px){[data-weekly] .recipe-grid.trending-grid{grid-template-columns:minmax(0,1fr);gap:.9rem}}</style>";
         let count = 0;
         function add(file, anchor, sections) {
           if (!sections) return;
@@ -1653,7 +1653,7 @@ console.log('Distinct recipes:',ids.size);
               if (!content) throw Error("No card " + href);
               return '<a class="recipe-card" href="' + href + '">' + content + "</a>";
             }).join("");
-            const block = (attrs) => '<section class="hub-section home-section" data-weekly="' + key + '" ' + attrs + '><div class="hub-section-heading"><div><p class="eyebrow">TRENDING NOW</p><h2>' + titles[m] + "</h2></div><p>" + date + '</p></div><div class="recipe-grid weekly-grid">' + cards + "</div></section>";
+            const block = (attrs) => '<section class="hub-section home-section" data-weekly="' + key + '" ' + attrs + '><div class="hub-section-heading"><div><p class="eyebrow">TRENDING NOW</p><h2>' + titles[m] + "</h2></div><p>" + date + '</p></div><div class="recipe-grid trending-grid">' + cards + "</div></section>";
             if (key === "all") add((m === "ja" ? "" : m + "/") + "index.html", '<section class="home-section" aria-labelledby="home-recipes-title">', block(""));
             if (m === "ja" && key !== "all") {
               const file = "recipes/" + key + "/index.html";
