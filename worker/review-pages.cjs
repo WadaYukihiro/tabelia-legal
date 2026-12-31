@@ -89,9 +89,9 @@ function insert(h,id,lang) {
 const ids=new Set();
 // Use the same satisfaction scale for existing and newly generated recipes.
 const scales = {
-  ja: ['この料理の満足度は？','いまひとつ','大満足','数字を押すと評価が公開されます。'],
-  en: ['How satisfied were you with this dish?','Not very','Very satisfied','Select a number to publish your rating.'],
-  it: ['Quanto ti è piaciuto il piatto?','Poco','Moltissimo','Scegli un numero per pubblicare il voto.']
+  ja: ['この料理の満足度は？','いまひとつ','大満足'],
+  en: ['How satisfied were you with this dish?','Not very','Very satisfied'],
+  it: ['Quanto ti è piaciuto il piatto?','Poco','Moltissimo']
 };
 const css = `
 #review-quick {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,15.15rem);row-gap:.4rem}
@@ -102,21 +102,19 @@ const css = `
   #review-quick:has(label:hover) label:hover,#review-quick:has(label:hover) label:has(~ label:hover) {background:#8f2f24;color:white}
 }
 #review-scale-ends {grid-column:1/-1;display:flex;justify-content:space-between;font-size:.8125rem}
-#review-scale-note {margin:.8rem 0 0;font-size:.8125rem}
 `;
 if(!fs.existsSync(path.join(root,'recipes/review-scale.css')) || read('recipes/review-scale.css')!==css) write('recipes/review-scale.css',css);
 function scale(html,lang,p) {
-  const [title,low,high,note]=scales[lang];
+  const [title,low,high]=scales[lang];
   const link='<link rel="stylesheet" href="/recipes/review-scale.css">';
   let h=html.replace(/(<h3 id="review-rating-label">)[^<]*(<\/h3>)/, '$1'+title+'$2');
   if(!h.includes(link)) h=h.replace('</head>',link+'</head>');
   if(!h.includes('id="review-scale-ends"')) {
-    h=h.replace('aria-labelledby="review-rating-label"', 'aria-labelledby="review-rating-label" aria-describedby="review-scale-ends review-scale-note"')
+    h=h.replace('aria-labelledby="review-rating-label"', 'aria-labelledby="review-rating-label" aria-describedby="review-scale-ends"')
       .replace(/(<label for="review-rating-([1-5])"[^>]*>)<\/label>/g,'$1$2</label>')
-      .replace(/(for="review-rating-5"[^>]*>5<\/label>)/,'$1<span id="review-scale-ends"><span>'+low+'</span> <span>'+high+'</span></span>')
-      .replace('<p class="review-form-error" id="review-quick-error"', '<p id="review-scale-note">'+note+'</p><p class="review-form-error" id="review-quick-error"');
+      .replace(/(for="review-rating-5"[^>]*>5<\/label>)/,'$1<span id="review-scale-ends"><span>'+low+'</span> <span>'+high+'</span></span>');
   }
-  check(h.includes(title)&&h.includes(link)&&h.includes(note)&&h.includes('id="review-scale-ends"')&&[1,2,3,4,5].every(n=>h.includes('for="review-rating-'+n+'" aria-label="'+n+' / 5">'+n+'</label>')),p+' invalid scale');
+  check(h.includes(title)&&h.includes(link)&&!h.includes('id="review-scale-note"')&&h.includes('id="review-scale-ends"')&&[1,2,3,4,5].every(n=>h.includes('for="review-rating-'+n+'" aria-label="'+n+' / 5">'+n+'</label>')),p+' invalid scale');
   return h;
 }
 const source=read('recipes/reviews.js');
