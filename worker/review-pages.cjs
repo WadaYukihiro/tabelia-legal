@@ -516,3 +516,1027 @@ console.log('Distinct recipes:',ids.size);
   // .cache/edition-publish/bundle.ts
   completeSiteMenus(process.argv[2] || ".");
 })();
+
+// Match overseas page layouts to the Japanese templates.
+;"use strict";
+(() => {
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __require = /* @__PURE__ */ ((x) => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x, {
+    get: (a, b) => (typeof require !== "undefined" ? require : a)[b]
+  }) : x)(function(x) {
+    if (typeof require !== "undefined") return require.apply(this, arguments);
+    throw Error('Dynamic require of "' + x + '" is not supported');
+  });
+  var __commonJS = (cb, mod) => function __require2() {
+    try {
+      return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+    } catch (e) {
+      throw mod = 0, e;
+    }
+  };
+
+  // ../../scripts/lib/edition-home-layout.cjs
+  var require_edition_home_layout = __commonJS({
+    "../../scripts/lib/edition-home-layout.cjs"(exports, module) {
+      "use strict";
+      var words = {
+        en: {
+          hero: "The more time you give it,<br><span>the richer the table becomes.</span>",
+          lead: "Cook the dishes of Italy, France, Spain and Japan at home. Follow the recipes step by step, discover the people behind them and plan a meal with the Tabelia app.",
+          holiday: "Japanese New Year",
+          carbonara: "A classic from Rome",
+          today: "Cook today",
+          recipes: "recipes",
+          all: "All recipes",
+          regions: ["Italian cooking", "French cooking", "Spanish cooking", "Japanese cooking"],
+          notes: ["From the first aperitivo to dessert, explore the kitchens of the north, south and islands.", "Bistro favourites and slow-cooked family dishes from across France.", "Coastal rice dishes, mountain stews and small plates to share.", "Seasonal dishes, from clear broths to rice cooked with local ingredients."],
+          articles: "Life and culture beyond the table",
+          read: "All articles",
+          series: "Series",
+          lessons: "lessons",
+          app: "A whole menu,<br>one cooking plan.",
+          appNote: "Bring your recipes together in one shopping list. Follow a single timeline for every dish and ask Chef Authen a question while you cook.",
+          shots: ["Menu", "Shopping list", "Cooking timeline"],
+          free: "Free to download for iPhone",
+          display: "Japanese interface shown",
+          why: "Traditional cooking,<br>in your own kitchen.",
+          philosophy: "Our starting point is the way each dish is made where it comes from. When ingredients change, we explain what that means for the flavour and the method.",
+          values: [["The full method", "Look for changes in texture and colour to know when to move on."], ["The story of the dish", "Discover the places, seasons and traditions that give a dish its character."], ["In your kitchen", "Adjust quantities and timing for your ingredients and the people at your table."]],
+          collections: "Collections",
+          featured: "More recipes to explore",
+          more: "Explore the collections",
+          about: "About Tabelia"
+        },
+        it: {
+          hero: "Pi\xF9 tempo ci dedichi,<br><span>pi\xF9 la tavola si arricchisce.</span>",
+          lead: "Porta in tavola i piatti di Italia, Francia, Spagna e Giappone. Segui le ricette passo passo, scopri le tradizioni locali e organizza il tuo men\xF9 con l\u2019app Tabelia.",
+          holiday: "Il capodanno giapponese",
+          carbonara: "Un classico romano",
+          today: "Da cucinare oggi",
+          recipes: "ricette",
+          all: "Tutte le ricette",
+          regions: ["Italia", "Cucina francese", "Cucina spagnola", "Cucina giapponese"],
+          notes: ["Dall\u2019aperitivo al dolce, un viaggio fra le cucine del Nord, del Sud e delle isole.", "Dai classici dei bistrot agli stufati della cucina di famiglia.", "I piatti di riso della costa, gli stufati dell\u2019entroterra e le tapas.", "Brodi limpidi, riso e piatti che seguono il ritmo delle stagioni."],
+          articles: "A tavola, tra storie e tradizioni",
+          read: "Tutti gli articoli",
+          series: "Serie",
+          lessons: "lezioni",
+          app: "Un intero men\xF9,<br>un solo programma.",
+          appNote: "Riunisci gli ingredienti in un\u2019unica lista della spesa. Segui in ordine le preparazioni di tutti i piatti e chiedi consiglio a Chef Authen mentre cucini.",
+          shots: ["Men\xF9", "Lista della spesa", "Preparazioni"],
+          free: "Download gratuito per iPhone",
+          display: "Schermate in giapponese",
+          why: "La cucina della tradizione,<br>anche a casa.",
+          philosophy: "Partiamo da come si prepara ogni piatto nella sua terra. Se sostituisci un ingrediente, ti spieghiamo che cosa cambia nel sapore e nella preparazione.",
+          values: [["Tutti i passaggi", "Osserva come cambiano colore e consistenza per capire quando proseguire."], ["La storia del piatto", "Scopri luoghi, stagioni e usanze che accompagnano ogni ricetta."], ["Nella tua cucina", "Adatta dosi e tempi agli ingredienti che hai e al numero di commensali."]],
+          collections: "Speciali",
+          featured: "Altre ricette da scoprire",
+          more: "Scopri gli speciali",
+          about: "Chi siamo"
+        },
+        fr: {
+          hero: "Le temps de cuisiner,<br><span>le plaisir de partager.</span>",
+          lead: "Retrouvez chez vous les saveurs de l\u2019Italie, de la France, de l\u2019Espagne et du Japon. Suivez nos recettes pas \xE0 pas, d\xE9couvrez les traditions locales et pr\xE9parez votre menu avec l\u2019application Tabelia.",
+          holiday: "Le Nouvel An japonais",
+          carbonara: "Un classique romain",
+          today: "\xC0 cuisiner aujourd\u2019hui",
+          recipes: "recettes",
+          all: "Toutes les recettes",
+          regions: ["Cuisine italienne", "France", "Cuisine espagnole", "Cuisine japonaise"],
+          notes: ["De l\u2019aperitivo au dessert, des cuisines du Nord \xE0 celles du Sud et des \xEEles.", "Les classiques du bistrot et les plats mijot\xE9s en famille, r\xE9gion par r\xE9gion.", "Du riz du littoral aux rago\xFBts de l\u2019int\xE9rieur des terres, sans oublier les tapas.", "Bouillons limpides, riz et plats de saison au fil de l\u2019ann\xE9e."],
+          articles: "Les histoires et les coutumes de la table",
+          read: "Tous les articles",
+          series: "S\xE9ries",
+          lessons: "le\xE7ons",
+          app: "Tout un menu,<br>un seul planning.",
+          appNote: "Regroupez les ingr\xE9dients dans une seule liste de courses. Suivez les pr\xE9parations dans l\u2019ordre, tous plats confondus, et demandez conseil \xE0 Chef Authen en cuisine.",
+          shots: ["Menu", "Liste de courses", "Pr\xE9parations"],
+          free: "T\xE9l\xE9chargement gratuit sur iPhone",
+          display: "\xC9crans en japonais",
+          why: "Les gestes de la tradition,<br>dans votre cuisine.",
+          philosophy: "Nous partons de la fa\xE7on dont chaque plat se pr\xE9pare dans sa r\xE9gion. Pour chaque substitution, nous pr\xE9cisons ce qui change en bouche et en cuisine.",
+          values: [["Le geste juste", "La couleur et la texture vous indiquent quand passer \xE0 l\u2019\xE9tape suivante."], ["L\u2019histoire du plat", "D\xE9couvrez les lieux, les saisons et les coutumes qui fa\xE7onnent chaque recette."], ["Chez vous", "Adaptez les quantit\xE9s et les temps de pr\xE9paration aux produits et au nombre de convives."]],
+          collections: "Dossiers",
+          featured: "D\u2019autres recettes \xE0 d\xE9couvrir",
+          more: "Explorer les dossiers",
+          about: "\xC0 propos de Tabelia"
+        },
+        es: {
+          hero: "Tiempo para cocinar,<br><span>tiempo para compartir.</span>",
+          lead: "Lleva a tu mesa los sabores de Italia, Francia, Espa\xF1a y Jap\xF3n. Sigue las recetas paso a paso, descubre las costumbres de cada lugar y organiza tu men\xFA con la aplicaci\xF3n Tabelia.",
+          holiday: "El A\xF1o Nuevo japon\xE9s",
+          carbonara: "Un cl\xE1sico romano",
+          today: "Para cocinar hoy",
+          recipes: "recetas",
+          all: "Todas las recetas",
+          regions: ["Cocina italiana", "Cocina francesa", "Espa\xF1a", "Cocina japonesa"],
+          notes: ["Del aperitivo al postre, un recorrido por las cocinas del norte, el sur y las islas.", "Los cl\xE1sicos del bistrot y los guisos que se preparan en familia.", "Arroces de la costa, guisos del interior y tapas para compartir.", "Caldos claros, arroces y platos que cambian con las estaciones."],
+          articles: "Historias y costumbres alrededor de la mesa",
+          read: "Todos los art\xEDculos",
+          series: "Series",
+          lessons: "lecciones",
+          app: "Un men\xFA entero,<br>un solo plan.",
+          appNote: "Re\xFAne los ingredientes en una sola lista de la compra. Sigue los pasos de todos los platos en orden y consulta tus dudas con Chef Authen mientras cocinas.",
+          shots: ["Men\xFA", "Lista de la compra", "Preparaci\xF3n"],
+          free: "Descarga gratuita para iPhone",
+          display: "Pantallas en japon\xE9s",
+          why: "La cocina de siempre,<br>en tu casa.",
+          philosophy: "Partimos de la manera de preparar cada plato en su lugar de origen. Si sustituyes un ingrediente, te explicamos c\xF3mo cambian el sabor y la elaboraci\xF3n.",
+          values: [["Cada paso", "El color y la textura te indican cu\xE1ndo pasar al siguiente paso."], ["La historia del plato", "Descubre los lugares, las estaciones y las costumbres que hay detr\xE1s de cada receta."], ["En tu cocina", "Adapta cantidades y tiempos a los ingredientes y al n\xFAmero de comensales."]],
+          collections: "Especiales",
+          featured: "M\xE1s recetas para descubrir",
+          more: "Ver los especiales",
+          about: "Sobre Tabelia"
+        }
+      };
+      words.uk = words.en;
+      var regions = ["italian", "french", "spanish", "japanese"];
+      var safe = (v) => String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+      var part = (s, re) => {
+        const m = re.exec(s);
+        if (!m) throw new Error("Expected home component " + re);
+        return m[1];
+      };
+      function localToday() {
+        const slot = document.querySelector("[data-home-hodie]");
+        const daily = window.TabeliaHodieDaily;
+        if (!slot || !daily) return;
+        const pool = JSON.parse(document.getElementById("home-hodie-pool").textContent);
+        const now = /* @__PURE__ */ new Date();
+        const chosen = daily.choose(pool, daily.dayIndexOf(now), "");
+        if (!chosen) return;
+        const link = slot.querySelector("a");
+        link.href = slot.dataset.homeHodie + chosen.slug + "/";
+        link.dataset.hodieSlug = chosen.slug;
+        const photo = slot.querySelector("img");
+        photo.src = chosen.photo;
+        photo.alt = chosen.title;
+        for (const k of ["title", "course", "time", "note"]) slot.querySelector(".hodie-today-" + k).textContent = chosen[k === "course" ? "region" : k];
+        slot.querySelector(".hodie-today-date").textContent = now.toLocaleDateString(document.documentElement.lang, { weekday: "short", month: "short", day: "numeric" });
+      }
+      var time = (value) => {
+        const [, hours, minutes] = /^PT(?:(\d+)H)?(?:(\d+)M)?$/.exec(value || "") || [];
+        return [hours && hours + " h", minutes && minutes + " min"].filter(Boolean).join(" ");
+      };
+      function dailyCard(read, root, menu, t) {
+        const pool = [];
+        for (const { slug, cuisine, course } of JSON.parse(read("recipes/hodie-daily.json")).recipes) {
+          if (!menu.has(slug)) continue;
+          const entry = menu.get(slug);
+          const page = read(root.slice(1) + slug + "/index.html");
+          const recipe = Array.from(page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), (m) => JSON.parse(m[1])).find((item) => item["@type"] === "Recipe");
+          if (!recipe || !entry.hero || !recipe.name) continue;
+          pool.push({ slug, cuisine, course, photo: entry.hero, title: recipe.name, time: time(recipe.totalTime), region: t.regions[regions.indexOf(cuisine.toLowerCase())], note: recipe.description || "" });
+        }
+        if (!pool.length) throw new Error("No local Hodie candidate in " + root);
+        const first = pool[0];
+        return `<div id="hodie" class="hodie-today home-hodie" data-home-hodie="${root}">
+    <a class="hodie-today-card" href="${root}${first.slug}/" data-hodie-slug="${first.slug}">
+      <span class="hodie-today-media"><img src="${safe(first.photo)}" alt="${safe(first.title)}" width="720" height="480" loading="lazy" decoding="async"></span>
+      <span class="hodie-today-body">
+        <span class="hodie-today-eyebrow"><span class="hodie-name" lang="la">Hodie</span><span class="hodie-gloss">${t.today}</span><span class="hodie-today-date"></span></span>
+        <span class="hodie-today-course">${first.region}</span><span class="hodie-today-title">${safe(first.title)}</span>
+        <span class="hodie-today-time">${first.time}</span><span class="hodie-today-note">${safe(first.note)}</span>
+      </span>
+    </a>
+  </div>
+  <script type="application/json" id="home-hodie-pool">${JSON.stringify(pool).replaceAll("<", "\\u003c")}</script>
+  <script src="/recipes/hodie-daily.js" defer></script>
+  <script>document.addEventListener('DOMContentLoaded',${localToday.toString()},{once:true});</script>`;
+      }
+      module.exports = function home(html, market, read) {
+        if (market === "ja") return html.includes('id="hodie"') ? html : html.replace('<div class="hodie-today home-hodie"', '<div id="hodie" class="hodie-today home-hodie"');
+        const jp = read("index.html");
+        const t = words[market];
+        const folder = "/" + market + "/";
+        const recipes = folder + ({ it: "ricette", fr: "recettes", es: "recetas" }[market] || "recipes") + "/";
+        const articles = folder + ({ it: "articoli", es: "articulos" }[market] || "articles") + "/";
+        const collections = folder + ({ it: "speciali", fr: "dossiers", es: "especiales" }[market] || "collections") + "/";
+        const holiday = { en: "/en/recipes/japanese/feature/oshogatsu/", it: "/it/ricette/giapponesi/speciali/capodanno/" }[market] || collections + "japanese/oshogatsu/";
+        const page = (url) => read(url.slice(1) + "index.html");
+        const menu = /* @__PURE__ */ new Map();
+        for (const row of JSON.parse(read("recipes/search-index.json"))) {
+          try {
+            if (page(recipes + row.slug + "/")) menu.set(row.slug, row);
+          } catch (e) {
+            if (e.code !== "ENOENT") throw e;
+          }
+        }
+        const arrow = part(jp, /(<svg class="link-arrow"[\s\S]*?<\/svg>)/);
+        const more = (href, text) => `<a class="home-more-link" href="${href}">${text}${arrow}</a>`;
+        const cards = Array.from(jp.matchAll(/<a class="cuisine-card" href="\/recipes\/([a-z]+)\/"[\s\S]*?<\/a>/g), ([card, code]) => {
+          const i = regions.indexOf(code);
+          const count = Array.from(menu.values()).filter((v) => v.cuisineCode.toLowerCase() === code).length;
+          if (!count) throw new Error("No recipes for " + market + " " + code);
+          return card.replace(">\u548C\u98DF<", ">Washoku<").replace(/href="[^"]+"/, 'href="' + recipes + "?cuisine=" + code + '"').replace(/aria-label="[^"]+"/, 'aria-label="' + t.regions[i] + '"').replace(/(class="cuisine-card-title">)[^<]*/, "$1" + t.regions[i]).replace(/(class="cuisine-card-tagline">)[^<]*/, "$1" + t.notes[i]).replace(/(class="cuisine-card-count">)[^<]*/, "$1" + count + " " + t.recipes + " ");
+        });
+        if (cards.length !== 4) throw new Error("Expected four cuisine cards");
+        const featured = Array.from(jp.matchAll(/<a class="home-article" href="\/articles\/([a-z0-9-]+)\/">[\s\S]*?<\/a>/g), ([card, slug]) => {
+          const url = articles + slug + "/";
+          const article = page(url);
+          const labels = part(article, /<p class="eyebrow">([^<]+)<\/p>/).split(" \xB7 ");
+          const title = part(article, /<h1[^>]*>([^<]+)<\/h1>/);
+          const lead = part(article, /<p class="learn-tagline">([^<]+)<\/p>/);
+          return `<a class="home-article" href="${url}">${part(card, /(<img [^>]+>)/)}
+      <span class="home-article-labels">${labels.map((l) => "<span>" + l + "</span>").join("")}</span>
+      <strong class="home-article-title">${title}</strong><span class="home-article-tagline">${lead}</span></a>`;
+        });
+        const series = Array.from(jp.matchAll(/class="home-series-link" href="\/articles\/series\/([a-z-]+)\/">\s*<span class="home-series-count">全(\d+)回/g), ([, slug, count]) => {
+          const url = articles + "series/" + slug + "/";
+          return `<a class="home-series-link" href="${url}"><span class="home-series-count">${count} ${t.lessons}</span><strong>${part(page(url), /<h1[^>]*>([^<]+)<\/h1>/)}</strong>${arrow}</a>`;
+        });
+        if (!featured.length || series.length !== 3) throw new Error("Missing articles or series on " + market);
+        const hero = part(jp, /(<a class="home-hero-image"[\s\S]*?<\/a>)/).replace('href="/recipes/', 'href="' + recipes).replace(/aria-label="[^"]+"/, 'aria-label="Spaghetti alla Carbonara"').replace(/alt="[^"]+"/, 'alt="Spaghetti alla Carbonara"').replace(/<small>[^<]+<\/small>/, "<small>" + t.carbonara + "</small>");
+        const badge = part(jp, /(<a href="https:\/\/apps.apple.com[^>]*class="appstore-badge"[\s\S]*?<\/a>)/).replace("apps.apple.com/jp/app", "apps.apple.com/app").replace("web_home_ja", "web_home_" + market);
+        let image = 0, caption = 0;
+        const shots = part(jp, /(<div class="home-app-shots">[\s\S]*?<\/div>)/).replace(/alt="[^"]+"/g, () => 'alt="Tabelia \xB7 ' + t.shots[image++] + '"').replace(/<figcaption>[^<]+<\/figcaption>/g, () => "<figcaption>" + t.shots[caption++] + "</figcaption>");
+        const us = (text) => market === "en" ? text.replaceAll("flavour", "flavor").replaceAll("colour", "color").replaceAll("favourites", "favorites") : text;
+        const about = { en: "/en/about/", uk: "/uk/about/", it: "/it/chi-siamo/" }[market];
+        const section = (key, kicker, title, href, text, body) => `<section class="home-section" aria-labelledby="home-${key}-title"><div class="section-heading-row"><div><p class="eyebrow">${kicker}</p><h2 id="home-${key}-title">${title}</h2></div>${more(href, text)}</div>${body}</section>`;
+        const main = `<main>
+    <section class="home-hero"><div class="home-hero-copy"><p class="eyebrow">TABELIA</p>
+      <h1>${t.hero}</h1><p class="home-hero-lead">${t.lead}</p>
+      <p><a class="text-link" href="${holiday}">${t.holiday} <span aria-hidden="true">\u2192</span></a></p>
+    </div>${hero}</section>
+    ${dailyCard(read, recipes, menu, t)}
+    <p class="hodie-today-more"><a href="${collections}">${t.more}</a></p>
+    ${section("recipes", "RECIPES", menu.size + " " + t.recipes, recipes, t.all, '<div class="cuisine-grid">' + us(cards.join("")) + "</div>")}
+    ${section("articles", "ARTICLES", t.articles, articles, t.read, '<div class="home-article-grid">' + featured.join("") + '</div><nav class="home-series" aria-label="' + t.series + '">' + series.join("") + "</nav>")}
+    <section class="home-app" aria-labelledby="home-app-title"><div class="home-app-copy">
+      <p class="eyebrow">TABELIA APP</p><h2 id="home-app-title">${t.app}</h2>
+      <p>${t.appNote}</p>${badge}<p class="home-app-note">${t.free} \xB7 ${t.display}</p>
+    </div>${shots}</section>
+    <section class="home-philosophy" aria-labelledby="home-philosophy-title"><div class="home-philosophy-copy">
+      <p class="eyebrow">WHY TABELIA</p><h2 id="home-philosophy-title">${t.why}</h2>
+      <p>${us(t.philosophy)}</p>${about ? more(about, t.about) : more(collections, t.more)}
+    </div><ol class="home-values">${t.values.map(([heading, text], i) => `<li><span>0${i + 1}</span><div><strong>${heading}</strong><p>${us(text)}</p></div></li>`).join("")}</ol></section>
+  </main>`;
+        const assets = Array.from(jp.matchAll(/<link [^>]*rel="stylesheet"[^>]*>/g), (m) => m[0]).filter((tag) => !html.includes(tag)).join("\n");
+        return html.replace(/<body>/, '<body class="home-page">').replace("container container-recipe recipe-list-page", "container container-recipe").replace(/<main\b[^>]*>[\s\S]*?<\/main>/, () => main).replace("</head>", () => assets + "\n<style>.home-page #hodie{scroll-margin-top:8rem}.home-page .home-hero h1{overflow-wrap:break-word;text-wrap:balance}.home-page .home-hero-copy,.home-page .home-hero-image{min-width:0}.home-page .home-section .section-heading-row{flex-wrap:wrap;row-gap:.75rem}.home-page .home-series-link{flex-wrap:wrap}.home-page .home-series-link strong{flex-basis:10rem}.home-page .home-app-shots figcaption{overflow-wrap:anywhere}</style></head>");
+      };
+    }
+  });
+
+  // ../../scripts/lib/edition-catalog-layout.cjs
+  var require_edition_catalog_layout = __commonJS({
+    "../../scripts/lib/edition-catalog-layout.cjs"(exports, module) {
+      "use strict";
+      var texts = {
+        en: [
+          "Recipes",
+          "Traditional recipes,",
+          "in your kitchen.",
+          "Cook dishes from Italy, France, Spain and Japan with precise quantities and a guide to how each step should look, smell and feel.",
+          "recipes",
+          "Japanese New Year",
+          "Find a recipe",
+          "Search by dish or ingredient",
+          "Try carbonara, saffron or miso",
+          "Explore by cuisine",
+          "Choose a cuisine",
+          ["Italian cooking", "French cooking", "Spanish cooking", "Japanese cooking"],
+          ["From aperitivo to dolce, across the peninsula and its islands.", "Bistro classics, regional stews and the art of pastry.", "Rice by the coast, slow braises inland and tapas to share.", "Dashi, simmered dishes and the changing seasons."],
+          "Our editorial standard",
+          "What makes a Tabelia recipe?",
+          "We start with the way a dish is made in its home region. When a step takes time, we explain what happens as you wait.",
+          ["Regional roots", "Beyond the timer", "Ingredient swaps"],
+          ["Start with the ingredients and techniques of the place the dish comes from.", "Check the color, aroma and texture to decide when to move on.", "See how a locally available alternative changes the flavor or texture."],
+          "In season",
+          "What to cook now",
+          "Today\u2019s dish",
+          "All recipes",
+          "No matching recipes. Try another ingredient.",
+          "Breadcrumb"
+        ],
+        it: [
+          "Ricette",
+          "Ricette di tradizione,",
+          "nella tua cucina.",
+          "Dall\u2019Italia al Giappone, passando per Francia e Spagna. Oltre a dosi e tempi, scopri quale profumo, colore e consistenza cercare in ogni passaggio.",
+          "ricette",
+          "Capodanno giapponese",
+          "Trova una ricetta",
+          "Cerca per piatto o ingrediente",
+          "Prova con carbonara, zafferano o miso",
+          "Cucine del mondo",
+          "Scegli una cucina",
+          ["Italia", "Cucina francese", "Cucina spagnola", "Cucina giapponese"],
+          ["Dall\u2019aperitivo al dolce, lungo la penisola e nelle isole.", "Piatti da bistrot, stufati regionali e grandi classici della pasticceria.", "Risi della costa, stufati dell\u2019entroterra e tapas da condividere.", "Brodo dashi, cotture lente e sapori di stagione."],
+          "Il metodo di Tabelia",
+          "Come nasce una ricetta",
+          "Partiamo dalla cucina del territorio. Se un passaggio richiede tempo, spieghiamo cosa cambia durante l\u2019attesa.",
+          ["Il territorio", "Oltre i minuti", "Le sostituzioni"],
+          ["Usiamo come riferimento ingredienti e tecniche del luogo d\u2019origine.", "Colore, profumo e consistenza aiutano a capire quando proseguire.", "Indichiamo come cambia il piatto con ingredienti reperibili in Italia."],
+          "Di stagione",
+          "Cosa cucinare adesso",
+          "Il piatto di oggi",
+          "Tutte le ricette",
+          "Nessuna ricetta trovata. Prova con un altro ingrediente.",
+          "Percorso"
+        ],
+        fr: [
+          "Recettes",
+          "Recettes de tradition,",
+          "chez vous.",
+          "Explorez les cuisines italienne, fran\xE7aise, espagnole et japonaise. Les quantit\xE9s et les temps de cuisson s\u2019accompagnent de rep\xE8res de couleur, de parfum et de texture.",
+          "recettes",
+          "Nouvel An japonais",
+          "Trouver une recette",
+          "Chercher par plat ou ingr\xE9dient",
+          "Carbonara, safran, miso\u2026",
+          "Cuisines du monde",
+          "Choisir une cuisine",
+          ["Cuisine italienne", "France", "Cuisine espagnole", "Cuisine japonaise"],
+          ["De l\u2019aperitivo au dolce, de la p\xE9ninsule aux \xEEles.", "Classiques du bistrot, mijot\xE9s r\xE9gionaux et p\xE2tisseries.", "Riz du littoral, rago\xFBts de l\u2019int\xE9rieur et tapas \xE0 partager.", "Bouillon dashi, plats mijot\xE9s et saveurs de saison."],
+          "Notre d\xE9marche",
+          "Comment nous \xE9crivons nos recettes",
+          "Nous partons des usages de la r\xE9gion d\u2019origine. Quand une \xE9tape demande du temps, nous expliquons ce qui se passe pendant cette attente.",
+          ["Le terroir", "Au-del\xE0 du minuteur", "Les substitutions"],
+          ["Les ingr\xE9dients et gestes de la r\xE9gion servent de r\xE9f\xE9rence.", "La couleur, le parfum et la texture indiquent quand passer \xE0 la suite.", "Nous pr\xE9cisons comment un produit disponible en France modifie le go\xFBt ou la texture."],
+          "De saison",
+          "Que cuisiner en ce moment ?",
+          "Le plat du jour",
+          "Toutes les recettes",
+          "Aucun r\xE9sultat. Essayez un autre ingr\xE9dient.",
+          "Fil d\u2019Ariane"
+        ],
+        es: [
+          "Recetas",
+          "Recetas de siempre,",
+          "en tu cocina.",
+          "Descubre las cocinas de Italia, Francia, Espa\xF1a y Jap\xF3n. Junto a las cantidades y los tiempos, te indicamos qu\xE9 color, aroma y textura buscar en cada paso.",
+          "recetas",
+          "A\xF1o Nuevo japon\xE9s",
+          "Buscar una receta",
+          "Busca por plato o ingrediente",
+          "Prueba con carbonara, azafr\xE1n o miso",
+          "Cocinas del mundo",
+          "Elige una cocina",
+          ["Cocina italiana", "Cocina francesa", "Espa\xF1a", "Cocina japonesa"],
+          ["Del aperitivo al dolce, por la pen\xEDnsula y las islas.", "Cl\xE1sicos de bistr\xF3, guisos regionales y reposter\xEDa.", "Arroces de la costa, guisos de interior y tapas para compartir.", "Caldo dashi, guisos y sabores de temporada."],
+          "Nuestro criterio",
+          "C\xF3mo preparamos las recetas",
+          "Partimos de la forma de cocinar de la regi\xF3n de origen. Si un paso lleva tiempo, explicamos qu\xE9 cambia durante la espera.",
+          ["El origen", "M\xE1s all\xE1 del reloj", "Las alternativas"],
+          ["Tomamos como referencia los ingredientes y las t\xE9cnicas de cada lugar.", "El color, el aroma y la textura indican cu\xE1ndo seguir con el siguiente paso.", "Explicamos c\xF3mo cambia el resultado al usar ingredientes disponibles en Espa\xF1a."],
+          "De temporada",
+          "Qu\xE9 cocinar ahora",
+          "El plato de hoy",
+          "Todas las recetas",
+          "No hay resultados. Prueba con otro ingrediente.",
+          "Ruta de navegaci\xF3n"
+        ]
+      };
+      texts.uk = texts.en.map((v) => Array.isArray(v) ? v.map((s) => s.replace("color", "colour").replace("flavor", "flavour")) : v);
+      var escape = (v) => String(v).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+      var safe = (v) => JSON.stringify(v).replaceAll("<", "\\u003c");
+      var courseNames = {
+        antipasto: "Antipasti",
+        primo: "Primi piatti",
+        secondo: "Secondi piatti",
+        contorno: "Contorni",
+        dolce: "Dolci",
+        entree: "Entr\xE9es",
+        plat: "Plats",
+        accompagnement: "Accompagnements",
+        dessert: "Desserts",
+        entrante: "Entrantes",
+        "primer-plato": "Primeros platos",
+        "segundo-plato": "Segundos platos",
+        guarnicion: "Guarniciones",
+        postre: "Postres",
+        sakizuke: "Sakizuke",
+        wanmono: "Wanmono",
+        tsukuri: "Tsukuri",
+        yakimono: "Yakimono",
+        nimono: "Nimono",
+        agemono: "Agemono",
+        shokuji: "Shokuji"
+      };
+      var regionNames = {
+        italian: { nord: "Italia settentrionale", centro: "Italia centrale", sud: "Italia meridionale", isole: "Italia insulare" },
+        french: { "nord-est": "Alsace et Nord-Est", ouest: "Bretagne et Ouest", centre: "Paris et Centre", "centre-est": "Lyon et Bourgogne", "sud-ouest": "Pays basque et Sud-Ouest", "sud-est": "Provence et Sud-Est" },
+        spanish: { noroeste: "Galicia y noroeste", norte: "Pa\xEDs Vasco y norte", noreste: "Catalu\xF1a y noreste", levante: "Valencia y Levante", centro: "Madrid e interior", sur: "Andaluc\xEDa y sur", baleares: "Islas Baleares", canarias: "Islas Canarias" },
+        japanese: { "hokkaido-tohoku": "Hokkaid\u014D \xB7 T\u014Dhoku", kanto: "Kant\u014D", "hokuriku-koshinetsu": "Hokuriku \xB7 K\u014Dshin\u2019etsu", tokai: "T\u014Dkai", kinki: "Kinki", "chugoku-shikoku": "Ch\u016Bgoku \xB7 Shikoku", "kyushu-okinawa": "Ky\u016Bsh\u016B \xB7 Okinawa" }
+      };
+      var facetTitles = {
+        en: ["Browse by course", "Browse by region"],
+        uk: ["Browse by course", "Browse by region"],
+        it: ["Scegli per portata", "Scegli per regione"],
+        fr: ["Par service", "Par r\xE9gion"],
+        es: ["Por tipo de plato", "Por regi\xF3n"]
+      };
+      function facets(read, base, m, key, rows, unit) {
+        const path = "recipes/" + key + "/";
+        const jp = read(path + "index.html");
+        return ["course", "region"].map((type, i) => {
+          const cards = [];
+          for (const [, slug] of jp.matchAll(new RegExp('<a class="' + type + '-card" href="/' + path + type + '/([a-z-]+)/"', "g"))) {
+            const name = type === "course" ? courseNames[slug] : regionNames[key][slug];
+            if (!name) throw Error("Missing catalogue label " + key + "/" + slug);
+            let matches;
+            if (type === "course") matches = rows.filter((row) => row.course === slug);
+            else {
+              const source = read(path + "region/" + slug + "/index.html");
+              const ids = new Set(Array.from(source.matchAll(/<a class="recipe-card" href="\/recipes\/([a-z0-9-]+)\/"/g), (a) => a[1]));
+              matches = rows.filter((row) => ids.has(row.slug));
+              for (const row of matches) row.regions.push(slug);
+            }
+            if (!matches.length) continue;
+            const href = base + "?cuisine=" + key + "&amp;" + type + "=" + slug + "#recipe-results";
+            cards.push('<a class="' + type + '-card" href="' + href + '" data-facet="' + type + '" data-value="' + slug + '"><span class="' + type + `-card-photo" style="background-image:url('` + matches[0].photo + `')" role="img" aria-label="` + name + '"></span><span class="' + type + '-card-body"><span class="' + type + '-card-title">' + name + '</span><span class="' + type + '-card-count">' + matches.length + " " + unit + ' <span aria-hidden="true">\u2192</span></span></span></a>');
+          }
+          if (!cards.length) return "";
+          return '<section class="hub-section" data-category="' + key + '" hidden><div class="hub-section-heading"><h2>' + facetTitles[m][i] + '</h2></div><div class="' + type + '-grid">' + cards.join("") + "</div></section>";
+        }).join("");
+      }
+      function browse(config) {
+        const main = document.querySelector("main[data-recipe-catalog]");
+        const params = new URLSearchParams(location.search);
+        const selected = params.get("cuisine");
+        const filter = config.keys.includes(selected) ? selected : "";
+        const input = main.querySelector("[data-catalog-query]");
+        const cards = Array.from(main.querySelectorAll("[data-catalog-item]"));
+        const fold = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/œ/g, "oe").replace(/[’']/g, "").trim();
+        const items = cards.map((card) => ({ card, text: fold([card.textContent, card.dataset.ingredients, card.pathname.replace(/-/g, " ")].join(" ")) }));
+        const links = main.querySelectorAll(".hub-quick-links a");
+        const count = main.querySelector("[data-result-count]");
+        const term = params.get("q") || "";
+        input.value = term;
+        let facet;
+        if (filter) {
+          facet = Array.from(main.querySelectorAll('[data-category="' + filter + '"] [data-facet]')).find((a) => params.get(a.dataset.facet) === a.dataset.value);
+          if (facet) facet.setAttribute("aria-current", "page");
+          const anchor = main.querySelector('[data-choice="' + filter + '"]');
+          const title = anchor.querySelector(".cuisine-card-title").textContent;
+          main.querySelector("h1 .recipe-hub-title-line").textContent = title;
+          main.querySelector(".recipe-hub-title-accent").hidden = true;
+          main.querySelector("[data-intro]").textContent = anchor.querySelector(".cuisine-card-tagline").textContent;
+          main.querySelector(".recipe-hub-stat strong").textContent = cards.filter((a) => a.dataset.cuisine === filter).length;
+          main.querySelector(".recipe-hub-visual").innerHTML = anchor.querySelector("template").innerHTML;
+          main.querySelector(".recipe-hub-visual").href = anchor.dataset.first;
+          main.querySelector("[data-new-year]").hidden = filter !== "japanese";
+          main.querySelector("[data-list-title]").textContent = facet ? title + " \xB7 " + facet.querySelector("." + facet.dataset.facet + "-card-title").textContent : title;
+          links.forEach((a) => a.toggleAttribute("data-selected", a.dataset.country === filter));
+          document.querySelectorAll(".language-options a").forEach((a) => {
+            if (a.pathname === "/recipes/") a.href = "/recipes/" + filter + "/" + (facet ? facet.dataset.facet + "/" + facet.dataset.value + "/" : "");
+            else if (/^\/(en|uk|it|fr|es)\/(recipes|ricette|recettes|recetas)\/$/.test(a.pathname)) a.search = "?cuisine=" + filter + (facet ? "&" + facet.dataset.facet + "=" + facet.dataset.value : "");
+          });
+        }
+        function show() {
+          const q = fold(input.value);
+          let total = 0;
+          for (const item of items) {
+            item.card.hidden = !!filter && item.card.dataset.cuisine !== filter || facet && !item.card.dataset[facet.dataset.facet].split(" ").includes(facet.dataset.value) || !item.text.includes(q);
+            if (!item.card.hidden) total++;
+          }
+          main.querySelectorAll("[data-overview]").forEach((el) => {
+            el.hidden = !!filter || !!q;
+          });
+          main.querySelectorAll("[data-category]").forEach((el) => {
+            el.hidden = !!q || el.dataset.category !== filter;
+          });
+          count.textContent = total ? String(total) : config.empty;
+        }
+        input.addEventListener("input", show);
+        show();
+        if (term) main.querySelector(".hub-discovery").scrollIntoView();
+        const now = /* @__PURE__ */ new Date();
+        const seasonal = main.querySelector("[data-seasonal]");
+        const index = new Map(cards.map((card) => [card.dataset.catalogItem, card]));
+        const available = (config.months[now.getMonth() + 1] || []).filter((s) => index.has(s));
+        const copy = (card) => {
+          const node = card.cloneNode(true);
+          node.hidden = false;
+          node.removeAttribute("data-catalog-item");
+          return node;
+        };
+        if (available.length) {
+          const start = (now.getDate() - 1) % available.length;
+          seasonal.replaceChildren(...available.slice(start).concat(available.slice(0, start)).slice(0, 6).map((s) => copy(index.get(s))));
+        }
+        function daily() {
+          const core = window.TabeliaHodieCore;
+          if (!core) return;
+          const pick = core.chooseHodie(config.pool, core.hodieDayIndexOf(now));
+          if (!pick || !index.has(pick.slug)) return;
+          main.querySelector("[data-daily]").replaceChildren(copy(index.get(pick.slug)));
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", daily, { once: true });
+        else daily();
+      }
+      module.exports = function catalog(html, market, read) {
+        const m = market === "gb" ? "uk" : market;
+        const root = "/" + m + "/";
+        const base = root + ({ it: "ricette", fr: "recettes", es: "recetas" }[m] || "recipes") + "/";
+        const feature = root + { en: "recipes/japanese/feature/oshogatsu", it: "ricette/giapponesi/speciali/capodanno", uk: "collections/japanese/oshogatsu", fr: "dossiers/japanese/oshogatsu", es: "especiales/japanese/oshogatsu" }[m] + "/";
+        const [label, line, accent, lead, unit, newYear, find, search, placeholder, explore, choose, cuisines, taglines, standards, about, description, topics, notes, season, now, today, all, empty, breadcrumb] = texts[m];
+        const reference = read("recipes/index.html");
+        const source = JSON.parse(read("recipes/search-index.json"));
+        const bySlug = new Map(source.map((item) => [item.slug, item]));
+        const keys = ["italian", "french", "spanish", "japanese"];
+        const localized = /* @__PURE__ */ new Map();
+        if (m === "it" || m === "en" || m === "uk") {
+          for (const item of JSON.parse(read(base.slice(1) + "search-index.json"))) {
+            const text = [...item.names, ...item.ingredients, item.subtitle].join(" ");
+            localized.set(item.slug, { title: escape(item.title), terms: escape(text) });
+          }
+        }
+        const translated = new RegExp("^" + base + "([a-z0-9-]+)/$");
+        for (const [, url, attrs, inner] of html.matchAll(/<a class="recipe-card" href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g)) {
+          const slug = url.match(translated)?.[1];
+          const title = inner.match(/class="recipe-card-title">([^<]+)<\/span>/)?.[1];
+          if (slug && title && !localized.has(slug)) localized.set(slug, { title, terms: attrs.match(/data-ingredients="([^"]*)"/)?.[1] || "" });
+        }
+        const rows = Array.from(localized, ([slug, data]) => {
+          const original = bySlug.get(slug);
+          if (!original) throw Error("Unknown recipe " + slug);
+          const country = original.cuisineCode.toLowerCase();
+          if (!keys.includes(country)) throw Error("Unknown cuisine " + country);
+          const photo = escape(original.hero);
+          const href = base + slug + "/";
+          const title = data.title;
+          const thumb = '<img src="' + photo + '" width="640" height="480" loading="lazy" alt="">';
+          const body = thumb + '<span class="recipe-card-title">' + title + "</span>";
+          const card = '<a class="recipe-card" href="' + href + '" data-catalog-item="' + slug + '" data-cuisine="' + country + '" data-ingredients="' + data.terms + '">' + body + "</a>";
+          const visual = '<img src="' + photo + '" width="640" height="480" decoding="async" fetchpriority="high" alt=""><span><strong>' + title + "</strong></span>";
+          return { slug, href, country, card, visual, course: original.course, photo, regions: [] };
+        });
+        if (!rows.length) throw Error("Empty catalogue " + market);
+        const mainHero = reference.match(/class="recipe-hub-visual" href="\/recipes\/([^/]+)\//)?.[1];
+        const hero = rows.find((r) => r.slug === mainHero) || rows[0];
+        const byCountry = keys.map((key, i) => {
+          const match = reference.match(new RegExp('<a class="cuisine-card" href="/recipes/' + key + '/"([\\s\\S]*?)</a>'));
+          if (!match) throw Error("Missing country card " + key);
+          const original = match[1];
+          const dishes = rows.filter((r) => r.country === key);
+          const first = dishes[0];
+          const visual = original.match(/<span class="cuisine-card-visual".*?<\/span>/)[0].replace(/aria-label="[^"]*"/, 'aria-label="' + cuisines[i] + '"');
+          const native = original.match(/class="cuisine-card-native">([^<]+)/)[1];
+          const href = base + "?cuisine=" + key;
+          const link = '<a href="' + href + '" data-country="' + key + '">' + cuisines[i] + "</a>";
+          const card = '<a class="cuisine-card" href="' + href + '" data-choice="' + key + '" data-first="' + first.href + '" ' + original.match(/style="[^"]+"/)[0] + ">" + visual + '<span class="cuisine-card-body"><span class="cuisine-card-ribbon" aria-hidden="true"></span><span class="cuisine-card-native">' + native + '</span><span class="cuisine-card-title">' + cuisines[i] + '</span><span class="cuisine-card-tagline">' + taglines[i] + '</span><span class="cuisine-card-count">' + dishes.length + " " + unit + ' <span aria-hidden="true">\u2192</span></span></span><template>' + first.visual + "</template></a>";
+          return { card, link, facets: facets(read, base, m, key, dishes, unit) };
+        });
+        const months = JSON.parse(reference.match(/id="hub-seasonal-data">([\s\S]*?)<\/script>/)[1]).months;
+        const pool = JSON.parse(read("recipes/hodie-daily.json")).recipes.filter((r) => localized.has(r.slug)).map(({ slug, cuisine, course }) => ({ slug, cuisine, course }));
+        const config = { keys, empty, months, pool };
+        const heading = (k, t) => '<div class="hub-section-heading"><div><p class="eyebrow">' + k + "</p><h2>" + t + "</h2></div></div>";
+        const block = `<main data-recipe-catalog>
+    <nav class="breadcrumb" aria-label="${breadcrumb}"><a href="${root}">Tabelia</a> / ${label}</nav>
+    <section class="recipe-hub-hero">
+      <div class="recipe-hub-copy"><p class="eyebrow">TABELIA \xB7 ${label.toUpperCase()}</p>
+        <h1><span class="recipe-hub-title-line">${line}</span> <span class="recipe-hub-title-line recipe-hub-title-accent">${accent}</span></h1>
+        <p data-intro>${lead}</p>
+        <p class="recipe-hub-stat"><strong>${rows.length}</strong><span>${unit}</span></p>
+        <p data-new-year><a class="text-link" href="${feature}">${newYear} <span aria-hidden="true">\u2192</span></a></p>
+      </div>
+      <a class="recipe-hub-visual" href="${hero.href}">${hero.visual}</a>
+    </section>
+    <section class="hub-discovery" aria-labelledby="hub-search-title">
+      <div><p class="eyebrow">${find}</p><h2 id="hub-search-title">${search}</h2></div>
+      <div class="catalog-search" role="search"><input type="search" id="search" data-catalog-query class="header-search-input" placeholder="${placeholder}" autocomplete="off" aria-label="${search}"></div>
+      <nav class="hub-quick-links" aria-label="${choose}"><a href="${base}">${all}</a>${byCountry.map((c) => c.link).join("")}</nav>
+    </section>
+    <section class="hub-section" data-overview>${heading(explore, choose)}<div class="cuisine-grid">${byCountry.map((c) => c.card).join("")}</div></section>
+    <section class="hub-principles" data-overview>
+      <div class="hub-principles-copy"><p class="eyebrow">${standards}</p><h2>${about}</h2><p>${description}</p></div>
+      <ol class="hub-principle-list">${topics.map((t, i) => "<li><span>0" + (i + 1) + "</span><div><h3>" + t + "</h3><p>" + notes[i] + "</p></div></li>").join("")}</ol>
+    </section>
+    <section class="hub-section hub-feature-section" data-overview>${heading(season, now)}<div class="recipe-grid" data-seasonal></div></section>
+    <section class="hub-section hodie-section" data-overview>${heading("Hodie", today)}<div class="recipe-grid" data-daily></div></section>
+    ${byCountry.map((c) => c.facets).join("")}
+    <section class="hub-section" id="recipe-results"><div class="hub-section-heading"><h2 data-list-title>${all}</h2><output aria-live="polite" data-result-count>${rows.length}</output></div>
+      <div class="recipe-grid">${rows.map((r) => r.card.replace("data-catalog-item=", 'data-course="' + r.course + '" data-region="' + r.regions.join(" ") + '" data-catalog-item=')).join("")}</div>
+    </section>
+    <script src="/recipes/hodie-daily.js" defer></script><script>(${browse.toString()})(${safe(config)})</script>
+  </main>`;
+        const css = `<style>
+    [data-recipe-catalog] [hidden], [data-overview]:has([data-seasonal]:empty), [data-overview]:has([data-daily]:empty) {display:none!important}
+    [data-recipe-catalog] .recipe-hub-title-line {white-space:normal;text-wrap:balance}
+    [data-recipe-catalog] .hub-quick-links a[data-selected] {border-color:currentColor;color:inherit;background:transparent}
+    [data-recipe-catalog] .catalog-search input {width:100%;min-height:54px;border:0;padding:.7rem 1.1rem;scroll-margin-top:9rem}
+    [data-recipe-catalog] .hub-discovery>* {min-width:0}
+    [data-recipe-catalog] [data-daily] {display:block;max-width:40rem}
+    [data-recipe-catalog] #recipe-results {scroll-margin-top:8rem}
+    [data-recipe-catalog] [data-facet][aria-current] {outline:2px solid currentColor;outline-offset:.25rem}
+    [data-recipe-catalog] .recipe-card-title {overflow-wrap:anywhere}
+  </style>`;
+        if (!html.includes("<main>")) throw Error("Unexpected catalogue layout " + base);
+        return html.replace(/<main>[\s\S]*?<\/main>/, () => block).replace("container-recipe recipe-list-page", "container-recipe recipe-hub-page").replace("</head>", () => css + "</head>");
+      };
+    }
+  });
+
+  // ../../scripts/lib/edition-detail-layout.cjs
+  var require_edition_detail_layout = __commonJS({
+    "../../scripts/lib/edition-detail-layout.cjs"(exports, module) {
+      "use strict";
+      var roots = { en: "en/recipes", uk: "uk/recipes", it: "it/ricette", fr: "fr/recettes", es: "es/recetas" };
+      var english = {
+        recipes: "Recipes",
+        authentic: "Authentic recipe",
+        difficulty: "Difficulty",
+        total: "Total",
+        serves: "Serves",
+        prep: "Prep",
+        cook: "Cook",
+        wait: "Rest",
+        save: "Want to cook",
+        by: "Tabelia Editorial Team",
+        score: "Authenticity",
+        scoreNote: "The score is for the original ingredients and method. Substitutions can change the flavour or texture.",
+        share: "Share this recipe",
+        copy: "Copy link",
+        copied: "Link copied",
+        failed: "Select and copy the link",
+        more: "Related recipes",
+        trivia: "Did you know?",
+        italian: "Italian cuisine",
+        japanese: "Japanese cuisine",
+        spanish: "Spanish cuisine",
+        french: "French cuisine"
+      };
+      var words = {
+        en: { ...english, scoreNote: english.scoreNote.replace("flavour", "flavor") },
+        uk: english,
+        it: {
+          recipes: "Ricette",
+          authentic: "Ricetta tradizionale",
+          difficulty: "Difficolt\xE0",
+          total: "Totale",
+          serves: "Porzioni",
+          prep: "Preparazione",
+          cook: "Cottura",
+          wait: "Riposo",
+          save: "Da provare",
+          by: "Redazione di Tabelia",
+          score: "Autenticit\xE0",
+          scoreNote: "Il punteggio si riferisce agli ingredienti e al procedimento originali. Le sostituzioni possono cambiare il sapore o la consistenza.",
+          share: "Condividi la ricetta",
+          copy: "Copia link",
+          copied: "Link copiato",
+          failed: "Seleziona e copia il link",
+          more: "Ricette correlate",
+          trivia: "Lo sapevi?",
+          italian: "Cucina italiana",
+          japanese: "Cucina giapponese",
+          spanish: "Cucina spagnola",
+          french: "Cucina francese"
+        },
+        fr: {
+          recipes: "Recettes",
+          authentic: "Recette traditionnelle",
+          difficulty: "Difficult\xE9",
+          total: "Total",
+          serves: "Personnes",
+          prep: "Pr\xE9paration",
+          cook: "Cuisson",
+          wait: "Repos",
+          save: "\xC0 essayer",
+          by: "La r\xE9daction de Tabelia",
+          score: "Authenticit\xE9",
+          scoreNote: "La note correspond aux ingr\xE9dients et \xE0 la m\xE9thode d\u2019origine. Une substitution peut modifier le go\xFBt ou la texture.",
+          share: "Partager la recette",
+          copy: "Copier le lien",
+          copied: "Lien copi\xE9",
+          failed: "S\xE9lectionnez et copiez le lien",
+          more: "Recettes associ\xE9es",
+          trivia: "Le saviez-vous ?",
+          italian: "Cuisine italienne",
+          japanese: "Cuisine japonaise",
+          spanish: "Cuisine espagnole",
+          french: "Cuisine fran\xE7aise"
+        },
+        es: {
+          recipes: "Recetas",
+          authentic: "Receta tradicional",
+          difficulty: "Dificultad",
+          total: "Total",
+          serves: "Raciones",
+          prep: "Preparaci\xF3n",
+          cook: "Cocci\xF3n",
+          wait: "Reposo",
+          save: "Quiero cocinarla",
+          by: "Redacci\xF3n de Tabelia",
+          score: "Autenticidad",
+          scoreNote: "La puntuaci\xF3n corresponde a los ingredientes y al m\xE9todo originales. Las sustituciones pueden cambiar el sabor o la textura.",
+          share: "Compartir la receta",
+          copy: "Copiar enlace",
+          copied: "Enlace copiado",
+          failed: "Selecciona y copia el enlace",
+          more: "Recetas relacionadas",
+          trivia: "\xBFSab\xEDas que\u2026?",
+          italian: "Cocina italiana",
+          japanese: "Cocina japonesa",
+          spanish: "Cocina espa\xF1ola",
+          french: "Cocina francesa"
+        }
+      };
+      function escape(value) {
+        return String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+      }
+      function schema(html) {
+        for (const [, text] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+          const item = JSON.parse(text);
+          if (item["@type"] === "Recipe") return item;
+        }
+      }
+      function minutes(time) {
+        const match = /^PT(?:(\d+)H)?(?:(\d+)M)?$/.exec(time);
+        return match ? Number(match[1] || 0) * 60 + Number(match[2] || 0) : null;
+      }
+      function duration(n) {
+        return [n >= 60 && Math.floor(n / 60) + " h", (n % 60 > 0 || !n) && n % 60 + " min"].filter(Boolean).join(" ");
+      }
+      function facts(data, stars, t) {
+        const total = minutes(data.totalTime), prep = minutes(data.prepTime), cook = minutes(data.cookTime);
+        const parts = prep !== null && cook !== null && prep + cook <= total ? [["prep", prep], ["cook", cook], ["inactive", total - prep - cook]].filter(([, n]) => n > 0) : [];
+        const rows = [
+          [t.total, duration(total), ""],
+          [t.difficulty, stars, ' class="recipe-facts-stars"'],
+          [t.serves, escape(data.recipeYield).replace(/^(\d+)\s+(?:servings?|persone|porzioni|personnes?|personas?|raciones)$/i, "$1"), " data-recipe-servings"]
+        ];
+        const cells = rows.map(([label2, v, attrs]) => '<div class="recipe-facts-cell"><dt>' + label2 + "</dt><dd" + attrs + ">" + v + "</dd></div>").join("");
+        const label = (k) => k === "inactive" ? t.wait : t[k];
+        const legend = parts.length > 1 ? '<div class="recipe-facts-bar" aria-hidden="true">' + parts.map(([k, n]) => '<span class="is-' + k + '" style="flex-grow:' + n + '"></span>').join("") + '</div><ul class="recipe-facts-legend">' + parts.map(([k, n]) => '<li class="is-' + k + '">' + label(k) + " " + duration(n) + "</li>").join("") + "</ul>" : "";
+        const chips = [[t.difficulty, stars], [t.total, duration(total)], ...parts.map(([k, n]) => [label(k), duration(n)]), [t.serves, rows[2][1]]];
+        return {
+          facts: '<div class="recipe-facts"><dl class="recipe-facts-row">' + cells + "</dl>" + legend + "</div>",
+          meta: '<div class="recipe-meta">' + chips.map(([k, v]) => '<span class="meta-chip"><span class="meta-chip-label">' + k + "</span>" + v + "</span>").join("") + "</div>"
+        };
+      }
+      var cardCache = /* @__PURE__ */ new Map();
+      function related(original, root, read, t) {
+        const section = original.match(/<section class="related-section">[\s\S]*?<\/section>/)?.[0] || "";
+        const cards = [];
+        const urls = /* @__PURE__ */ new Set();
+        for (const [, slug] of section.matchAll(/href="\/recipes\/([a-z0-9-]+)\/"/g)) {
+          const url = "/" + root + "/" + slug + "/";
+          if (urls.has(url)) continue;
+          urls.add(url);
+          if (!cardCache.has(url)) {
+            let page;
+            try {
+              page = read(url.slice(1) + "index.html");
+            } catch (err) {
+              if (err.code !== "ENOENT") throw err;
+            }
+            const data = page && schema(page);
+            const src = page?.match(/<img class="recipe-hero" src="([^"]+)"/)?.[1];
+            cardCache.set(url, data && src ? '<a class="recipe-card" href="' + url + '"><img class="recipe-card-photo" src="' + src + '" width="480" height="320" style="object-fit:cover;width:100%;height:auto;aspect-ratio:3/2" alt="" loading="lazy"><span class="recipe-card-title">' + escape(data.name) + "</span></a>" : "");
+          }
+          if (cardCache.get(url)) cards.push(cardCache.get(url));
+          if (cards.length === 3) break;
+        }
+        return cards.length ? '<section class="related-section"><div class="related-group"><h2>' + t.more + '</h2><div class="recipe-grid">' + cards.join("") + "</div></div></section>" : "";
+      }
+      module.exports = function detail(html, market, read, slug) {
+        if (!html.includes('class="recipe-article"') || html.includes("data-edition-detail")) return html;
+        const root = roots[market], t = words[market], data = schema(html);
+        if (!data || !root || !/^[a-z0-9-]+$/.test(slug)) throw Error("Invalid localized recipe " + market + " " + slug);
+        const original = read("recipes/" + slug + "/index.html");
+        const cuisine = original.match(/<nav class="breadcrumb"[\s\S]*?<\/nav>/)?.[0].match(/href="\/recipes\/(italian|japanese|french|spanish)\/"/)?.[1];
+        const stars = original.match(/class="recipe-facts-stars">([★☆]{5})</)?.[1];
+        if (!cuisine || !stars || minutes(data.totalTime) === null) throw Error("Missing recipe facts: " + slug);
+        const name = escape(data.name);
+        const existingCrumb = html.match(/<nav class="breadcrumb"[\s\S]*?<\/nav>/)?.[0];
+        const course = existingCrumb?.match(/<a href="\/[a-z]{2}\/(?:recipes|ricette)\/(?:course|portata)\/[a-z-]+\/">[^<]+<\/a>/)?.[0];
+        const crumbs = '<nav class="breadcrumb" aria-label="' + t.recipes + '"><a href="/' + root + '/">' + t.recipes + '</a> / <a href="/' + root + "/?cuisine=" + cuisine + '">' + t[cuisine] + "</a> / " + (course ? course + " / " : "") + name + "</nav>";
+        const mobile = facts(data, stars, t);
+        const legacy = html.includes('class="recipe-facts"');
+        let h = html.replace(/<nav class="breadcrumb"[\s\S]*?<\/nav>/, "").replace('<article class="recipe-article">', () => crumbs + '<article class="recipe-article" data-edition-detail>');
+        h = h.replace("</head>", "<style>.recipe-article[data-edition-detail] .recipe-title,.recipe-article[data-edition-detail] .recipe-facts dd{overflow-wrap:anywhere;white-space:normal}.recipe-article[data-edition-detail] .recipe-facts-stars{white-space:nowrap}</style></head>");
+        if (legacy) return h.replace(/<div class="recipe-facts">[\s\S]*?<\/dl>(?:<div class="recipe-facts-bar"[\s\S]*?<\/ul>)?<\/div>/, () => mobile.facts);
+        const originalName = original.match(/class="recipe-title-original">([^<]+)</)?.[1];
+        const showOriginal = originalName && !/[ぁ-鿿]/.test(originalName) && originalName.toLowerCase() !== name.toLowerCase();
+        const title = showOriginal ? '<span class="recipe-title-original">' + originalName + '</span><span class="recipe-subtitle">' + name + "</span>" : '<span class="recipe-title-original">' + name + "</span>";
+        const save = original.match(/<button type="button" class="recipe-save"[^>]*>[\s\S]*?<\/button>/)?.[0];
+        const config = original.match(/<script type="application\/json" id="recipe-save-config">[^<]+<\/script>/)?.[0];
+        const button = save && config ? save.replace('data-locale="ja"', 'data-locale="' + (market === "uk" ? "en" : market) + '"').replace('data-number-locale="ja-JP"', 'data-number-locale="' + data.inLanguage + '"').replace(/<span class="recipe-save-label">[^<]+<\/span>/, '<span class="recipe-save-label">' + t.save + "</span>") : "";
+        if (button) h = h.replace("</body>", () => config + '<script src="/recipe-save.js" defer></script></body>');
+        h = h.replace(/<header class="recipe-heading">[\s\S]*?<\/header>/, () => '<header class="recipe-heading"><p class="eyebrow">' + t.authentic + '</p><h1 class="recipe-title display-serif">' + title + "</h1></header>" + mobile.facts + button).replace(/<div class="recipe-origin-body">\s*<p class="eyebrow">[^<]*<\/p>/, () => '<div class="recipe-origin-body">' + mobile.meta);
+        const byline = '<div class="recipe-byline"><span>' + t.by + "</span></div>";
+        const score = original.match(/class="authenticity-meter-value"[^>]*>(\d+)</)?.[1];
+        const meter = score ? '<section class="recipe-customizer" aria-labelledby="customizer-title"><div class="authenticity-meter"><span class="authenticity-meter-value">' + score + '</span><span class="authenticity-meter-unit">/ 100</span></div><div class="recipe-customizer-copy"><h2 id="customizer-title">' + t.score + "</h2><p>" + t.scoreNote + "</p></div></section>" : "";
+        h = h.replace('<nav class="recipe-jump-nav">', () => byline + meter + '<nav class="recipe-jump-nav">').replace(/(<div class="ingredients-heading"><h2>[^<]+)(<\/h2>)/, (_, start, end) => start + " (" + escape(data.recipeYield) + ")" + end);
+        const share = '<div class="recipe-share-end" data-section-sentinel="steps_end"><div class="recipe-share" data-recipe-share role="group" aria-label="' + t.share + '" data-share-title="' + name + '" data-share-url="' + escape(data.url) + '" data-share-slug="' + slug + '" data-share-locale="' + (market === "uk" ? "en" : market) + '" data-share-copy-label="' + t.copy + '" data-share-copied="' + t.copied + '" data-share-failed="' + t.failed + '"></div><script src="/recipe-share.js" defer></script></div>';
+        h = h.replace('<section class="recipe-story ', () => share + '<section class="recipe-story ');
+        h = h.replace(/(<div class="recipe-story-copy">)([\s\S]*?)(<\/div>\s*<\/section>)/, (_, start, body, end) => {
+          const paragraphs = body.match(/<p>[^<]*<\/p>/g);
+          if (!paragraphs || paragraphs.length < 2 || !body.endsWith(paragraphs.at(-1))) return _;
+          const trivia = paragraphs.at(-1);
+          return start + body.slice(0, -trivia.length) + end + '<aside class="recipe-trivia"><div class="chef-trivia-head"><img class="chef-avatar" src="/chef/chef-authen-tip.png" alt="Chef Authen" width="52" height="52" loading="lazy"><h2>' + t.trivia + "</h2></div>" + trivia + "</aside>";
+        });
+        const cards = related(original, root, read, t);
+        return h.replace('<section class="reviews-section"', () => cards + '<section class="reviews-section"');
+      };
+    }
+  });
+
+  // ../../scripts/lib/edition-page-layout.cjs
+  var require_edition_page_layout = __commonJS({
+    "../../scripts/lib/edition-page-layout.cjs"(exports, module) {
+      "use strict";
+      var fs = __require("node:fs");
+      var path = __require("node:path");
+      var home = require_edition_home_layout();
+      var catalog = require_edition_catalog_layout();
+      var detail = require_edition_detail_layout();
+      var copy = {
+        en: ["recipes", "collections", "articles", "Recipes", "Collections", "Articles", "Search recipes and ingredients", "All recipes", "Italian cooking", "French cooking", "Spanish cooking", "Japanese cooking", "For cooks who care about the details.", "About", "Support", "Privacy", "Terms", "Italy", "France", "Spain", "All topics", "Cooking basics", "Ingredients & tools", "Food & dining", "Daily life", "Festivals", "Crafts & trades", "Series", "All articles", "No matching articles.", "Clear filters", "More collections", "Lessons", "Topic", "Country", "Pages", "Cooking techniques, everyday meals, local traditions and the people behind them.", "All countries"],
+        it: ["ricette", "speciali", "articoli", "Ricette", "Speciali", "Articoli", "Cerca ricette e ingredienti", "Tutte le ricette", "Cucina italiana", "Cucina francese", "Cucina spagnola", "Cucina giapponese", "Per chi cucina con cura.", "Chi siamo", "Assistenza", "Privacy", "Condizioni", "Italia", "Francia", "Spagna", "Tutti i temi", "Basi di cucina", "Ingredienti e utensili", "Cibo e convivialit\xE0", "Vita quotidiana", "Feste", "Arti e mestieri", "Serie", "Tutti gli articoli", "Nessun articolo trovato.", "Azzera filtri", "Altri speciali", "Lezioni", "Tema", "Paese", "Pagine", "Tecniche di cucina, tradizioni locali e storie di chi le porta in tavola.", "Tutti i paesi"],
+        fr: ["recettes", "dossiers", "articles", "Recettes", "Dossiers", "Articles", "Rechercher une recette ou un ingr\xE9dient", "Toutes les recettes", "Cuisine italienne", "Cuisine fran\xE7aise", "Cuisine espagnole", "Cuisine japonaise", "Pour celles et ceux qui aiment prendre le temps de cuisiner.", "\xC0 propos", "Aide", "Confidentialit\xE9", "Conditions", "Italie", "France", "Espagne", "Tous les th\xE8mes", "Bases de la cuisine", "Ingr\xE9dients et ustensiles", "\xC0 table", "Vie quotidienne", "F\xEAtes", "Savoir-faire", "S\xE9ries", "Tous les articles", "Aucun article trouv\xE9.", "Effacer les filtres", "Autres dossiers", "Le\xE7ons", "Th\xE8me", "Pays", "Pages", "Les gestes en cuisine, les traditions locales et les histoires de celles et ceux qui les font vivre.", "Tous les pays"],
+        es: ["recetas", "especiales", "articulos", "Recetas", "Especiales", "Art\xEDculos", "Buscar recetas e ingredientes", "Todas las recetas", "Cocina italiana", "Cocina francesa", "Cocina espa\xF1ola", "Cocina japonesa", "Para quienes disfrutan cocinando con esmero.", "Sobre Tabelia", "Ayuda", "Privacidad", "Condiciones", "Italia", "Francia", "Espa\xF1a", "Todos los temas", "T\xE9cnicas b\xE1sicas", "Ingredientes y utensilios", "En la mesa", "Vida cotidiana", "Fiestas", "Artes y oficios", "Series", "Todos los art\xEDculos", "No hay art\xEDculos que coincidan.", "Borrar filtros", "Otros especiales", "Lecciones", "Tema", "Pa\xEDs", "P\xE1ginas", "T\xE9cnicas de cocina, costumbres locales e historias de quienes mantienen vivas las tradiciones.", "Todos los pa\xEDses"]
+      };
+      var cuisine = ["Italian", "French", "Spanish", "Japanese"];
+      var topics = ["basics", "ingredients-tools", "culture", "life-customs", "festivals", "crafts"];
+      var link = (url, label) => '<a href="' + url + '">' + label + "</a>";
+      var strip = (s) => s.replace(/<[^>]*>/g, "").trim();
+      var navbar = /<header class="site-header">[\s\S]*?<\/header>/;
+      var picker = /<details class="language-switcher">[\s\S]*?<\/details>\s*<script src="\/language-switcher.js" defer><\/script>/;
+      var part = (s, re) => {
+        const a = s.match(re);
+        if (!a) throw Error("Missing " + re);
+        return a[1] || a[0];
+      };
+      var asset = (s, href) => s.includes('href="' + href + '"') ? s : s.replace("</head>", '<link rel="stylesheet" href="' + href + '"></head>');
+      var crumb = (...parts) => '<nav class="breadcrumb">' + parts.join(" / ") + "</nav>";
+      function frame(source, ctx, counts) {
+        const { base, r, f, a, l, m } = ctx;
+        const header = part(source, navbar);
+        const brand = part(header, /<a href="\/" class="wordmark">[\s\S]*?<\/a>/).replace('href="/"', 'href="' + base + '"');
+        const search = part(header, /<a class="header-search [^>]+>[\s\S]*?<\/a>/).replaceAll("\u6599\u7406\u540D\u30FB\u6750\u6599\u540D\u3092\u691C\u7D22", l[6]).replace("/recipes/search/", r + "#search");
+        const today = { en: "Today\u2019s dish", uk: "Today\u2019s dish", it: "Il piatto del giorno", fr: "Le plat du jour", es: "El plato del d\xEDa" }[m];
+        const panel = part(header, /<details class="recipe-menu">[\s\S]*?<\/details>/).replace("\u30EC\u30B7\u30D4", l[3]).replace(/<a class="recipe-menu-row recipe-menu-hodie"[\s\S]*?<\/a>/, (row) => row.replace("/recipes/hodie/", base + "#hodie").replace("\u4ECA\u65E5\u4F5C\u308B", today).replace(/<span class="recipe-menu-count">.*?<\/span>/, "").replace('data-cuisine=""', "")).replace(/<a class="recipe-menu-row" data-cuisine="(\w+)"[^>]+>[\s\S]*?<\/a>/g, (row, c) => {
+          const i = cuisine.indexOf(c);
+          if (i < 0) throw Error("Unknown cuisine " + c);
+          return row.replace("data-cuisine=", "data-market-cuisine=").replace(/href="[^"]+"/, 'href="' + r + "?cuisine=" + c.toLowerCase() + '"').replace(/class="recipe-menu-label">[^<]*/, 'class="recipe-menu-label">' + l[i + 8]).replace(/class="recipe-menu-count">.*?<\/span>/, 'class="recipe-menu-count">' + counts[c] + "</span>");
+        }).replace("\u3059\u3079\u3066\u306E\u30EC\u30B7\u30D4", l[7]).replace('href="/recipes/"', 'href="' + r + '"').replace(/class="recipe-menu-total">[^<]+/, 'class="recipe-menu-total">' + counts.total);
+        const nav = '<nav class="site-nav">' + panel + link(f, l[4]) + link(a, l[5]) + "</nav>";
+        const about = ["uk", "en", "it"].includes(m) ? link(base + (m === "it" ? "chi-siamo/" : "about/"), l[13]) : "";
+        const footer = '<footer class="site-footer"><div class="footer-brand">' + brand + "<p>" + l[12] + '</p></div><nav class="footer-nav">' + link(r, l[3]) + link(f, l[4]) + link(a, l[5]) + about + link("/support/", l[14]) + link("/privacy/", l[15]) + link("/terms/", l[16]) + '</nav><p class="footer-copy">\xA9 2026 Tabelia</p></footer>';
+        return (html) => {
+          const language = part(html, picker);
+          let next = html.replace(navbar, () => '<header class="site-header">' + brand + search + nav + language + "</header>").replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, () => footer);
+          if (!next.includes('class="site-footer"')) next = next.replace("</main>", () => "</main>" + footer);
+          return asset(next, part(source, /<link[^>]*href="(https:\/\/fonts.googleapis.com\/css2[^"]+)"/));
+        };
+      }
+      function articleDirectory(html, { base, a, l, locale }, read) {
+        const master = read("articles/index.html");
+        const docs = /* @__PURE__ */ new Map();
+        function article(url) {
+          if (!docs.has(url)) docs.set(url, read(url.slice(1) + "index.html"));
+          return docs.get(url);
+        }
+        const categories = Object.fromEntries(topics.map((k, i) => [k, l[21 + i]]));
+        const countries = { Italian: l[17], French: l[18], Spanish: l[19], common: l[37] };
+        function chips(labels, key) {
+          return Object.entries(labels).map(([id, text]) => '<button type="button" class="article-chip' + (!id ? " is-active" : "") + '" data-filter-' + key + '="' + id + '" aria-pressed="' + !id + '">' + text + "</button>").join("");
+        }
+        const search = part(html, /<input type="search"[^>]*>/).replace('class="edition-search"', 'class="edition-search" data-reading-query');
+        const filters = search + '<div class="article-filters" data-article-filters><div class="article-filter-row" role="group" aria-label="' + l[33] + '">' + chips({ "": l[20], ...categories }, "category") + '</div><div class="article-filter-row" role="group" aria-label="' + l[34] + '">' + chips(countries, "cuisine") + "</div></div>";
+        const rows = Array.from(master.matchAll(/<article class="article-card" data-category="([^"]+)" data-cuisines="([^"]*)">[\s\S]*?<\/article>/g), ([block, topic, regions]) => {
+          const url = a + part(block, /href="\/articles\/([^"]+)"/);
+          const post = article(url);
+          const title = strip(part(post, /<h1[^>]*>([\s\S]*?)<\/h1>/));
+          const intro = strip(post.match(/<p class="learn-tagline">([\s\S]*?)<\/p>/)?.[1] || "");
+          const date = block.match(/datetime="([^"]+)"/)?.[1];
+          const formatted = date ? new Date(date).toLocaleDateString(locale, { dateStyle: "medium", timeZone: "Asia/Tokyo" }) : "";
+          const region = regions ? regions.split(",").map((c) => countries[c]).join(" \xB7 ") : countries.common;
+          return '<article class="article-card" data-category="' + topic + '" data-cuisines="' + regions + '"><a class="article-card-main" href="' + url + '"><span class="article-card-copy"><span class="article-card-labels"><span class="article-card-category">' + categories[topic] + '</span><span class="article-card-genre">' + region + '</span></span><strong class="article-card-title">' + title + '</strong><span class="article-card-tagline">' + intro + '</span><span class="article-card-meta">' + formatted + "</span></span>" + part(block, /<span class="article-card-thumbnail">[\s\S]*?<\/span>/) + "</a></article>";
+        });
+        const series = Array.from(master.matchAll(/<article class="article-series-card" data-series-card>[\s\S]*?<\/article>/g), ([block]) => {
+          const url = a + part(block, /href="\/articles\/([^"]+)"/);
+          const seriesPage = article(url);
+          const members = block.match(/<span hidden data-series-member[^>]*><\/span>/g) || [];
+          for (const [, href] of seriesPage.matchAll(/class="article-card-main" href="([^"]+)"/g)) article(href);
+          return '<article class="article-series-card" data-series-card><a href="' + url + '">' + part(block, /<img [^>]*>/) + '<span class="article-series-kicker">' + l[32] + " \xB7 " + members.length + '</span><strong class="article-series-title">' + strip(part(seriesPage, /<h1[^>]*>(.*?)<\/h1>/)) + '</strong><span class="article-series-description">' + strip(part(seriesPage, /<p class="recipe-index-lead">(.*?)<\/p>/)) + "</span></a>" + members.join("") + "</article>";
+        });
+        for (const [, url] of html.matchAll(/<a class="recipe-card" href="([^"]+)"/g)) if (!docs.has(url)) throw Error("Missing article " + url);
+        const body = crumb(link(base, "Tabelia"), l[5]) + '<p class="eyebrow">TABELIA</p><h1 class="page-title display-serif">' + l[5] + '</h1><p class="recipe-index-lead">' + l[36] + "</p>" + filters + '<div class="article-index-layout"><aside class="article-series-directory" data-series-directory><h2 class="article-section-heading">' + l[27] + '</h2><div class="article-series-rail">' + series.join("") + '</div></aside><div class="article-reading-directory"><section class="article-list"><h2 class="article-section-heading">' + l[28] + '</h2><p class="article-empty" data-article-empty hidden>' + l[29] + ' <button type="button" class="article-chip" data-filter-clear>' + l[31] + '</button></p><div class="article-rows" data-article-list>' + rows.join("") + '</div><nav class="article-pagination" data-article-pagination aria-label="' + l[35] + '" hidden></nav></section></div></div>';
+        return asset(html.replace(/<main>[\s\S]*?<\/main>/, () => "<main>" + body + '<script src="/articles/edition-filter.js" defer></script></main>'), "/articles/index.css");
+      }
+      function collection(html, { base, f, l }, url, cards) {
+        const index = url === f;
+        const title = strip(part(html, /<h1[^>]*>(.*?)<\/h1>/));
+        const trail = index ? crumb(link(base, "Tabelia"), l[4]) : crumb(link(base, "Tabelia"), link(f, l[4]), title);
+        html = html.replace("<main>", () => "<main>" + trail);
+        if (index) return html;
+        const related = cards.filter((c) => !c.includes('href="' + url + '"'));
+        if (related.length !== cards.length - 1) throw Error("Collection not indexed " + url);
+        return html.replace(
+          /<section class="feature-course-section"><h2>(.*?)<\/h2>/g,
+          '<section class="feature-course-section"><div class="hub-section-heading"><h2>$1</h2></div>'
+        ).replace("</main>", () => '<nav class="feature-crosslinks" aria-label="' + l[31] + '"><h2>' + l[31] + "</h2>" + related.map((c) => link(part(c, /href="([^"]+)"/), strip(c)).replace("<a ", '<a class="feature-crosslink" ')).join("") + "</nav></main>");
+      }
+      function applyLayouts(root) {
+        const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+        const write = (file, s) => fs.writeFileSync(path.join(root, file), s);
+        const live = (url) => fs.existsSync(path.join(root, url, "index.html"));
+        const filter = read("articles/filter.js").replace("function matches(card) {", 'function matches(card) { if (card.matches(".article-card") && !card.textContent.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().includes(query())) return false;').replace("var state = ", 'var input=document.querySelector("[data-reading-query]"); function query(){return input.value.trim().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase()} input.addEventListener("input",function(){state.page=1;apply()}); var state = ').replace("state.category = null;", "input.value=''; state.category = null;");
+        if (!filter.includes("query()") || !filter.includes("data-reading-query")) throw Error("Missing article filters");
+        write("articles/edition-filter.js", filter);
+        const source = read("index.html");
+        const recipes = JSON.parse(read("recipes/search-index.json"));
+        const folders = { en: "en-US", it: "it-IT", uk: "en-GB", fr: "fr-FR", es: "es-ES" };
+        for (const [m, locale] of Object.entries(folders)) {
+          let visit2 = function(dir) {
+            for (const item of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
+              const file = dir + "/" + item.name;
+              if (item.isDirectory()) {
+                visit2(file);
+                continue;
+              }
+              if (item.name !== "index.html") continue;
+              const url = "/" + file.slice(0, -10);
+              let h = read(file), kind = "other";
+              if (!h.includes('class="language-switcher"')) continue;
+              if (url === base) {
+                h = home(h, m, read);
+                kind = "home";
+              } else if (url === r) {
+                h = catalog(h, m, read);
+                kind = "catalog";
+              } else if (url === a) {
+                h = articleDirectory(h, ctx, read);
+                kind = "directory";
+              } else if (url === f || sets.has(url)) {
+                h = collection(h, ctx, url, cards);
+                kind = "collection";
+              } else if (recipeUrls.has(url)) {
+                h = detail(h, m, read, recipeUrls.get(url));
+                kind = "recipe";
+              } else if (url.startsWith(a)) {
+                const series = url.includes("/series/");
+                kind = series ? "series" : "article";
+                if (!series) h = h.replace('class="container container-recipe recipe-list-page"', 'class="container"');
+                if (!h.includes('class="breadcrumb"')) h = h.replace("<main>", () => "<main>" + crumb(link(base, "Tabelia"), link(a, l[5]), strip(part(h, /<h1[^>]*>([\s\S]*?)<\/h1>/))));
+                if (!series && !h.includes("data-article-share")) {
+                  const [share, copyLabel, copied, failed] = { it: ["Condividi", "Copia il link", "Link copiato", "Copia il link manualmente"], fr: ["Partager", "Copier le lien", "Lien copi\xE9", "Copiez le lien manuellement"], es: ["Compartir", "Copiar enlace", "Enlace copiado", "Copia el enlace manualmente"] }[m] || ["Share", "Copy link", "Link copied", "Copy the link manually"];
+                  const title = strip(part(h, /<h1[^>]*>([\s\S]*?)<\/h1>/)).replaceAll('"', "&quot;");
+                  const slug = url.slice(a.length, -1);
+                  const jp = read("articles/" + slug + "/index.html");
+                  const date = jp.match(/class="learn-meta">.*?<time datetime="([^"]+)"/)?.[1];
+                  const published = date ? '<p class="learn-meta"><time datetime="' + date + '">' + new Date(date).toLocaleDateString(locale, { dateStyle: "long", timeZone: "Asia/Tokyo" }) + "</time></p>" : "";
+                  const actions = '<div class="recipe-share" data-article-share role="group" aria-label="' + share + '" data-share-title="' + title + '" data-share-url="https://tabelia.app' + url + '" data-share-slug="' + slug + '" data-share-locale="' + locale + '" data-share-copy-label="' + copyLabel + '" data-share-copied="' + copied + '" data-share-failed="' + failed + '"></div>';
+                  h = h.replace(/(<header class="learn-article-head">[\s\S]*?)<\/header>/, (_, head) => head + published + actions + "</header>");
+                  if (h.includes("data-article-share") && !h.includes("/recipe-share.js")) h = h.replace("</body>", '<script src="/recipe-share.js" defer></script></body>');
+                }
+                if (series) h = asset(h, "/articles/index.css");
+              }
+              h = render(h);
+              if (!h.includes('src="/navigation.js"')) h = h.replace("</head>", '<script src="/navigation.js" defer></script></head>');
+              if (h.split('class="language-name"').length !== 7 || !h.includes('class="header-search header-search-link"') || h.includes(">undefined<")) throw Error("Invalid layout " + url);
+              totals[kind] = (totals[kind] || 0) + 1;
+              write(file, h);
+            }
+          };
+          var visit = visit2;
+          const l = copy[m] || copy.en;
+          const base = "/" + m + "/";
+          const [r, f, a] = l.slice(0, 3).map((folder) => base + folder + "/");
+          const ctx = { base, r, f, a, l, m, locale };
+          const counts = { total: 0 };
+          const recipeUrls = /* @__PURE__ */ new Map();
+          for (const row of recipes) {
+            const url = r + row.slug + "/";
+            if (!live(url)) continue;
+            recipeUrls.set(url, row.slug);
+            counts[row.cuisineCode] = (counts[row.cuisineCode] || 0) + 1;
+            counts.total++;
+          }
+          const render = frame(source, ctx, counts);
+          const cards = Array.from(read(f.slice(1) + "index.html").matchAll(/<a class="recipe-card" href="[^"]+"[^>]*>[\s\S]*?<\/a>/g), (v) => v[0]);
+          const sets = new Set(cards.map((c) => part(c, /href="([^"]+)"/)));
+          const totals = {};
+          visit2(m);
+          console.log(m, totals);
+          if (totals.recipe !== counts.total || totals.collection !== sets.size + 1 || totals.home !== 1 || totals.catalog !== 1 || totals.directory !== 1) throw Error("Incomplete edition " + m);
+        }
+        write("index.html", home(source, "ja", read));
+        for (const key of cuisine) {
+          const name = key.toLowerCase();
+          const folder = "recipes/" + name + "/";
+          for (const suffix of ["index.html", ...["course", "region"].flatMap((group) => fs.readdirSync(path.join(root, folder, group), { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => group + "/" + x.name + "/index.html"))]) {
+            const file = folder + suffix;
+            const [group, slug] = suffix.split("/");
+            const filter2 = slug ? "&amp;" + group + "=" + slug + "#recipe-results" : "";
+            const h = read(file).replace(picker, (menu) => menu.replace(/href="(\/(?:en|uk|fr|it|es)\/(?:recipes|recettes|ricette|recetas)\/)"/g, 'href="$1?cuisine=' + name + filter2 + '"'));
+            write(file, h);
+          }
+        }
+      }
+      module.exports = applyLayouts;
+    }
+  });
+
+  // start.cjs
+  var require_start = __commonJS({
+    "start.cjs"() {
+      require_edition_page_layout()(process.argv[2] || ".");
+    }
+  });
+  require_start();
+})();
