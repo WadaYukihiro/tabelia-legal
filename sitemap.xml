@@ -1,39 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://tabelia.app/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/about/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/app/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/en/</loc><lastmod>2026-12-29</lastmod>
+  <url><loc>https://tabelia.app/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/about/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/app/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/en/</loc><lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tabelia.app/en/"/>
     <xhtml:link rel="alternate" hreflang="it-IT" href="https://tabelia.app/it/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tabelia.app/"/></url>
-  <url><loc>https://tabelia.app/it/</loc><lastmod>2026-12-29</lastmod>
+  <url><loc>https://tabelia.app/it/</loc><lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tabelia.app/en/"/>
     <xhtml:link rel="alternate" hreflang="it-IT" href="https://tabelia.app/it/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tabelia.app/"/></url>
-  <url><loc>https://tabelia.app/en/about/</loc><lastmod>2026-12-29</lastmod>
+  <url><loc>https://tabelia.app/en/about/</loc><lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tabelia.app/en/about/"/>
     <xhtml:link rel="alternate" hreflang="it-IT" href="https://tabelia.app/it/chi-siamo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tabelia.app/about/"/></url>
-  <url><loc>https://tabelia.app/it/chi-siamo/</loc><lastmod>2026-12-29</lastmod>
+  <url><loc>https://tabelia.app/it/chi-siamo/</loc><lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tabelia.app/en/about/"/>
     <xhtml:link rel="alternate" hreflang="it-IT" href="https://tabelia.app/it/chi-siamo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tabelia.app/about/"/></url>
-  <url><loc>https://tabelia.app/recipes/</loc><lastmod>2026-12-29</lastmod>
+  <url><loc>https://tabelia.app/recipes/</loc><lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tabelia.app/en/recipes/"/>
     <xhtml:link rel="alternate" hreflang="it-IT" href="https://tabelia.app/it/ricette/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tabelia.app/recipes/"/></url>
-  <url><loc>https://tabelia.app/en/recipes/</loc><lastmod>2026-12-29</lastmod>
+  <url><loc>https://tabelia.app/en/recipes/</loc><lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tabelia.app/en/recipes/"/>
     <xhtml:link rel="alternate" hreflang="it-IT" href="https://tabelia.app/it/ricette/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tabelia.app/recipes/"/></url>
-  <url><loc>https://tabelia.app/it/ricette/</loc><lastmod>2026-12-29</lastmod>
+  <url><loc>https://tabelia.app/it/ricette/</loc><lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tabelia.app/en/recipes/"/>
     <xhtml:link rel="alternate" hreflang="it-IT" href="https://tabelia.app/it/ricette/"/>
@@ -42,71 +42,71 @@
   <url><loc>https://tabelia.app/terms/</loc></url>
   <url><loc>https://tabelia.app/commercial/</loc></url>
   <url><loc>https://tabelia.app/support/</loc></url>
-  <url><loc>https://tabelia.app/recipes/italian/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/italian/course/antipasto/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/italian/course/primo/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/italian/course/secondo/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/italian/course/contorno/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/italian/course/dolce/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/italian/region/nord/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/italian/region/centro/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/italian/region/sud/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/italian/region/isole/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/italian/feature/pasta/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/italian/feature/weekend/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/italian/feature/omotenashi/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/french/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/french/course/entree/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/french/course/plat/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/french/course/accompagnement/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/french/course/dessert/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/french/region/nord-est/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/french/region/ouest/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/french/region/centre/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/french/region/centre-est/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/french/region/sud-ouest/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/french/region/sud-est/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/french/feature/omotenashi/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/french/feature/bistro/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/french/feature/mijote/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/french/feature/regional-sweets/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/spanish/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/spanish/course/entrante/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/spanish/course/primer-plato/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/spanish/course/segundo-plato/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/spanish/course/guarnicion/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/spanish/course/postre/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/spanish/region/noroeste/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/spanish/region/norte/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/spanish/region/noreste/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/spanish/region/levante/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/spanish/region/centro/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/spanish/region/sur/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/spanish/region/baleares/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/spanish/region/canarias/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/spanish/feature/rice-and-noodles/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/spanish/feature/fish-and-seafood/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/japanese/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/japanese/course/sakizuke/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/japanese/course/wanmono/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/japanese/course/tsukuri/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/japanese/course/yakimono/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/japanese/course/nimono/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/japanese/course/agemono/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/japanese/course/shokuji/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/japanese/region/hokkaido-tohoku/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/japanese/region/kanto/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/japanese/region/hokuriku-koshinetsu/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/japanese/region/tokai/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/japanese/region/kinki/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/japanese/region/chugoku-shikoku/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/japanese/region/kyushu-okinawa/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/japanese/feature/dashi/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/it/ricette/giapponesi/speciali/capodanno/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/en/recipes/japanese/feature/oshogatsu/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/japanese/feature/oshogatsu/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/japanese/feature/fish/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/recipes/hodie/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/italian/feature/pasta/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/italian/feature/weekend/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/italian/feature/omotenashi/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/french/feature/omotenashi/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/french/feature/bistro/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/french/feature/mijote/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/french/feature/regional-sweets/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/spanish/feature/rice-and-noodles/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/spanish/feature/fish-and-seafood/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/japanese/feature/oshogatsu/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/en/recipes/japanese/feature/oshogatsu/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/it/ricette/giapponesi/speciali/capodanno/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/japanese/feature/dashi/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/japanese/feature/fish/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/italian/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/italian/course/antipasto/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/italian/course/primo/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/italian/course/secondo/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/italian/course/contorno/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/italian/course/dolce/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/italian/region/nord/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/italian/region/centro/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/italian/region/sud/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/italian/region/isole/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/french/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/french/course/entree/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/french/course/plat/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/french/course/accompagnement/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/french/course/dessert/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/french/region/nord-est/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/french/region/ouest/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/french/region/centre/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/french/region/centre-est/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/french/region/sud-ouest/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/french/region/sud-est/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/spanish/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/spanish/course/entrante/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/spanish/course/primer-plato/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/spanish/course/segundo-plato/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/spanish/course/guarnicion/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/spanish/course/postre/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/spanish/region/noroeste/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/spanish/region/norte/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/spanish/region/noreste/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/spanish/region/levante/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/spanish/region/centro/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/spanish/region/sur/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/spanish/region/baleares/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/spanish/region/canarias/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/japanese/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/japanese/course/sakizuke/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/japanese/course/wanmono/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/japanese/course/tsukuri/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/japanese/course/yakimono/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/japanese/course/nimono/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/japanese/course/agemono/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/japanese/course/shokuji/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/japanese/region/hokkaido-tohoku/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/japanese/region/kanto/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/japanese/region/hokuriku-koshinetsu/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/japanese/region/tokai/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/japanese/region/kinki/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/japanese/region/chugoku-shikoku/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/japanese/region/kyushu-okinawa/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/recipes/hodie/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://tabelia.app/en/articles/taste-memory-place/</loc><lastmod>2026-10-23</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/articles/taste-memory-place/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tabelia.app/en/articles/taste-memory-place/"/>
@@ -117,10 +117,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tabelia.app/en/articles/taste-memory-place/"/>
     <xhtml:link rel="alternate" hreflang="it-IT" href="https://tabelia.app/it/articoli/taste-memory-place/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tabelia.app/articles/taste-memory-place/"/></url>
-  <url><loc>https://tabelia.app/articles/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/articles/series/pasta-basics/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/articles/series/bread-basics/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/articles/series/brodo-basics/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tabelia.app/articles/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/articles/series/pasta-basics/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/articles/series/bread-basics/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/articles/series/brodo-basics/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://tabelia.app/articles/bologna-porticoes-private-public-walk/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://tabelia.app/articles/dishes-named-after-occupations/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://tabelia.app/articles/vitello-tonnato-meat-like-tuna/</loc><lastmod>2026-12-27</lastmod></url>
@@ -211,34 +211,34 @@
   <url><loc>https://tabelia.app/articles/pasta-basics-03-pasta-machine/</loc><lastmod>2026-10-31</lastmod></url>
   <url><loc>https://tabelia.app/articles/pasta-basics-02-kneading-and-resting/</loc><lastmod>2026-10-31</lastmod></url>
   <url><loc>https://tabelia.app/articles/pasta-basics-01-flour-and-eggs/</loc><lastmod>2026-10-31</lastmod></url>
-  <url><loc>https://tabelia.app/en/recipes/course/accompagnement/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/en/recipes/course/antipasto/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/en/recipes/course/contorno/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/en/recipes/course/dessert/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/en/recipes/course/dolce/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/en/recipes/course/entrante/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/en/recipes/course/entree/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/en/recipes/course/guarnicion/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/en/recipes/course/plat/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/en/recipes/course/postre/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/en/recipes/course/primer-plato/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/en/recipes/course/primo/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/en/recipes/course/secondo/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/en/recipes/course/segundo-plato/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/it/ricette/portata/accompagnement/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/it/ricette/portata/antipasto/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/it/ricette/portata/contorno/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/it/ricette/portata/dessert/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/it/ricette/portata/dolce/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/it/ricette/portata/entrante/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/it/ricette/portata/entree/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/it/ricette/portata/guarnicion/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/it/ricette/portata/plat/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/it/ricette/portata/postre/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/it/ricette/portata/primer-plato/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/it/ricette/portata/primo/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/it/ricette/portata/secondo/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://tabelia.app/it/ricette/portata/segundo-plato/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tabelia.app/en/recipes/course/accompagnement/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/en/recipes/course/antipasto/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/en/recipes/course/contorno/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/en/recipes/course/dessert/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/en/recipes/course/dolce/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/en/recipes/course/entrante/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/en/recipes/course/entree/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/en/recipes/course/guarnicion/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/en/recipes/course/plat/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/en/recipes/course/postre/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/en/recipes/course/primer-plato/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/en/recipes/course/primo/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/en/recipes/course/secondo/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/en/recipes/course/segundo-plato/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/it/ricette/portata/accompagnement/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/it/ricette/portata/antipasto/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/it/ricette/portata/contorno/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/it/ricette/portata/dessert/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/it/ricette/portata/dolce/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/it/ricette/portata/entrante/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/it/ricette/portata/entree/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/it/ricette/portata/guarnicion/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/it/ricette/portata/plat/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/it/ricette/portata/postre/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/it/ricette/portata/primer-plato/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/it/ricette/portata/primo/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/it/ricette/portata/secondo/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://tabelia.app/it/ricette/portata/segundo-plato/</loc><lastmod>2027-01-01</lastmod></url>
   <url>
     <loc>https://tabelia.app/recipes/croquetas-de-jamon/</loc>
     <lastmod>2026-10-07</lastmod>
@@ -389,6 +389,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/shimotsukare/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/05671751-a800-4abe-8327-8fb7574cbf11_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>しもつかれ</image:title>
+      <image:caption>鬼おろしで粗くおろした大根とにんじんを、塩鮭の頭、炒り大豆、酒粕と煮込む初午の料理です。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/rigatoni-alla-pajata/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/rigatoni-alla-pajata/"/>
@@ -528,6 +537,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/087cba00-9b9c-458a-995a-0bd9b02a8ccb_1798446124679.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>治部煮</image:title>
       <image:caption>薄力粉をまぶした鴨肉を一枚ずつ煮ます。煮汁にほどけた粉がとろみになり、鴨のうま味を含んだだしが里芋やすだれ麩にもからみます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/anko-no-dobujiru/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/0911f1e7-1a7a-4e60-8177-523e70d26e76_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>あんこうのどぶ汁</image:title>
+      <image:caption>あん肝を炒って味噌を練り込み、白菜から出る水分であんこうを煮る茨城の冬の鍋です。</image:caption>
     </image:image>
   </url>
   <url>
@@ -1278,6 +1296,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/hoba-miso/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/1ba89bb8-40e4-4572-9440-acb58495cdcf_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>朴葉味噌</image:title>
+      <image:caption>水で戻した朴葉に、ねぎとしいたけを合わせた味噌を広げ、縁が香ばしくなるまで焼きます。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/vitello-tonnato/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/vitello-tonnato/"/>
@@ -1654,6 +1681,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/24fc858b-8ba3-4af5-8050-c4f36d7cb702_1790663760325.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>かぼちゃのシチリア風アグロドルチェ（Zucca in Agrodolce）</image:title>
       <image:caption>焼いたかぼちゃを白ワインビネガー・砂糖・にんにく・ミントの甘酢でマリネする、パレルモの伝統的なアグロドルチェ。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/harako-meshi/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/2509d8a0-31a1-4aec-8873-0476e7213d6e_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>はらこ飯</image:title>
+      <image:caption>秋鮭の煮汁で米を炊き、ふっくら煮た身といくらを重ねる亘理のご飯です。</image:caption>
     </image:image>
   </url>
   <url>
@@ -2035,6 +2071,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/30106500-ac12-5410-ade4-48fd7afeeb0b_1798443426749.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>アロス・ネグロ（Arroz negro）</image:title>
       <image:caption>コウイカと魚のだしを米に吸わせ、イカ墨で深い黒に炊き上げる米料理。だしを取るところから始め、海の香りと一粒ずつ立った米に仕上げる。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/inamuduchi/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/311e7451-1aee-4eec-8006-d90ebeb6d2eb_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>イナムドゥチ</image:title>
+      <image:caption>豚三枚肉のゆで汁とかつおの出汁を合わせ、甘口の白味噌とカステラかまぼこで仕上げる沖縄の祝い椀です。</image:caption>
     </image:image>
   </url>
   <url>
@@ -2636,6 +2681,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/3f13ab89-d568-4ce6-96b6-52558a402be5_1790663685309.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>リガトーニ グリーチャ（Rigatoni alla Gricia）</image:title>
       <image:caption>カルボナーラの原型とも言われる、トマトも卵も使わないラツィオのパスタ。グアンチャーレとペコリーノだけで作る。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/ichigoni/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/3f7593b3-7fd3-4721-ad02-38d726fd5822_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>いちご煮</image:title>
+      <image:caption>薄切りのあわびとうにをひと煮立ちさせ、青じその香りを添える八戸の吸い物です。</image:caption>
     </image:image>
   </url>
   <url>
@@ -3892,6 +3946,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/fukumen/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/63b7c1ae-454c-4e88-b91f-a6877d707521_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>ふくめん</image:title>
+      <image:caption>甘辛く煮た糸こんにゃくを、紅白の鯛そぼろと小ねぎ、みかんの皮で四色に覆います。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/souffle-au-grand-marnier/</loc>
     <lastmod>2026-10-05</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/souffle-au-grand-marnier/"/>
@@ -3944,6 +4007,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/yamato-no-chagayu/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/64f2d3c1-91c4-4c7f-a4c8-09e572b4e604_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>大和の茶粥</image:title>
+      <image:caption>ほうじ茶を濃く煮出し、米粒がさらりとほどけるように炊く奈良の茶粥です。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/potaje-de-berros/</loc>
     <lastmod>2026-11-15</lastmod>
     <image:image>
@@ -3959,6 +4031,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/65063790-991a-4758-b1f7-7e22aef4fb7d_1798446111826.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>だし巻き卵</image:title>
       <image:caption>だしを含ませた卵を薄く焼いては重ね、しっとりと巻き上げます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/ryukyu/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/6543e2ef-8866-45c3-8b1a-4112a19ddba4_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>りゅうきゅう</image:title>
+      <image:caption>刺身用のぶりを、半ずりのごまとしょうがを合わせたしょうゆだれに漬け、冷蔵庫で味をなじませます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -4279,7 +4360,7 @@
   </url>
   <url>
     <loc>https://tabelia.app/recipes/hotate-no-kaiyaki-miso/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://tabelia.app/img/recipe-images/6bc87ab7-8919-49bf-a6e0-0d2de2e0bbec_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>帆立の貝焼き味噌</image:title>
@@ -4354,6 +4435,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/6dfab778-9662-451b-82aa-c285f3f8a997_1795164211450.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>鴨のセビリア風煮込み（Pato a la sevillana）</image:title>
       <image:caption>丸鴨に焼き色を付け、玉ねぎ、にんじん、辛口シェリーと蒸し煮にします。煮汁をこしてグリーンオリーブを加え、切り分けた肉にかける、セビリア風の鴨料理です。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/pasta-cu-riquagghiu/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/6e968b39-f97e-42de-bad6-03a5437fc9a7_1798763619675.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>パスタ・ク・リクアッギウ（Pasta cu riquagghiu）</image:title>
+      <image:caption>卵とペコリーノ、パセリをスパゲッティにからめるシチリアの家庭料理です。温めたフライパンで卵を細かな塊に固め、オリーブオイルの香りをまとわせます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -4742,6 +4832,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/tekone-zushi/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/7982b7d6-e625-447c-90ab-46bf1d2925c0_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>てこね寿司</image:title>
+      <image:caption>しょうゆに漬けたかつおを酢飯に混ぜ、しょうがと青じそを利かせる志摩のすしです。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/saumon-en-croute/</loc>
     <lastmod>2026-10-05</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/saumon-en-croute/"/>
@@ -4949,6 +5048,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/7de4e7b7-4904-50f3-828e-59850d0b4d97_1790832723988.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>フラン・デ・ウエボ（Flan de huevo）</image:title>
       <image:caption>卵と牛乳の生地をカラメルを敷いた型に入れ、湯煎で静かに焼くスペインの食後の甘味。気泡の少ない、滑らかな口当たりに仕上げる。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/itadaki/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/7e50cd52-4b2e-4dd1-8058-ae7699da09b9_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>いただき</image:title>
+      <image:caption>大きな三角の油揚げに生米と刻んだ根菜を詰め、しいたけの戻し汁で炊き上げます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -6658,6 +6766,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/sake-no-yakizuke/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/a74258de-19cb-4ede-9b81-d41a8205de6d_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>鮭の焼き漬け</image:title>
+      <image:caption>白焼きにした鮭を熱い昆布しょうゆに漬けて冷ます、村上の鮭料理です。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/tarte-aux-noix-grenobloise/</loc>
     <lastmod>2026-10-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tabelia.app/recipes/tarte-aux-noix-grenobloise/"/>
@@ -6804,6 +6921,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/ab98b12f-5ffd-405c-a51b-26074da714b8_1790663491675.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>豚スペアリブのサルデーニャ風オーブン焼き（Costine di Maiale al Forno alla Sarda）</image:title>
       <image:caption>サルデーニャ島に伝わる豚スペアリブのオーブン焼き。フェンネル・ローズマリー・ミルトの実（またはジュニパーベリー）でマリネして、高温のオーブンでパリッと焼き上げる。焼き方は素朴で、いちばんおいしいのは骨の周りの肉だ。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/bekko-ebisu/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/abeee959-900b-4a0e-981b-40ead7ff05d7_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>べっこう（えびす）</image:title>
+      <image:caption>しょうがを利かせたしょうゆ味の寒天に、溶き卵を細く流して冷やし固めます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -7841,6 +7967,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/hitomoji-no-guruguru/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/c580e292-113a-482e-a29a-afb8f2dc6d0f_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>一文字のぐるぐる</image:title>
+      <image:caption>わけぎの白い軸に青い葉を巻きつけ、辛子酢味噌を添える熊本の一品です。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/toriten/</loc>
     <lastmod>2026-12-29</lastmod>
     <image:image>
@@ -7947,6 +8082,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/c75b3ec3-c2d7-467f-b284-9f49554fded6_1790663687311.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>ヴェネツィア風グリーンピースのリゾット（Risi e Bisi alla Veneziana）</image:title>
       <image:caption>春のヴェネツィアを代表する、米とグリーンピースの料理。リゾットとスープの中間の、「オンダ（波）」と呼ばれる流れるような食感に仕上げるのが正統。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/senba-jiru/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/c763afa8-160d-4096-abaf-ecdb416b2b1e_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>船場汁</image:title>
+      <image:caption>塩さばの頭と中骨から取った澄んだ汁で、大根が透き通るまで煮ます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -8362,6 +8506,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tabelia.app/recipes/futomaki-matsuri-zushi/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/d240d769-bf4e-4077-9412-eded526cd9fc_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>太巻き祭りずし</image:title>
+      <image:caption>桜でんぶで染めた細巻き五本を花びらに見立て、切り口に桃の花を咲かせる房総の太巻きです。</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tabelia.app/recipes/hakata-zoni/</loc>
     <lastmod>2026-12-29</lastmod>
     <image:image>
@@ -8506,6 +8659,15 @@
       <image:loc>https://tabelia.app/img/recipe-images/d5ca639e-8232-4eb9-820d-84f6fb9b253c_1798551869295.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>たこの唐揚げ</image:title>
       <image:caption>たこにしょうがじょうゆで下味をつけ、片栗粉をまぶして香ばしく揚げます。</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tabelia.app/recipes/chojifu-no-karashi-ae/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://tabelia.app/img/recipe-images/d69f3e07-b86f-4eaf-9716-077412f459f1_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
+      <image:title>丁字麩の辛子和え</image:title>
+      <image:caption>水で戻した四角い丁字麩と薄切りのきゅうりを、辛子の利いた酢味噌で和えます。</image:caption>
     </image:image>
   </url>
   <url>
@@ -23121,159 +23283,6 @@
       <image:loc>https://tabelia.app/img/recipe-images/ffe5dd47-4ebe-4603-b2c2-1f2681b00526_1790686400036.png?width=1200&amp;resize=contain&amp;quality=78</image:loc>
       <image:title>Tiramisù</image:title>
       <image:caption>Uno dei dolci simbolo dell’Italia, con crema di mascarpone e tuorli disposta sui savoiardi e profumata con Cointreau ed espresso.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tabelia.app/recipes/ichigoni/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://tabelia.app/img/recipe-images/3f7593b3-7fd3-4721-ad02-38d726fd5822_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
-      <image:title>いちご煮</image:title>
-      <image:caption>薄切りのあわびとうにをひと煮立ちさせ、青じその香りを添える八戸の吸い物です。</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tabelia.app/recipes/harako-meshi/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://tabelia.app/img/recipe-images/2509d8a0-31a1-4aec-8873-0476e7213d6e_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
-      <image:title>はらこ飯</image:title>
-      <image:caption>秋鮭の煮汁で米を炊き、ふっくら煮た身といくらを重ねる亘理のご飯です。</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tabelia.app/recipes/shimotsukare/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://tabelia.app/img/recipe-images/05671751-a800-4abe-8327-8fb7574cbf11_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
-      <image:title>しもつかれ</image:title>
-      <image:caption>鬼おろしで粗くおろした大根とにんじんを、塩鮭の頭、炒り大豆、酒粕と煮込む初午の料理です。</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tabelia.app/recipes/futomaki-matsuri-zushi/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://tabelia.app/img/recipe-images/d240d769-bf4e-4077-9412-eded526cd9fc_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
-      <image:title>太巻き祭りずし</image:title>
-      <image:caption>桜でんぶで染めた細巻き五本を花びらに見立て、切り口に桃の花を咲かせる房総の太巻きです。</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tabelia.app/recipes/anko-no-dobujiru/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://tabelia.app/img/recipe-images/0911f1e7-1a7a-4e60-8177-523e70d26e76_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
-      <image:title>あんこうのどぶ汁</image:title>
-      <image:caption>あん肝を炒って味噌を練り込み、白菜から出る水分であんこうを煮る茨城の冬の鍋です。</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tabelia.app/recipes/bekko-ebisu/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://tabelia.app/img/recipe-images/abeee959-900b-4a0e-981b-40ead7ff05d7_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
-      <image:title>べっこう（えびす）</image:title>
-      <image:caption>しょうがを利かせたしょうゆ味の寒天に、溶き卵を細く流して冷やし固めます。</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tabelia.app/recipes/sake-no-yakizuke/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://tabelia.app/img/recipe-images/a74258de-19cb-4ede-9b81-d41a8205de6d_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
-      <image:title>鮭の焼き漬け</image:title>
-      <image:caption>白焼きにした鮭を熱い昆布しょうゆに漬けて冷ます、村上の鮭料理です。</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tabelia.app/recipes/hoba-miso/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://tabelia.app/img/recipe-images/1ba89bb8-40e4-4572-9440-acb58495cdcf_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
-      <image:title>朴葉味噌</image:title>
-      <image:caption>水で戻した朴葉に、ねぎとしいたけを合わせた味噌を広げ、縁が香ばしくなるまで焼きます。</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tabelia.app/recipes/tekone-zushi/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://tabelia.app/img/recipe-images/7982b7d6-e625-447c-90ab-46bf1d2925c0_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
-      <image:title>てこね寿司</image:title>
-      <image:caption>しょうゆに漬けたかつおを酢飯に混ぜ、しょうがと青じそを利かせる志摩のすしです。</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tabelia.app/recipes/senba-jiru/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://tabelia.app/img/recipe-images/c763afa8-160d-4096-abaf-ecdb416b2b1e_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
-      <image:title>船場汁</image:title>
-      <image:caption>塩さばの頭と中骨から取った澄んだ汁で、大根が透き通るまで煮ます。</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tabelia.app/recipes/chojifu-no-karashi-ae/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://tabelia.app/img/recipe-images/d69f3e07-b86f-4eaf-9716-077412f459f1_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
-      <image:title>丁字麩の辛子和え</image:title>
-      <image:caption>水で戻した四角い丁字麩と薄切りのきゅうりを、辛子の利いた酢味噌で和えます。</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tabelia.app/recipes/yamato-no-chagayu/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://tabelia.app/img/recipe-images/64f2d3c1-91c4-4c7f-a4c8-09e572b4e604_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
-      <image:title>大和の茶粥</image:title>
-      <image:caption>ほうじ茶を濃く煮出し、米粒がさらりとほどけるように炊く奈良の茶粥です。</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tabelia.app/recipes/itadaki/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://tabelia.app/img/recipe-images/7e50cd52-4b2e-4dd1-8058-ae7699da09b9_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
-      <image:title>いただき</image:title>
-      <image:caption>大きな三角の油揚げに生米と刻んだ根菜を詰め、しいたけの戻し汁で炊き上げます。</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tabelia.app/recipes/fukumen/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://tabelia.app/img/recipe-images/63b7c1ae-454c-4e88-b91f-a6877d707521_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
-      <image:title>ふくめん</image:title>
-      <image:caption>甘辛く煮た糸こんにゃくを、紅白の鯛そぼろと小ねぎ、みかんの皮で四色に覆います。</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tabelia.app/recipes/hitomoji-no-guruguru/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://tabelia.app/img/recipe-images/c580e292-113a-482e-a29a-afb8f2dc6d0f_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
-      <image:title>一文字のぐるぐる</image:title>
-      <image:caption>わけぎの白い軸に青い葉を巻きつけ、辛子酢味噌を添える熊本の一品です。</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tabelia.app/recipes/ryukyu/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://tabelia.app/img/recipe-images/6543e2ef-8866-45c3-8b1a-4112a19ddba4_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
-      <image:title>りゅうきゅう</image:title>
-      <image:caption>刺身用のぶりを、半ずりのごまとしょうがを合わせたしょうゆだれに漬け、冷蔵庫で味をなじませます。</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tabelia.app/recipes/inamuduchi/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <image:image>
-      <image:loc>https://tabelia.app/img/recipe-images/311e7451-1aee-4eec-8006-d90ebeb6d2eb_1798691400000.webp?width=1200&amp;resize=contain&amp;quality=78</image:loc>
-      <image:title>イナムドゥチ</image:title>
-      <image:caption>豚三枚肉のゆで汁とかつおの出汁を合わせ、甘口の白味噌とカステラかまぼこで仕上げる沖縄の祝い椀です。</image:caption>
     </image:image>
   </url>
 </urlset>
