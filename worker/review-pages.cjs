@@ -575,7 +575,6 @@ console.log('Distinct recipes:',ids.size);
         en: {
           hero: "The more time you give it,<br><span>the richer the table becomes.</span>",
           lead: "Cook the dishes of Italy, France, Spain and Japan at home. Follow the recipes step by step, discover the people behind them and plan a meal with the Tabelia app.",
-          holiday: "Japanese New Year",
           carbonara: "A classic from Rome",
           today: "Cook today",
           recipes: "recipes",
@@ -602,7 +601,6 @@ console.log('Distinct recipes:',ids.size);
         it: {
           hero: "Pi\xF9 tempo ci dedichi,<br><span>pi\xF9 la tavola si arricchisce.</span>",
           lead: "Porta in tavola i piatti di Italia, Francia, Spagna e Giappone. Segui le ricette passo passo, scopri le tradizioni locali e organizza il tuo men\xF9 con l\u2019app Tabelia.",
-          holiday: "Il capodanno giapponese",
           carbonara: "Un classico romano",
           today: "Da cucinare oggi",
           recipes: "ricette",
@@ -629,7 +627,6 @@ console.log('Distinct recipes:',ids.size);
         fr: {
           hero: "Le temps de cuisiner,<br><span>le plaisir de partager.</span>",
           lead: "Retrouvez chez vous les saveurs de l\u2019Italie, de la France, de l\u2019Espagne et du Japon. Suivez nos recettes pas \xE0 pas, d\xE9couvrez les traditions locales et pr\xE9parez votre menu avec l\u2019application Tabelia.",
-          holiday: "Le Nouvel An japonais",
           carbonara: "Un classique romain",
           today: "\xC0 cuisiner aujourd\u2019hui",
           recipes: "recettes",
@@ -656,7 +653,6 @@ console.log('Distinct recipes:',ids.size);
         es: {
           hero: "Tiempo para cocinar,<br><span>tiempo para compartir.</span>",
           lead: "Lleva a tu mesa los sabores de Italia, Francia, Espa\xF1a y Jap\xF3n. Sigue las recetas paso a paso, descubre las costumbres de cada lugar y organiza tu men\xFA con la aplicaci\xF3n Tabelia.",
-          holiday: "El A\xF1o Nuevo japon\xE9s",
           carbonara: "Un cl\xE1sico romano",
           today: "Para cocinar hoy",
           recipes: "recetas",
@@ -744,7 +740,6 @@ console.log('Distinct recipes:',ids.size);
         const recipes = folder + ({ it: "ricette", fr: "recettes", es: "recetas" }[market] || "recipes") + "/";
         const articles = folder + ({ it: "articoli", es: "articulos" }[market] || "articles") + "/";
         const collections = folder + ({ it: "speciali", fr: "dossiers", es: "especiales" }[market] || "collections") + "/";
-        const holiday = { en: "/en/recipes/japanese/feature/oshogatsu/", it: "/it/ricette/giapponesi/speciali/capodanno/" }[market] || collections + "japanese/oshogatsu/";
         const page = (url) => read(url.slice(1) + "index.html");
         const menu = /* @__PURE__ */ new Map();
         for (const row of JSON.parse(read("recipes/search-index.json"))) {
@@ -788,7 +783,6 @@ console.log('Distinct recipes:',ids.size);
         const main = `<main>
     <section class="home-hero"><div class="home-hero-copy"><p class="eyebrow">TABELIA</p>
       <h1>${t.hero}</h1><p class="home-hero-lead">${t.lead}</p>
-      <p><a class="text-link" href="${holiday}">${t.holiday} <span aria-hidden="true">\u2192</span></a></p>
     </div>${hero}</section>
     ${dailyCard(read, recipes, menu, t)}
     <p class="hodie-today-more"><a href="${collections}">${t.more}</a></p>
