@@ -6,6 +6,8 @@ const root = path.resolve(process.argv[2] || '.');
 const read = p => fs.readFileSync(path.join(root,p),'utf8');
 const write = (p,s) => fs.writeFileSync(path.join(root,p),s);
 const check = (ok,msg) => { if(!ok) throw Error(msg); };
+const { currentRecipeMenu, editionFlagReferences } = require('./visual-header.cjs');
+const sharedEditionFlags = editionFlagReferences(read('discovery.css'));
 const locales = {gb:'uk/recipes',fr:'fr/recettes',es:'es/recetas',ja:'recipes', en:'en/recipes', it:'it/ricette'};
 const text = {
   gb: ['Reviews','Rate this recipe','How did it turn out?'],
@@ -134,9 +136,10 @@ for(const [p,entry] of Object.entries(editionPages)){
   check(/^[a-zA-Z0-9_.\/-]+$/.test(p)&&!p.startsWith('/')&&!p.includes('..')&&!p.startsWith('worker/'),p);
   if(Array.isArray(entry)){
     const current=read(p);
-    const h=current.replace(/<header class="site-header">[\s\S]*?<\/header>/,()=>entry[0])
+    const header=p.startsWith('recipes/')?currentRecipeMenu(current,entry[0]):entry[0];
+    const h=current.replace(/<header class="site-header">[\s\S]*?<\/header>/,()=>header)
       .replace(/<link\b[^>]*hreflang="[^"]+"[^>]*>/g,'').replace('</head>',()=>entry[1]+'</head>');
-    check(h.includes(entry[0])&&h.includes('id="steps"'),p+' header');
+    check(h.includes(header)&&h.includes('id="steps"'),p+' header');
     write(p,h);
   }else{
     fs.mkdirSync(path.dirname(path.join(root,p)),{recursive:true});
@@ -338,7 +341,7 @@ console.log('Distinct recipes:',ids.size);
 
   // src/lib/webRecipeNavigation.ts
   function renderFlag(locale) {
-    const flags = Colors.editionFlags;
+    const flags = sharedEditionFlags;
     let shapes;
     if (locale === "ja") {
       shapes = `<rect width="60" height="40" fill="${flags.white}"/><circle cx="30" cy="20" r="12" fill="${flags.jpRed}"/>`;
