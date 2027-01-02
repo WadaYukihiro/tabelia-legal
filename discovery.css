@@ -1,3 +1,38 @@
+/* Generated from src/constants/theme.ts and cuisines master; do not edit. */
+:root{
+  --region-map-land:#EDE8DF;
+  --region-map-border:#D4C9B8;
+  --region-map-fill:#1A3A2E;
+  --recipe-products-border:#D4C9B8;
+  --recipe-products-muted:#6B5F55;
+  --recipe-products-link:#1A3A2E;
+  --edition-flag-white:#FFFFFF;
+  --edition-flag-jpRed:#BC002D;
+  --edition-flag-itGreen:#009246;
+  --edition-flag-itRed:#CE2B37;
+  --edition-flag-usRed:#B22234;
+  --edition-flag-usBlue:#3C3B6E;
+  --cuisine-Italian-deep:#203f29;
+  --cuisine-Italian-rgb:46,125,79;
+  --cuisine-Italian-accent-rgb:169,59,50;
+  --cuisine-Italian-ribbon:linear-gradient(90deg, #2E7D4F 0%, #2E7D4F 33%, #F2EDE3 33%, #F2EDE3 67%, #A93B32 67%, #A93B32 100%);
+  --cuisine-Italian-fallback:linear-gradient(135deg, #2E7D4F 0%, #2E7D4F 33%, #F2EDE3 33%, #F2EDE3 67%, #A93B32 67%, #A93B32 100%);
+  --cuisine-French-deep:#212a3d;
+  --cuisine-French-rgb:47,76,126;
+  --cuisine-French-accent-rgb:169,59,50;
+  --cuisine-French-ribbon:linear-gradient(90deg, #2F4C7E 0%, #2F4C7E 33%, #F2EDE3 33%, #F2EDE3 67%, #A93B32 67%, #A93B32 100%);
+  --cuisine-French-fallback:linear-gradient(135deg, #2F4C7E 0%, #2F4C7E 33%, #F2EDE3 33%, #F2EDE3 67%, #A93B32 67%, #A93B32 100%);
+  --cuisine-Spanish-deep:#54231d;
+  --cuisine-Spanish-rgb:169,59,50;
+  --cuisine-Spanish-accent-rgb:169,59,50;
+  --cuisine-Spanish-ribbon:linear-gradient(90deg, #A93B32 0%, #A93B32 50%, #D3AD46 50%, #D3AD46 100%);
+  --cuisine-Spanish-fallback:linear-gradient(135deg, #A93B32 0%, #A93B32 50%, #D3AD46 50%, #D3AD46 100%);
+  --cuisine-Japanese-deep:#54231d;
+  --cuisine-Japanese-rgb:169,59,50;
+  --cuisine-Japanese-accent-rgb:169,59,50;
+  --cuisine-Japanese-ribbon:linear-gradient(90deg, #F2EDE3 0%, #F2EDE3 33%, #A93B32 33%, #A93B32 67%, #F2EDE3 67%, #F2EDE3 100%);
+  --cuisine-Japanese-fallback:linear-gradient(135deg, #F2EDE3 0%, #F2EDE3 33%, #A93B32 33%, #A93B32 67%, #F2EDE3 67%, #F2EDE3 100%);
+}
 /* --app-band-height は日本語レシピ詳細の最上部の帯（.app-band）が画面上端に固定されている間の高さ。
    recipes/layout.js が :root に書き、帯の無いページ・閉じたあとは 0。ヘッダーはその分だけ下で止まる */
 body > .site-header, .site-header { position: sticky; top: var(--app-band-height, 0px); z-index: 100; background: #fbfaf7; padding: 0.65rem max(1rem, calc((100vw - 1200px) / 2)); margin: 0 0 1.5rem; border-bottom: 1px solid #e7e0d6; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand search language" "nav nav nav"; gap: 0.35rem 1rem; }

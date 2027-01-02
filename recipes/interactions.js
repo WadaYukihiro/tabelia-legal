@@ -116,9 +116,9 @@ function comparableUnit(unit) {
     return unit;
 }
 function ingredientScaleFactor(ingredient, baseServings, targetServings) {
-    var _a, _b, _c;
+    var _a, _b, _c, _d;
     const base = (_a = ingredient.baseQuantity) !== null && _a !== void 0 ? _a : ingredient.quantity;
-    return base > 0 ? scaleQty(base, baseServings, targetServings, (_b = ingredient.role) !== null && _b !== void 0 ? _b : 'essential', ingredient.unit, (_c = ingredient.scalingBehavior) !== null && _c !== void 0 ? _c : undefined) / base : targetServings / baseServings;
+    return base > 0 ? scaleQty(base, baseServings, targetServings, (_b = ingredient.role) !== null && _b !== void 0 ? _b : 'essential', (_c = ingredient.roundingUnit) !== null && _c !== void 0 ? _c : ingredient.unit, (_d = ingredient.scalingBehavior) !== null && _d !== void 0 ? _d : undefined) / base : targetServings / baseServings;
 }
 function parseQuantityToken(token) {
     if (!token.includes('/'))
