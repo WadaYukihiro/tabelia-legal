@@ -68,17 +68,6 @@
       "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
       "remaining": 100
     },
-    "polpette-al-sugo": {
-      "slug": "polpette-al-sugo",
-      "title": "リコッタとほうれん草のニューディ バターとセージ",
-      "grams": 50,
-      "servings": 4,
-      "product": "ambrosi-parmigiano24",
-      "ingredient": "3aaa1d14-8c67-49ff-b4eb-ee75da9dcc2a",
-      "pack": 150,
-      "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
-      "remaining": 100
-    },
     "penne-alla-vodka": {
       "slug": "penne-alla-vodka",
       "title": "リコッタとほうれん草のニューディ バターとセージ",
@@ -86,6 +75,17 @@
       "servings": 4,
       "product": "ambrosi-parmigiano24",
       "ingredient": "3aa244f9-e571-4d3a-9126-94d7f17341ca",
+      "pack": 150,
+      "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
+      "remaining": 100
+    },
+    "polpette-al-sugo": {
+      "slug": "polpette-al-sugo",
+      "title": "リコッタとほうれん草のニューディ バターとセージ",
+      "grams": 50,
+      "servings": 4,
+      "product": "ambrosi-parmigiano24",
+      "ingredient": "3aaa1d14-8c67-49ff-b4eb-ee75da9dcc2a",
       "pack": 150,
       "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
       "remaining": 100
@@ -112,17 +112,6 @@
       "next": "tortelli-di-zucca-alla-mantovana",
       "remaining": 120
     },
-    "finocchi-gratinati": {
-      "slug": "finocchi-gratinati",
-      "title": "リコッタとほうれん草のニューディ バターとセージ",
-      "grams": 50,
-      "servings": 4,
-      "product": "ambrosi-parmigiano24",
-      "ingredient": "9cdc7b59-2b34-445d-8d66-29f6a0989b95",
-      "pack": 150,
-      "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
-      "remaining": 100
-    },
     "garganelli-al-ragu-bianco-di-vitello": {
       "slug": "garganelli-al-ragu-bianco-di-vitello",
       "title": "リコッタとほうれん草のニューディ バターとセージ",
@@ -134,16 +123,16 @@
       "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
       "remaining": 100
     },
-    "vincisgrassi": {
-      "slug": "vincisgrassi",
-      "title": "パルマ産生ハムとグリーンピースのタリアテッレ",
-      "grams": 80,
+    "finocchi-gratinati": {
+      "slug": "finocchi-gratinati",
+      "title": "リコッタとほうれん草のニューディ バターとセージ",
+      "grams": 50,
       "servings": 4,
       "product": "ambrosi-parmigiano24",
-      "ingredient": "590ef8af-10c9-4756-823a-4047547bf6b0",
+      "ingredient": "9cdc7b59-2b34-445d-8d66-29f6a0989b95",
       "pack": 150,
-      "next": "tagliatelle-con-prosciutto-di-parma-e-piselli",
-      "remaining": 70
+      "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
+      "remaining": 100
     },
     "carpaccio-di-zucchine": {
       "slug": "carpaccio-di-zucchine",
@@ -166,6 +155,17 @@
       "pack": 150,
       "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
       "remaining": 100
+    },
+    "vincisgrassi": {
+      "slug": "vincisgrassi",
+      "title": "パルマ産生ハムとグリーンピースのタリアテッレ",
+      "grams": 80,
+      "servings": 4,
+      "product": "ambrosi-parmigiano24",
+      "ingredient": "590ef8af-10c9-4756-823a-4047547bf6b0",
+      "pack": 150,
+      "next": "tagliatelle-con-prosciutto-di-parma-e-piselli",
+      "remaining": 70
     },
     "gnocchi-alla-romana": {
       "slug": "gnocchi-alla-romana",
@@ -233,17 +233,6 @@
       "next": "tortelli-di-zucca-alla-mantovana",
       "remaining": 120
     },
-    "polenta-taragna": {
-      "slug": "polenta-taragna",
-      "title": "トルテッリ・ディ・ズッカ・アッラ・マントヴァーナ（マントヴァ風かぼちゃのトルテッリ）",
-      "grams": 30,
-      "servings": 4,
-      "product": "ambrosi-parmigiano24",
-      "ingredient": "e532c02f-6b6e-4849-9590-aafff61b0921",
-      "pack": 150,
-      "next": "tortelli-di-zucca-alla-mantovana",
-      "remaining": 120
-    },
     "fusilli-con-crema-di-peperoni-arrosto": {
       "slug": "fusilli-con-crema-di-peperoni-arrosto",
       "title": "リコッタとほうれん草のニューディ バターとセージ",
@@ -254,6 +243,17 @@
       "pack": 150,
       "next": "gnudi-di-ricotta-e-spinaci-al-burro-e-salvia",
       "remaining": 100
+    },
+    "polenta-taragna": {
+      "slug": "polenta-taragna",
+      "title": "トルテッリ・ディ・ズッカ・アッラ・マントヴァーナ（マントヴァ風かぼちゃのトルテッリ）",
+      "grams": 30,
+      "servings": 4,
+      "product": "ambrosi-parmigiano24",
+      "ingredient": "e532c02f-6b6e-4849-9590-aafff61b0921",
+      "pack": 150,
+      "next": "tortelli-di-zucca-alla-mantovana",
+      "remaining": 120
     },
     "tagliatelle-con-prosciutto-di-parma-e-piselli": {
       "slug": "tagliatelle-con-prosciutto-di-parma-e-piselli",
